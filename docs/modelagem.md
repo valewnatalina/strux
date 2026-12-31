@@ -1,6 +1,6 @@
 # STRUX — Documentação técnica do banco de dados
 
-> Referência de esquema: migrações 001 a 011 e portal V15. Esta documentação descreve a implementação disponível, não o resultado de uma auditoria no banco remoto.
+> Referência histórica de esquema: migrações 001 a 011 e documentação V15. Portal auditado: runtime V59 ([`c59586e`](https://github.com/valewnatalina/strux/commit/c59586e2595d9f42ca714399acabb3312142fcba)). Não foi feita auditoria do esquema remoto; foi informada uma falha de cadastro de novos usuários, cuja correção e validação em produção estão pendentes.
 
 [Voltar ao README](../README.md)
 
@@ -88,6 +88,8 @@ A versão atual do aviso é fixa na implementação da migração 009. Se o text
 
 A organização favorece 1FN (atributos atômicos nas entidades relacionais), 2FN (atributos dependentes da chave inteira) e 3FN (separação de dependências transitivas). O estado JSONB e os campos de estado derivados são escolhas de compatibilidade e desempenho, não uma demonstração formal de normalização integral.
 
+A expansão e os encontros do campus persistem hoje em chaves de navegador por UUID, fora da lista de restauração clássica. O esquema remoto correspondente não foi verificado. Não se deve confundir os estados locais com as tabelas relacionais nem com os indicadores oficiais. A migração futura deve preservar versões, IDs estáveis e progresso existente.
+
 ## 3. Contratos de comunicação (RPC)
 
 O portal utiliza a sessão autenticada e funções PostgreSQL para operações de negócio. A lista a seguir agrupa os contratos existentes, sem reproduzir seus corpos nem divulgar gabaritos.
@@ -152,4 +154,4 @@ Para uma instalação existente, primeiro identificar as migrações aplicadas; 
 - [ ] Testes de falha de rede, carregamento dos binários, desempenho e compatibilidade móvel.
 - [ ] Definição do responsável pelo tratamento, conservação e atendimento aos pedidos de titulares.
 
-Os testes simulados de desenvolvimento não equivalem a uma aprovação em produção. A V15 mantém a lógica local da interface original e os recursos públicos do jogo, que podem ser inspecionados. Usar como beta educacional, não como avaliação formal segura.
+Os testes simulados de desenvolvimento não equivalem a uma aprovação em produção. A versão auditada V59 mantém a lógica local da interface original e os recursos públicos do jogo, que podem ser inspecionados. Usar como beta educacional, não como avaliação formal segura.
