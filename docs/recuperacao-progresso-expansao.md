@@ -35,3 +35,23 @@ em produção. A restauração definitiva entre dispositivos continua pendente.
 ## Aplicação da proposta
 
 Nesta branch de revisão o HTML não foi substituído. Execute `git apply --check patches/expansion-resume-v59.patch`, depois `git apply patches/expansion-resume-v59.patch` em uma cópia de trabalho e `node --test tests/expansion-resume.cjs`. O patch foi validado localmente sobre a base indicada; o push direto do HTML não estava autenticado.
+
+## Revisão 1.1 — efeitos colaterais na leitura do perfil
+
+A revisão do patch (ainda não incorporado) encontrou quatro falhas reproduzíveis
+em 15 testes: resumo escrevia backup, crédito duplicado escrevia backup, falha
+de backup ocultava XP legível e crédito em estado aberto podia premiar XP
+transitório quando salvamento estava pausado ou falhava.
+
+A leitura/normalização passou a ser pura. O backup ocorre na recuperação
+explícita ou imediatamente antes de alteração necessária, após a verificação
+de duplicidade e capacidade. Crédito aberto só altera estado em memória após
+gravação bem-sucedida; falha mantém XP anterior e sinaliza salvamento pausado.
+O resultado de resposta já confirmada pelo servidor não é reenviado por
+causa de falha do bônus local.
+
+Verificação em checkout limpo da base com patch aplicado: 15/15 ensaios
+unitários, incluindo os 8 anteriores, aprovados. O verificador estático
+do PR #4 confirma 4/4 partes e 54/54 scripts inline (portal 11, jogo 43).
+Continua sendo proposta offline, sem teste no navegador, merge, deploy ou
+acesso de produção. Não é reparo de cadastro.
