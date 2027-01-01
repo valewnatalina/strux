@@ -8,7 +8,7 @@ A versão auditada V59 (main `c59586e2595d9f42ca714399acabb3312142fcba`)
 distribui um portal e um pacote gzip dividido em partes. O navegador valida
 os hashes durante a abertura, mas a distribuição pública não continha um
 verificador automatizado versionado. A nova verificação funciona antes de
-publicar, sem executar scripts do jogo, sem instalar dependências de aplicação,
+publicar, sem executar scripts do jogo gerado, sem instalar dependências de aplicação,
 sem conta de jogador e sem acesso ao Supabase.
 
 `scripts/verify_release.py` extrai e valida o manifesto, verifica nome,
@@ -24,6 +24,7 @@ Requer Python 3 e Node.js. Não faz chamadas de rede.
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_verify_release.py -v
 python3 scripts/verify_release.py
+python3 scripts/verify_transformed.py
 ```
 
 Evidência da base V59: 12/12 testes de fixtures sintéticas aprovados; 4/4 partes
@@ -38,8 +39,7 @@ benchmark de carregamento no navegador).
 Integrar a checagem em GitHub Actions para PRs com alterações no pacote ou
 verificador. O workflow tem token somente leitura, checkout fixado ao SHA
 oficial da release e sem credenciais persistidas. Não faz deploy; não usa
-secrets do Supabase nem executa código do jogo. O resultado do workflow ainda
-deve ser confirmado no GitHub. A proteção de branch é uma decisão posterior.
+secrets do Supabase nem executa código do jogo. A primeira revisão do workflow passou no GitHub (V59). A segunda acrescenta a verificação do carregador e precisa de confirmação de execução. A proteção de branch é uma decisão posterior.
 
 ## Limites e aceite
 
@@ -48,3 +48,29 @@ validade acadêmica nem de autenticação/produção. O formato de manifesto
 e os tipos de script reconhecidos são contratos do portal atual; uma mudança
 de formato requer revisão do verificador. Próximo passo: testes E2E isolados
 e verificação separada do catálogo acadêmico.
+
+
+## Revisão 2 — pipeline transformado
+
+O HTML descompactado não é a mesma saída que o jogador executa: o portal
+aplica transformações antes do iframe. `verify_transformed.py` chama
+`transform_game.cjs` em Node VM com acesso apenas aos quatro binários locais
+via fixture de fetch. Não usa conta ou rede. Executa as definições reais do
+carregador e dos transformadores; verifica coalescência de downloads, hashes,
+retry HTTP, corrupção de mesmo tamanho, falha permanente e recuperação com
+reutilização das partes verificadas. A saída recuperada deve ser idêntica à
+saudável. Em seguida, verifica a sintaxe do HTML transformado e do documento
+de Torção aninhado. Não executa scripts resultantes, não monta DOM ou iframe.
+Arquivos temporários são descartados.
+
+V160 (`8b1e4f3d93aec8b8c01c5064f976d4fd6f26239c`): cinco cenários; 55 scripts
+inline do HTML exterior e 17 do documento de Torção aprovados. Os 57 scripts
+do verificador bruto não são somáveis como uma contagem de scripts distintos.
+Esta etapa não comprova abertura no navegador, login/cadastro real,
+interatividade, latência de rede ou recuperação de uma conta real.
+O CI proposto executa as verificações com permissão de leitura, sem deploy.
+Os anchors de extração são deliberadamente explícitos; se mudarem, revisar.
+
+V59 (histórico `c59586e`): os mesmos cinco cenários passaram, com 50 scripts
+no HTML exterior e 12 no documento de Torção. O teste é compatível com as
+duas bases observadas, mas não presume compatibilidade de versões futuras.
