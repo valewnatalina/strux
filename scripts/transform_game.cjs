@@ -9,7 +9,9 @@ const source=fs.readFileSync(path.join(root,'index.html'),'utf8').split('\n');
 function pos(p){const hits=source.map((s,i)=>s.startsWith(p)?i:-1).filter(i=>i>=0);assert.equal(hits.length,1,'source anchor '+p);return hits[0]}
 const span=(a,b)=>source.slice(pos(a),pos(b)).join('\n');
 function block(prefix,end){const start=pos(prefix),stop=source.findIndex((s,i)=>i>start&&s===end);assert(stop>start,prefix);return source.slice(start,stop+1).join('\n')}
-const code=[span('function struxSupremeCollection(){','// Eri V16:'),span('function eriReplaceOnce(','function loadGameHtml(){'),block('function loadGameHtml(){','}'),block('window.struxV32Apply=function(html){','};'),source[pos('window.struxV49Apply=function(html)')]].join('\n');
+// V190+ defines the library in a separate script; extract the real function, not a stub.
+const library=source.some(s=>s.startsWith('function struxV190Library(){'))?[block('function struxV190Library(){','}')]:[];
+const code=[span('function struxSupremeCollection(){','// Eri V16:'),span('function eriReplaceOnce(','function loadGameHtml(){'),block('function loadGameHtml(){','}'),block('window.struxV32Apply=function(html){','};'),source[pos('window.struxV49Apply=function(html)')],...library].join('\n');
 function fixture(mode){
   const calls=[],diagnostics=[],payload={textContent:'placeholder'};
   const context=vm.createContext({URL,Blob,Response,DecompressionStream,AbortController,crypto:webcrypto,setTimeout,clearTimeout,location:{protocol:'http:'},document:{baseURI:'http://127.0.0.1/strux/'},current:'account', $:id=>id==='gamePayload'?payload:{textContent:''},struxSleep:()=>Promise.resolve(),diagnostic:()=>diagnostics.push('retry')});
@@ -40,7 +42,7 @@ function nested(html){
 async function main(){
  const baseline=fixture('normal');let p=baseline.context.launch();assert.equal(p,baseline.context.launch(),'concurrent load must share promise');
  let html=await p;assert.equal(baseline.calls.length,4);assert.equal(baseline.context.partsHeld(),0);assert.equal(baseline.payload.textContent,'');assert.equal(await baseline.context.launch(),html);assert.equal(baseline.calls.length,4);
- const inner=nested(html);assert.ok(inner.startsWith('<!doctype html>')||inner.startsWith('<html')||inner.startsWith('<!DOCTYPE html>'),'nested HTML envelope');
+ const inner=nested(html);if(library.length){for(const document of [html,inner])assert.equal((document.match(/id="strux-v190-library"/g)||[]).length,1,'library must be injected exactly once per chapter');}assert.ok(inner.startsWith('<!doctype html>')||inner.startsWith('<html')||inner.startsWith('<!DOCTYPE html>'),'nested HTML envelope');
  fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'transformed.html'),html);fs.writeFileSync(path.join(out,'torsion.html'),inner);
  const baseHash=require('node:crypto').createHash('sha256').update(html).digest('hex');
  html=null;
