@@ -9,9 +9,9 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V15%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Portal no repositório](https://img.shields.io/badge/Portal-V340%20(em%20auditoria)-70558f?style=for-the-badge)](#estado-do-projeto)
 
-**250 questões · 43 conteúdos · 3 campanhas · 59 itens catalogados**
+**Catálogo-base documentado: 250 questões · 43 conteúdos · 3 campanhas · 59 itens**
 
 </div>
 
@@ -31,6 +31,19 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 - [Segurança e privacidade](#segurança-e-privacidade)
 - [Publicação e manutenção](#publicação-e-manutenção)
 - [Estado do projeto](#estado-do-projeto)
+- [Memória mestre e decisões](docs/MEMORIA_MESTRA.md)
+- [Protocolo de continuidade](docs/CONTINUIDADE.md)
+
+## Estado da release e da documentação
+
+> **Snapshot documental de 01/01/2027.** Esta seção separa o marcador encontrado no código, a documentação histórica e o estado efetivamente publicado.
+
+- **Portal na branch `main`:** o `index.html` contém o marcador `strux-release="340.0"` e o título `V340`. Portanto, V340 é a versão identificada no código consultado.
+- **Publicação:** a inspeção do repositório não comprova que o GitHub Pages esteja servindo exatamente esse commit. A implantação precisa ser verificada separadamente.
+- **Release formal:** não havia uma GitHub Release cadastrada no repositório no momento desta revisão. O marcador V340 não deve ser confundido com uma release formal.
+- **Banco de dados:** `docs/modelagem.md` descreve a baseline histórica das migrações 001–011, originalmente documentada na V15. Não é uma auditoria do banco Supabase atualmente em produção.
+- **Catálogo:** os números de questões, conteúdos, campanhas e itens apresentados nesta capa descrevem o catálogo-base da documentação histórica; não representam, por si só, a totalidade do conteúdo da V340.
+- **Fonte de continuidade:** decisões aprovadas, pendências e regras de desenvolvimento estão em [Memória mestre](docs/MEMORIA_MESTRA.md) e [Decisões e backlog](docs/DECISOES_E_BACKLOG.md).
 
 ## Sobre o projeto
 
@@ -148,7 +161,7 @@ O tempo ativo é uma estimativa de utilização, não uma medida de atenção. O
 
 ### Fluxo de execução
 
-O navegador carrega `index.html`, inicia a preparação dos quatro arquivos binários públicos e autentica o usuário. Na V15, os downloads são antecipados e executados em paralelo. O carregador verifica os hashes SHA-256 dos arquivos e do pacote reunido, descompacta o conteúdo gzip e prepara a interface do jogo. A recuperação autenticada do progresso ocorre em paralelo com a preparação dos recursos; a entrada depende do sucesso das duas etapas.
+O navegador carrega `index.html`, inicia a preparação dos quatro arquivos binários públicos e autentica o usuário. No fluxo de carregamento documentado na baseline V15, os downloads são antecipados e executados em paralelo. O carregador verifica os hashes SHA-256 dos arquivos e do pacote reunido, descompacta o conteúdo gzip e prepara a interface do jogo. A recuperação autenticada do progresso ocorre em paralelo com a preparação dos recursos; a entrada depende do sucesso das duas etapas.
 
 Durante as campanhas, a ponte de eventos encaminha as operações de registro para o portal. Uma fila local auxilia o reenvio de operações temporariamente indisponíveis. As funções do banco validam a identidade e as regras de gravação. O painel consulta agregações administrativas por RPC, sem abrir acesso direto às tabelas privadas.
 
@@ -236,20 +249,22 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Estado do projeto
 
-**Versão documentada: V15 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão identificada no código da branch `main`: V340.** O marcador de release e o título do portal foram conferidos no `index.html`. Isso não comprova a versão atualmente publicada no GitHub Pages.
 
-| Área | Situação |
+**Baseline documental do banco:** migrações 001–011 e documentação histórica V15. A estrutura remota do Supabase não foi auditada nesta revisão.
+
+| Área | Situação na documentação |
 |---|---|
-| Campanhas, interface e narrativa | Implementadas |
-| Cadastro, login e registro de atividade | Implementados; testes iniciais confirmados |
-| Aceite e envio de avaliações | Implementados; registros iniciais confirmados |
-| Progresso em nuvem, XP e conquistas | Implementados; validação integrada em andamento |
-| Desafio Supremo | Implementado; requer validação da migração 011 e do fluxo real |
-| Painel e exportação de avaliações | Implementados; validar em produção |
-| Desempenho do carregamento V15 | Otimizado no código; medir em dispositivos reais |
-| Segurança, privacidade e testes coletivos | Validação pendente antes do lançamento definitivo |
+| Portal e pacote do jogo | Código versionado; inventário funcional completo da V340 pendente |
+| Campanhas e conteúdos | Catálogo-base documentado; quantidade e distribuição atuais precisam ser conferidas |
+| Cadastro, login e registro de atividade | Fluxos descritos; validação de produção não comprovada |
+| Progresso, XP e conquistas | Contratos documentados na baseline; integração atual precisa ser revalidada |
+| Desafio Supremo | Fluxo descrito na documentação histórica; teste real pendente |
+| Painel administrativo | Recursos descritos; permissões e dados reais precisam de validação |
+| Flexão, expansão e novos sistemas | Conferir implementação efetiva na V340 e distinguir código da Main de propostas em PRs |
+| Segurança e privacidade | Revisão do código e do ambiente real pendente |
 
-Próximas etapas: testes com diferentes navegadores e celulares; conferência de registros e permissões com duas contas distintas; testes de concorrência e restauração; avaliação da experiência dos participantes; correção de falhas e análise pedagógica.
+**Próximas etapas:** inventariar os módulos da V340; comparar a implementação com as decisões aprovadas; revisar os PRs abertos antes de qualquer integração; validar o GitHub Pages e, com acesso autorizado, os contratos e permissões do Supabase; atualizar esta documentação após cada alteração.
 
 ---
 

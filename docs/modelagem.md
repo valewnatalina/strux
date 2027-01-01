@@ -1,6 +1,8 @@
 # STRUX — Documentação técnica do banco de dados
 
-> Referência de esquema: migrações 001 a 011 e portal V15. Esta documentação descreve a implementação disponível, não o resultado de uma auditoria no banco remoto.
+> **Referência histórica de esquema:** migrações 001 a 011 e documentação originalmente associada à V15. **Portal na branch `main` no snapshot de 01/01/2027:** marcador V340 no `index.html`. Esta modelagem não foi atualizada por uma auditoria do código V340 nem por inspeção do banco Supabase remoto. Ela descreve a baseline conhecida; não comprova que o esquema atualmente implantado seja idêntico.
+
+> Não execute estas migrações novamente em um banco existente sem primeiro verificar o histórico de implantação, obter backup e validar o ambiente. Consulte também a [Memória mestre do STRUX](MEMORIA_MESTRA.md) e o [registro de decisões](DECISOES_E_BACKLOG.md).
 
 [Voltar ao README](../README.md)
 
