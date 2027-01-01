@@ -74,3 +74,15 @@ Os anchors de extração são deliberadamente explícitos; se mudarem, revisar.
 V59 (histórico `c59586e`): os mesmos cinco cenários passaram, com 50 scripts
 no HTML exterior e 12 no documento de Torção. O teste é compatível com as
 duas bases observadas, mas não presume compatibilidade de versões futuras.
+
+### Revalidação V340 (01/01/2027)
+
+Main `be5d4709d6e372f58e4074a1dd2b8ca058f45534`: o portal publicado coincide
+byte a byte com o repositório (SHA-256 `0e894bb8e6cebc0c9ea2361b8754a5e83e04f6fca2c24a8e7af0f91baa2aa7d2`).
+O verificador bruto aprovou 4 partes, 18 scripts do portal e 43 do jogo bruto.
+O harness anterior falhou por não extrair a função de biblioteca V190, definida
+em outro script; não se trata de falha de abertura do jogo comprovada. O harness
+passa a extrair a definição real quando presente e exige uma injeção por
+documento exterior e Torção. Os cinco cenários passaram localmente na V340,
+com 56 scripts exteriores e 18 aninhados validados sintaticamente. Sem DOM,
+rede real durante o teste, dados de jogadores ou acesso ao Supabase.
