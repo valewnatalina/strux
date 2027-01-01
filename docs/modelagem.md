@@ -1,6 +1,6 @@
 # STRUX — Documentação técnica do banco de dados
 
-> Referência de esquema: migrações 001 a 011 e portal V15. Esta documentação descreve a implementação disponível, não o resultado de uma auditoria no banco remoto.
+> Referência histórica de esquema: migrações 001 a 011 e documentação V15. Portal auditado: runtime V160 ([`8b1e4f3`](https://github.com/valewnatalina/strux/commit/8b1e4f3d93aec8b8c01c5064f976d4fd6f26239c)). Não foi feita auditoria do esquema remoto; foi informada uma falha de cadastro de novos usuários, cuja correção e validação em produção estão pendentes.
 
 [Voltar ao README](../README.md)
 
@@ -70,7 +70,7 @@ As visões `strux_revisoes_atual` e `strux_duvidas_atual` apresentam estados atu
 | feedback_beta | strux_private | jogador_id + versao | FK composta para aceites_beta; dispositivo, quatro notas de 1 a 5, problema, comentário e atualização |
 | supremo_tentativas | strux_private | jogador_id + requisicao | jogadores; data e classificação da tentativa, sem texto do chute |
 
-A versão atual do aviso é fixa na implementação da migração 009. Se o texto ou as finalidades mudarem de modo material, a estratégia de versionamento e renovação do aceite deve ser revisada por migração própria, em vez de sobrescrever o significado de um aceite anterior.
+A versão do aviso foi vinculada à implementação documentada da migração 009; o esquema remoto não foi verificado. A V160 inclui no texto do aviso o Atlas local de até 2.000 confirmações clássicas por conta. A necessidade de nova versão/aceite deve ser revista antes de homologação. Se o texto ou as finalidades mudarem de modo material, a estratégia de versionamento e renovação do aceite deve ser revisada por migração própria, em vez de sobrescrever o significado de um aceite anterior.
 
 ## 2. Decisões de engenharia
 
@@ -87,6 +87,8 @@ A versão atual do aviso é fixa na implementação da migração 009. Se o text
 | Funções privadas e RLS | Reduzem a superfície de exposição e centralizam regras; precisam ser testadas com perfis distintos no banco real. |
 
 A organização favorece 1FN (atributos atômicos nas entidades relacionais), 2FN (atributos dependentes da chave inteira) e 3FN (separação de dependências transitivas). O estado JSONB e os campos de estado derivados são escolhas de compatibilidade e desempenho, não uma demonstração formal de normalização integral.
+
+A expansão e os encontros do campus persistem hoje em chaves de navegador por UUID, fora da lista de restauração clássica. O esquema remoto correspondente não foi verificado. Não se deve confundir os estados locais com as tabelas relacionais nem com os indicadores oficiais. A migração futura deve preservar versões, IDs estáveis e progresso existente.
 
 ## 3. Contratos de comunicação (RPC)
 
@@ -152,4 +154,4 @@ Para uma instalação existente, primeiro identificar as migrações aplicadas; 
 - [ ] Testes de falha de rede, carregamento dos binários, desempenho e compatibilidade móvel.
 - [ ] Definição do responsável pelo tratamento, conservação e atendimento aos pedidos de titulares.
 
-Os testes simulados de desenvolvimento não equivalem a uma aprovação em produção. A V15 mantém a lógica local da interface original e os recursos públicos do jogo, que podem ser inspecionados. Usar como beta educacional, não como avaliação formal segura.
+Os testes simulados de desenvolvimento não equivalem a uma aprovação em produção. Na V160, a expansão adicionou estado de Flexão, exploração, arena, museu e histórico acadêmico em armazenamento local por conta; o Atlas clássico mantém um espelho local de confirmações. A árvore pública não confirma alterações no banco remoto ou inclusão dessas chaves no contrato de restauração clássica. Não inferir migração de esquema a partir de mudança do HTML. Usar como beta educacional, não como avaliação formal segura.

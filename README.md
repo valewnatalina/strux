@@ -9,9 +9,9 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V15%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V160%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
 
-**250 questões · 43 conteúdos · 3 campanhas · 59 itens catalogados**
+**250 questões clássicas · 43 conteúdos clássicos · 3 campanhas clássicas · 59 itens no catálogo inicial**
 
 </div>
 
@@ -70,6 +70,8 @@ A eficácia pedagógica é uma hipótese a ser avaliada nos testes com participa
 
 As artes acima foram extraídas do próprio jogo. As ilustrações de história e batalha integram as campanhas; a opção de galeria de mangás foi retirada na versão V15.
 
+Na V59 auditada anteriormente, quatro moradores do campus ativos (Pipoca, Junior, Sorriso e Grandão) aparecem em encontros opcionais por pegadas nos mapas e na coleção; o quinto registro permanece inativo. O laboratório do campus complementa a prática. A V160 inclui narrativa secundária dos Guardiões da Torre; seu fluxo visual e os resgates ainda não foram homologados nesta auditoria.
+
 ## Como jogar
 
 1. Acesse [STRUX Online](https://valewnatalina.github.io/strux/) em um navegador atualizado e conectado à internet.
@@ -78,7 +80,7 @@ As artes acima foram extraídas do próprio jogo. As ilustrações de história 
 4. No primeiro acesso, leia o aviso de privacidade e, caso concorde, registre o aceite. A participação no piloto é voluntária e destinada a maiores de 18 anos.
 5. Explore os personagens, escolha uma campanha e avance por seus conteúdos, respondendo aos desafios.
 6. Utilize as dicas quando necessário, consulte explicações e registre seu entendimento para planejar revisões.
-7. Acompanhe as conquistas e o progresso. O sistema sincroniza dados com a conta e oferece restauração do estado da interface.
+7. Acompanhe as conquistas e o progresso clássico sincronizado. A jornada de expansão, Flexão, Atlas e coleção do Campus usam armazenamento local por conta e não têm restauração entre dispositivos confirmada.
 8. Ao final, utilize **Avaliar o jogo** no menu da capa para enviar sua experiência e sugestões.
 
 O jogo não exige que o jogador utilize o painel administrativo. Os controles de conta ficam na capa, mantendo as telas internas dedicadas à aprendizagem.
@@ -86,6 +88,8 @@ O jogo não exige que o jogador utilize o painel administrativo. Os controles de
 ## Campanhas e conteúdos
 
 O catálogo inicial da migração 002 contém **250 questões**, **43 conteúdos**, **250 versões iniciais de questões** e **684 alternativas**. As questões são de múltipla escolha ou resposta numérica, conforme o conteúdo.
+
+O portal V160 contém as Crônicas da Convergência e a campanha complementar de Flexão (90 questões locais e 12 regiões), além dos recursos de treino adaptativo, Atlas, Arena, Museu, exploração e laboratório. O catálogo clássico de 250 questões permanece documentado separadamente; conteúdo adicional local não representa novas linhas confirmadas no banco remoto.
 
 | Campanha | Conteúdos | Questões | Ênfase |
 |---|---:|---:|---|
@@ -117,7 +121,7 @@ Funções; derivadas; integrais definidas; integrais indefinidas; regras de inte
 - **Batalhas finais:** consolidam a jornada dos capítulos de Resistência dos Materiais. O banco registra a conclusão por sessão, associada à campanha.
 - **Revisões:** o jogador classifica seu entendimento como compreendido, precisa revisar ou tem dúvida. As avaliações alimentam o calendário de revisão e o banco de dúvidas.
 - **Planejamento:** metas de prova permitem organizar as campanhas que serão estudadas.
-- **Desafio Supremo:** um desafio secreto de exploração do universo de Axel permite desbloquear um colecionável permanente de raridade suprema. Não concede XP, poderes ou vantagens acadêmicas. O código é validado no servidor; a solução, as pistas específicas e as imagens que a revelam não são documentadas publicamente.
+- **Desafio Supremo:** combina uma provação local e uma etapa cujo colecionável permanente de raridade suprema depende de confirmação online. O colecionável não concede XP, poderes ou vantagens acadêmicas. Esta documentação não reproduz a solução nem as pistas específicas; a beta não é um ambiente de prova segura.
 
 ## Painel administrativo
 
@@ -148,7 +152,7 @@ O tempo ativo é uma estimativa de utilização, não uma medida de atenção. O
 
 ### Fluxo de execução
 
-O navegador carrega `index.html`, inicia a preparação dos quatro arquivos binários públicos e autentica o usuário. Na V15, os downloads são antecipados e executados em paralelo. O carregador verifica os hashes SHA-256 dos arquivos e do pacote reunido, descompacta o conteúdo gzip e prepara a interface do jogo. A recuperação autenticada do progresso ocorre em paralelo com a preparação dos recursos; a entrada depende do sucesso das duas etapas.
+O navegador carrega `index.html` e autentica o usuário. Na V160, a preparação dos quatro arquivos binários públicos começa após verificação da sessão e do aceite de privacidade; os downloads das partes são executados em paralelo. O carregador verifica os hashes SHA-256 dos arquivos e do pacote reunido, descompacta o conteúdo gzip e prepara a interface do jogo. A recuperação autenticada do progresso ocorre em paralelo com a preparação dos recursos; a entrada depende do sucesso das duas etapas e da inicialização verificada do iframe, com limite de espera.
 
 Durante as campanhas, a ponte de eventos encaminha as operações de registro para o portal. Uma fila local auxilia o reenvio de operações temporariamente indisponíveis. As funções do banco validam a identidade e as regras de gravação. O painel consulta agregações administrativas por RPC, sem abrir acesso direto às tabelas privadas.
 
@@ -156,7 +160,7 @@ Durante as campanhas, a ponte de eventos encaminha as operações de registro pa
 
 A modelagem relacional foi organizada por domínio, com chaves primárias, estrangeiras, restrições de unicidade e validações de domínio. A separação entre entidades procura atender aos princípios de normalização até a **terceira forma normal (3FN)**, reduzindo redundâncias e anomalias de atualização. Existem estados derivados materializados e um ponto de restauração JSONB deliberadamente separado do modelo transacional; portanto, não se afirma que todo o armazenamento seja estritamente normalizado.
 
-As migrações 001–011 definem **24 tabelas próprias do STRUX** (18 em `public`, 6 em `strux_private`), além de funções, gatilhos e visões. `auth.users` é uma tabela gerenciada pelo Supabase e não está incluída nessa contagem.
+Segundo a documentação histórica, as migrações 001–011 definem **24 tabelas próprias do STRUX** (18 em `public`, 6 em `strux_private`), além de funções, gatilhos e visões. `auth.users` é uma tabela gerenciada pelo Supabase e não está incluída nessa contagem.
 
 ### Identidade, catálogo e tentativas
 
@@ -236,17 +240,18 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Estado do projeto
 
-**Versão documentada: V15 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão auditada: V160 (beta).** Base da inspeção: [`8b1e4f3`](https://github.com/valewnatalina/strux/commit/8b1e4f3d93aec8b8c01c5064f976d4fd6f26239c). A constante executável declara V160; no HTML original, metadado/título V65 e tela da conta V67 divergem. A proposta `patches/release-labels-v160.patch` corrige apenas rótulos, sem alterar funcionalidades. A referência das migrações 001–011 é histórica, não inventário certificado do banco. Veja o [relatório V59](docs/auditoria-v59-20261231.md) como histórico.
 
 | Área | Situação |
 |---|---|
-| Campanhas, interface e narrativa | Implementadas |
-| Cadastro, login e registro de atividade | Implementados; testes iniciais confirmados |
-| Aceite e envio de avaliações | Implementados; registros iniciais confirmados |
-| Progresso em nuvem, XP e conquistas | Implementados; validação integrada em andamento |
+| Campanhas, interface e narrativa | Presentes no código; revisão de fluxo e conteúdo pendente |
+| Cadastro, login e registro de atividade | Implementados no código; falha de novos cadastros informada, correção e validação em produção pendentes |
+| Aceite e envio de avaliações | Presentes no código; validação de aceites e registros em produção pendente |
+| Progresso em nuvem, XP e conquistas | Restauração clássica prevista; validação integrada pendente |
 | Desafio Supremo | Implementado; requer validação da migração 011 e do fluxo real |
 | Painel e exportação de avaliações | Implementados; validar em produção |
-| Desempenho do carregamento V15 | Otimizado no código; medir em dispositivos reais |
+| Desempenho do carregamento | Verificação de integridade e download paralelo no código; medir em dispositivos reais |
+| Expansão, Flexão, Arena e Museu | Presentes no portal; persistência local, restauração entre dispositivos e revisão das fontes pendentes |
 | Segurança, privacidade e testes coletivos | Validação pendente antes do lançamento definitivo |
 
 Próximas etapas: testes com diferentes navegadores e celulares; conferência de registros e permissões com duas contas distintas; testes de concorrência e restauração; avaliação da experiência dos participantes; correção de falhas e análise pedagógica.
