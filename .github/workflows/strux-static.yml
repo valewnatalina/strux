@@ -6,6 +6,8 @@ on:
       - 'index.html'
       - 'jogo-*.bin'
       - 'scripts/verify_release.py'
+      - 'scripts/verify_transformed.py'
+      - 'scripts/transform_game.cjs'
       - 'tests/test_verify_release.py'
       - '.github/workflows/strux-static.yml'
   workflow_dispatch:
@@ -16,7 +18,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 7
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -32,3 +34,5 @@ jobs:
         run: python3 -m unittest discover -s tests -p test_verify_release.py -v
       - name: Verify actual distribution
         run: python3 scripts/verify_release.py
+      - name: Exercise loader offline and check transformed game
+        run: python3 scripts/verify_transformed.py
