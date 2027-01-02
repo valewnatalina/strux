@@ -1,4 +1,4 @@
-name: STRUX Flexao UI patch v2
+name: STRUX Flexao UI patch v3
 on:
   push:
     branches: [feat/flexao-chapter-map-navigation]
