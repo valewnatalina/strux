@@ -4,14 +4,17 @@
 
 **O conhecimento é sua arma.**
 
-Jogo educacional de Resistência dos Materiais I e Cálculo I
+Jogo educacional narrativo para Resistência dos Materiais I e Cálculo I.
 
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V22%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Versão do portal](https://img.shields.io/badge/Portal-V340-70558f?style=for-the-badge)](#estado-atual-do-projeto)
+[![Hospedagem](https://img.shields.io/badge/Hospedagem-GitHub%20Pages-24292f?style=for-the-badge)](https://pages.github.com/)
 
-**250 questões no catálogo do banco · 90 questões de Flexão no cliente · 4 campanhas · 59 itens catalogados**
+**250 questões clássicas · 63 exercícios adicionais · 90 questões de Flexão · 4 companheiros**
+
+<sub>README revisado em 01/01/2027 · branch de publicação: <strong>main</strong></sub>
 
 </div>
 
@@ -19,265 +22,628 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 
 ## Sumário
 
-- [Sobre o projeto](#sobre-o-projeto)
+- [Visão geral](#visão-geral)
 - [Objetivos educacionais](#objetivos-educacionais)
-- [Universo e personagens](#universo-e-personagens)
-- [Perfis de jogador](docs/perfis-jogador.md)
-- [Como jogar](#como-jogar)
+- [Universo narrativo e personagens](#universo-narrativo-e-personagens)
 - [Campanhas e conteúdos](#campanhas-e-conteúdos)
-- [Progressão e recompensas](#progressão-e-recompensas)
+- [Sistemas de aprendizagem](#sistemas-de-aprendizagem)
+- [Progressão, exploração e recompensas](#progressão-exploração-e-recompensas)
+- [Patas pelo Campus](#patas-pelo-campus)
 - [Painel administrativo](#painel-administrativo)
 - [Arquitetura e tecnologias](#arquitetura-e-tecnologias)
-- [Modelagem do banco de dados](#modelagem-do-banco-de-dados)
-- [Segurança e privacidade](#segurança-e-privacidade)
+- [Persistência e modelagem de dados](#persistência-e-modelagem-de-dados)
+- [Segurança, privacidade e limites](#segurança-privacidade-e-limites)
+- [Estrutura do repositório](#estrutura-do-repositório)
 - [Publicação e manutenção](#publicação-e-manutenção)
-- [Estado do projeto](#estado-do-projeto)
+- [Estado atual do projeto](#estado-atual-do-projeto)
+- [Próximas etapas](#próximas-etapas)
+- [Créditos e contato](#créditos-e-contato)
 
-## Sobre o projeto
+## Visão geral
 
-O **STRUX** é uma plataforma de aprendizagem baseada em jogos, desenvolvida para apoiar o estudo de conteúdos de engenharia e matemática. Sua proposta é transformar exercícios conceituais e numéricos em desafios de uma aventura de RPG, na qual o estudante avança por campanhas, enfrenta adversários e conquista itens enquanto pratica conteúdos acadêmicos.
+O **STRUX** é um jogo educacional desenvolvido para apoiar o estudo de **Resistência dos Materiais I** e **Cálculo I**. A plataforma combina questões conceituais e numéricas, mapas, missões, personagens, batalhas, laboratórios e ferramentas de revisão em uma aventura protagonizada por Axel.
 
-O estudante assume o papel de aprendiz e aliado de Axel, o mestre dos cortes, e explora um universo de reinos cuja estabilidade depende do entendimento das forças, tensões, deformações e ferramentas matemáticas. A narrativa funciona como recurso de engajamento; o conteúdo técnico continua sendo o centro da experiência.
+O projeto utiliza elementos de RPG e narrativa como recursos de engajamento. A aprendizagem de conceitos, a interpretação física, a consistência matemática e o rigor dimensional permanecem no centro da experiência.
 
-O jogo pode ser utilizado como apoio aos estudos individuais e em atividades orientadas por docentes. Não substitui aulas, bibliografia ou avaliações formais.
+O portal atual identifica a versão **V340** no próprio código-fonte. Essa identificação é o marcador de release do portal; módulos internos podem manter numerações próprias de evolução.
+
+### Acesso
+
+- **Jogar:** [STRUX Online](https://valewnatalina.github.io/strux/)
+- **Repositório:** [valewnatalina/strux](https://github.com/valewnatalina/strux)
+- **Documentação do banco:** [docs/modelagem.md](docs/modelagem.md)
+- **Perfis de jogador:** [docs/perfis-jogador.md](docs/perfis-jogador.md)
+- **Padrão visual:** [docs/assets-visuais.md](docs/assets-visuais.md)
+
+O jogo é distribuído como aplicação web estática. É necessário utilizar um navegador atualizado e conexão com a internet para autenticação, carregamento dos recursos e comunicação com o Supabase.
 
 ## Objetivos educacionais
 
-**Objetivo geral:** apoiar a aprendizagem de Resistência dos Materiais I e Cálculo I por meio de prática interativa, feedback e acompanhamento de progresso.
+**Objetivo geral:** apoiar a aprendizagem de conteúdos de Resistência dos Materiais I e Cálculo I por meio de prática interativa, feedback, revisão e acompanhamento do desempenho.
 
 Objetivos específicos:
 
-- Reforçar conceitos físicos e matemáticos por meio de questões de diferentes conteúdos.
+- Reforçar conceitos de equilíbrio, esforços internos, tensões, deformações e propriedades geométricas.
 - Exercitar interpretação de problemas, unidades, convenções de sinais e cálculos de engenharia.
-- Incentivar a autonomia, a revisão espaçada e a identificação de dúvidas.
-- Integrar conhecimentos de Cálculo I à resolução de problemas de Resistência dos Materiais.
-- Utilizar narrativa, níveis, XP e colecionáveis para estimular a continuidade dos estudos.
-- Oferecer indicadores de utilização e desempenho a administradores autorizados, permitindo identificar dificuldades e aprimorar a plataforma.
+- Relacionar ferramentas de Cálculo I à modelagem de problemas de engenharia.
+- Oferecer prática em diferentes níveis de dificuldade.
+- Ajudar o estudante a identificar conteúdos que precisam de reforço.
+- Incentivar autonomia, revisão e continuidade dos estudos.
+- Utilizar narrativa, mapas, desafios e colecionáveis para tornar a experiência mais envolvente.
 
-A eficácia pedagógica é uma hipótese a ser avaliada nos testes com participantes; não é um resultado científico já comprovado.
+A eficácia pedagógica do STRUX ainda deve ser avaliada por meio de estudos e testes com participantes. A existência de recursos de aprendizagem não constitui, por si só, comprovação científica de melhoria no desempenho acadêmico.
 
-## Universo e personagens
+## Universo narrativo e personagens
+
+O universo do STRUX acompanha Axel em uma jornada por regiões e estruturas que representam desafios de engenharia. Personagens, antagonistas, cenários e elementos de humor fazem parte de uma identidade visual inspirada em mangá e aventura.
+
+### Protagonistas e mentoria
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="docs/assets/axel.png" width="170" alt="Axel"><br><b>Axel</b><br>Mestre dos cortes</td>
-    <td align="center" width="25%"><img src="docs/assets/sisi.png" width="170" alt="Sisi"><br><b>Sisi</b><br>Heroína de Cálculo I</td>
-    <td align="center" width="25%"><img src="docs/assets/lorde-elastico.png" width="170" alt="Lorde Elástico"><br><b>Lorde Elástico</b><br>Carregamento axial</td>
-    <td align="center" width="25%"><img src="docs/assets/rei-torq.png" width="170" alt="Rei Torq"><br><b>Rei Torq</b><br>Torção</td>
-  </tr>
-  <tr>
-    <td align="center" width="25%"><img src="docs/assets/characters/kiavi.jpg" width="108" alt="Kiavi"><br><b>Kiavi</b><br>Chute de impacto e teias</td>
-    <td align="center" width="25%"><img src="docs/assets/characters/rien.jpg" width="108" alt="Rien"><br><b>Rien</b><br>Ondas sonoras</td>
-    <td width="25%"></td>
-    <td width="25%"></td>
+    <td align="center"><img src="docs/assets/characters/profiles/axel-profile.png" width="140" alt="Axel"><br><strong>Axel</strong><br><sub>Protagonista e mestre dos cortes</sub></td>
+    <td align="center"><img src="docs/assets/characters/profiles/sisi-profile.png" width="140" alt="Sisi"><br><strong>Sisi</strong><br><sub>Mentora de Cálculo I</sub></td>
   </tr>
 </table>
 
-**Axel** é o protagonista e orientador da aventura. Seus equipamentos representam instrumentos narrativos para enfrentar os desafios dos reinos. **Sisi** conduz a jornada matemática e apresenta estados emocionais relacionados ao progresso em cada conteúdo. **Lorde Elástico** e **Rei Torq** representam os desafios de carregamento axial e torção, respectivamente. **Boj** é o antagonista do capítulo complementar de Flexão: seu arco transforma disparos em cargas concentradas aplicadas às vigas. **Kiavi** e **Rien** são personagens selecionáveis no perfil do jogador: Kiavi combina chute de impacto e teias, com personalidade aventureira e festeira; Rien domina ondas sonoras e tem afinidade com música, mar e artes. A escolha é visual, reversível e não altera as regras acadêmicas, a pontuação ou a dificuldade das campanhas. O arquivo de personagens de Boj apresenta quatro poses oficiais — neutro, preparação, ataque e provocação — e sua ficha também integra as Crônicas da Torre.
+### Antagonistas
 
-As artes acima foram extraídas do próprio jogo. As quatro poses de Boj estão incorporadas ao capítulo de Flexão e são reutilizadas no arquivo de personagens, nas cenas narrativas, nos confrontos e no laboratório. A opção de galeria de mangás foi retirada na versão V15.
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/villains/profiles/lorde-elastico-profile.png" width="140" alt="Lorde Elástico"><br><strong>Lorde Elástico</strong><br><sub>Carregamento axial</sub></td>
+    <td align="center"><img src="docs/assets/villains/profiles/rei-torq-profile.png" width="140" alt="Rei Torq"><br><strong>Rei Torq</strong><br><sub>Torção</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-neutral.webp" width="140" alt="Boj"><br><strong>Boj</strong><br><sub>Flexão · arqueiro das vigas</sub></td>
+  </tr>
+</table>
 
-## Como jogar
+### Perfis jogáveis · Kiavi e Rien
 
-1. Acesse [STRUX Online](https://valewnatalina.github.io/strux/) em um navegador atualizado e conectado à internet.
-2. Na abertura, escolha entrar na conta ou conhecer o funcionamento do jogo. A entrada apresenta uma animação de corte da logo com efeito sonoro.
-3. Crie uma conta ou faça login. Novos cadastros podem exigir confirmação por código enviado ao e-mail.
-4. No primeiro acesso, leia o aviso de privacidade e, caso concorde, registre o aceite. A participação no piloto é voluntária e destinada a maiores de 18 anos.
-5. No perfil, escolha Kiavi ou Rien para representar você; depois explore os personagens, escolha uma campanha e avance por seus conteúdos, respondendo aos desafios.
-6. Utilize as dicas quando necessário, consulte explicações e registre seu entendimento para planejar revisões.
-7. Acompanhe as conquistas e o progresso. O sistema sincroniza dados com a conta e oferece restauração do estado da interface.
-8. Ao final, utilize **Avaliar o jogo** no menu da capa para enviar sua experiência e sugestões.
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/characters/kiavi.jpg" width="140" alt="Kiavi"><br><strong>Kiavi</strong><br><sub>Chutes e teias · aventureira e festeira</sub></td>
+    <td align="center"><img src="docs/assets/characters/rien.jpg" width="140" alt="Rien"><br><strong>Rien</strong><br><sub>Ondas sonoras · música, mar e artes</sub></td>
+  </tr>
+</table>
 
-O jogo não exige que o jogador utilize o painel administrativo. Os controles de conta ficam na capa, mantendo as telas internas dedicadas à aprendizagem.
+Os dois personagens estão disponíveis no perfil e na jornada complementar, com escolha reversível e persistência local. A identidade pode aparecer no avatar, nas cenas narrativas e em confrontos. O módulo V22 introduz poderes desbloqueáveis: nível 3 (ataque) e nível 5 (defesa), com uma ativação por partida elegível. Ataque: +3 de dano em acerto contra guardião regional vivo; defesa: reduz 5 da perda normal de 15 em erro. Não acumula com bônus de dano ou escudo integral. Não muda XP, notas, questões, gabaritos ou desbloqueios acadêmicos. Flexão e capítulos clássicos não recebem alteração de regras desses poderes.
+
+As versões V18–V22 acrescentam presença narrativa, apresentação inicial, efeitos de acerto e erro, sons sintetizados e ambientação visual. Preferências de som, movimento e qualidade são respeitadas conforme a documentação do módulo. Testes automatizados estão disponíveis no repositório; validação visual e sonora em navegador permanece pendente.
+
+Veja [documentação dos perfis e poderes](docs/perfis-jogador.md). Os JPEGs oficiais otimizados são prévias temporárias enquanto se recuperam as artes-mestre PNG.
+
+### Companheiros · Patas pelo Campus
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/companions/poses/pipoca-pose-01.webp" width="140" alt="Pipoca"><br><strong>Pipoca</strong><br><sub>Sabedoria</sub></td>
+    <td align="center"><img src="docs/assets/companions/poses/sorriso-pose-01.webp" width="140" alt="Sorriso"><br><strong>Sorriso</strong><br><sub>Criatividade</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/companions/poses/junior-pose-01.webp" width="140" alt="Júnior"><br><strong>Júnior</strong><br><sub>Exploração</sub></td>
+    <td align="center"><img src="docs/assets/companions/poses/grandao-pose-01.webp" width="140" alt="Grandão"><br><strong>Grandão</strong><br><sub>Coragem e proteção</sub></td>
+  </tr>
+</table>
+
+> A galeria preserva os quatro retratos PNG existentes e usa prévias WebP extraídas do jogo para Boj e os cães. A galeria também usa os dois JPEGs oficiais dos perfis jogáveis. O padrão final é PNG; conversão e revisão visual das prévias ainda estão pendentes. Consulte o [guia de assets](docs/assets-visuais.md) e o [inventário de personagens](docs/assets/characters-manifest.json).
+
+### Personagens centrais
+
+- **Axel:** protagonista da aventura. Seus equipamentos e habilidades fazem parte da identidade narrativa do jogo.
+- **Sisi:** conduz o treinamento de Cálculo I e acompanha a jornada matemática.
+- **Lorde Elástico:** representa os desafios relacionados ao carregamento axial.
+- **Rei Torq:** representa os desafios relacionados à torção.
+- **Boj:** antagonista do capítulo de Flexão. Utiliza arco e flechas para aplicar forças concentradas às vigas, conectando a narrativa ao comportamento estrutural estudado no capítulo.
+
+### Boj e o capítulo de Flexão
+
+Boj possui quatro poses oficiais incorporadas ao jogo: **neutro, preparação, ataque e provocação**. Sua ficha de personagem integra o arquivo narrativo do capítulo.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/villains/poses/boj-neutral.webp" width="115" alt="Boj: Neutro"><br><sub>Neutro</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-prepare.webp" width="115" alt="Boj: Preparação"><br><sub>Preparação</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-attack.webp" width="115" alt="Boj: Ataque"><br><sub>Ataque</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-taunt.webp" width="115" alt="Boj: Provocação"><br><sub>Provocação</sub></td>
+  </tr>
+</table>
+
+No laboratório, cada disparo acrescenta **4 kN** à carga concentrada, até o limite didático de **40 kN**. A alteração atualiza a resposta da viga e suas representações de reações, esforço cortante, momento fletor e deformada.
+
+As poses são utilizadas no arquivo de personagens, nas cenas narrativas e no laboratório. O personagem não é apenas decorativo: sua ação funciona como representação visual da aplicação de carga.
 
 ## Campanhas e conteúdos
 
-O catálogo inicial da migração 002 contém **250 questões**, **43 conteúdos**, **250 versões iniciais de questões** e **684 alternativas**. As questões são de múltipla escolha ou resposta numérica, conforme o conteúdo.
+O STRUX reúne quatro frentes de aprendizagem na página inicial: três capítulos de engenharia e um treinamento de apoio em Cálculo I.
 
-| Campanha | Conteúdos | Questões | Ênfase |
+### Catálogo clássico
+
+O catálogo relacional documentado contém **250 questões**, distribuídas em **43 conteúdos**, com 250 versões iniciais, 684 alternativas e gabaritos associados.
+
+| Frente de aprendizagem | Conteúdos | Questões clássicas | Ênfase |
 |---|---:|---:|---|
-| Capítulo 5 — Carregamento axial | 14 | 80 | Tensões, deformações, cortes, compatibilidade e rigidez |
-| Capítulo 7 — Torção | 21 | 90 | Torque, tensão cisalhante, momento polar e ângulo de torção |
-| Cálculo I | 8 | 80 | Funções, derivadas, integrais e aplicações |
-| **Total** | **43** | **250** | |
+| Capítulo 5 — Carregamento axial | 14 | 80 | Força normal, tensão, deformação, compatibilidade e rigidez |
+| Capítulo 7 — Torção | 21 | 90 | Torque, tensão de cisalhamento, momento polar e ângulo de torção |
+| Cálculo I — Treinamento com Sisi | 8 | 80 | Funções, derivadas, integrais e aplicações |
+| **Total clássico** | **43** | **250** | |
 
 ### Capítulo 5 — Carregamento axial
 
-Fundamentos; cortes; unidades; cálculos; diagramas; compatibilidade; treliças; geometria; integração; rigidez efetiva; temperatura; método de prova; geometria variável; peso próprio.
+O capítulo trabalha, entre outros, os seguintes conteúdos:
+
+- Fundamentos de carregamento axial.
+- Cortes e diagramas de força normal.
+- Unidades, tensão normal e deformação específica.
+- Alongamento e rigidez axial.
+- Compatibilidade de deslocamentos.
+- Treliças e geometria de barras.
+- Integração e carregamentos variáveis.
+- Efeitos térmicos, peso próprio e dimensionamento.
+
+O capítulo possui identidade visual própria e mantém a navegação por regiões, questões, explicações e desafios.
 
 ### Capítulo 7 — Torção
 
-Fundamentos; cinemática; sinais; unidades; cortes; binário; diagramas de torque; momento polar; tensão; rigidez; distribuição radial; dimensionamento; seção tubular; ângulo de torção; série; compostos; compatibilidade; seções variáveis; diagramas; torque distribuído; método de prova.
+O capítulo aborda:
+
+- Fundamentos e cinemática da torção.
+- Convenções de sinais e unidades.
+- Cortes e diagramas de torque.
+- Momento polar de inércia.
+- Tensão de cisalhamento.
+- Rigidez torsional e distribuição radial.
+- Dimensionamento de eixos maciços e tubulares.
+- Ângulo de torção.
+- Eixos compostos, compatibilidade e seções variáveis.
+- Torque distribuído e situações de prova.
 
 ### Cálculo I — Treinamento com Sisi
 
-Funções; derivadas; integrais definidas; integrais indefinidas; regras de integração; área sob curvas; máximos e mínimos; condições iniciais.
+O treinamento de apoio contempla:
+
+- Funções.
+- Derivadas.
+- Integrais definidas e indefinidas.
+- Regras de integração.
+- Área sob curvas.
+- Máximos e mínimos.
+- Condições iniciais.
+
+Cálculo I é apresentado como apoio à jornada de engenharia, sem substituir o estudo dos capítulos de Resistência dos Materiais.
 
 ### Capítulo complementar — Flexão
 
-A campanha de Flexão é implementada no cliente e complementa o catálogo inicial persistido no banco. Possui **12 regiões e 90 questões**, com navegação por mapa, progressão própria, revisão, indicadores de desempenho e cenas opcionais nas Crônicas da Torre. O laboratório utiliza o modelo de Euler–Bernoulli para vigas, com controles de vão, posição e intensidade das cargas, material e condições de apoio. No laboratório, os disparos de Boj representam incrementos de 4 kN na carga concentrada (até 40 kN); cada disparo recalcula as reações, os diagramas de esforço cortante e momento fletor e a linha elástica. A visualização é didática, com deformação amplificada, e não substitui dimensionamento profissional.
+O capítulo de Flexão está implementado no cliente e possui **12 regiões e 90 questões próprias**. A campanha inclui:
 
-## Progressão e recompensas
+- Navegação por mapa e progressão por regiões.
+- Conteúdo organizado em fundamentos, aplicações, esforços, tensões, curvatura e estruturas compostas.
+- Questões com respostas numéricas e alternativas.
+- Revisão e indicadores próprios de desempenho.
+- Cenas narrativas e ficha do antagonista Boj.
+- Laboratório interativo de vigas.
 
-<table>
-<tr><td align="center"><img src="docs/assets/sword.png" width="140" alt="Espada de Axel"><br><b>Espada de Axel</b></td><td align="center"><img src="docs/assets/sandal.png" width="140" alt="Chinela de Axel"><br><b>Chinela de Axel</b></td></tr>
-</table>
+O laboratório utiliza relações de mecânica dos materiais compatíveis com o modelo de **Euler–Bernoulli** para vigas esbeltas. Permite explorar vão, posição e intensidade das cargas, geometria, material e condições de apoio. A visualização da deformada é didática e pode ser amplificada para facilitar a observação.
 
-- **XP e níveis:** a prática gera eventos de experiência associados às tentativas. O cálculo oficial é realizado no servidor, conforme as regras de cada campanha. A interface original também mantém lógica local de pontuação.
-- **Itens e conquistas:** equipamentos, relíquias, cartas, habilidades e colecionáveis compõem o catálogo de artefatos. Alguns itens são permanentes; outros dependem de critérios de desempenho.
-- **Batalhas finais:** consolidam a jornada dos capítulos de Resistência dos Materiais. O banco registra a conclusão por sessão, associada à campanha.
-- **Revisões:** o jogador classifica seu entendimento como compreendido, precisa revisar ou tem dúvida. As avaliações alimentam o calendário de revisão e o banco de dúvidas.
-- **Planejamento:** metas de prova permitem organizar as campanhas que serão estudadas.
-- **Desafio Supremo:** um desafio secreto de exploração do universo de Axel permite desbloquear um colecionável permanente de raridade suprema. Não concede XP, poderes ou vantagens acadêmicas. O código é validado no servidor; a solução, as pistas específicas e as imagens que a revelam não são documentadas publicamente.
+Os resultados do laboratório são modelos educacionais idealizados. Não substituem análise estrutural profissional, dimensionamento normativo ou validação de projetos reais.
+
+### Exercícios adicionais
+
+Além do catálogo clássico e do capítulo de Flexão, o portal disponibiliza **63 exercícios adicionais**, organizados por disciplina e nível de dificuldade. A interface de estudo reúne esses exercícios com o capítulo de Flexão na área identificada como **Expansão e Flexão · 153**.
+
+Os exercícios adicionais não devem ser confundidos com as 250 questões clássicas persistidas no catálogo relacional.
+
+## Sistemas de aprendizagem
+
+### Prática adaptativa
+
+O treinamento adaptativo seleciona questões considerando o histórico de respostas, o nível de dificuldade, a variedade de conteúdos e as habilidades com menor evidência de domínio.
+
+- Quatro níveis: fundamentos, aplicação, avançado e integração.
+- Sessões de até oito questões.
+- Priorização de conteúdos com erros recorrentes ou pouca evidência de prática.
+- Seleção que pode ajustar a dificuldade após uma resposta incorreta.
+- Relatório de desempenho ao final da sessão.
+
+O algoritmo utiliza evidências de tentativas registradas. Um acerto isolado não é tratado como comprovação definitiva de domínio.
+
+### Atlas do conhecimento
+
+O **Atlas do conhecimento** reúne indicadores acadêmicos e recomendações de estudo. A interface separa:
+
+- Campanhas clássicas — 250 questões.
+- Expansão e Flexão — 153 questões.
+
+É possível filtrar por conteúdo e período, incluindo histórico completo, últimos 7 dias e últimos 30 dias. Os indicadores incluem tentativas, acertos, taxa de acerto, habilidades e conteúdos que merecem reforço.
+
+O Atlas também mantém um histórico local de confirmações de respostas clássicas, limitado a até 2.000 registros por conta neste navegador.
+
+### Revisão inteligente e caminhos de estudo
+
+O sistema organiza prioridades a partir das questões respondidas e dos erros registrados. As sugestões relacionam a questão ao conteúdo correspondente e podem direcionar o jogador para:
+
+- Revisar o conceito.
+- Consultar fórmulas e glossário.
+- Abrir uma demonstração ou laboratório.
+- Realizar treinamento complementar.
+- Retomar conteúdos com dificuldade.
+
+As recomendações são orientações de estudo derivadas do histórico disponível, não diagnósticos automáticos de aprendizagem.
+
+### Eri e dicas graduais
+
+O sistema de dicas oferece apoio em etapas. Os níveis de dica podem ser associados à questão e à tentativa respondida, permitindo registrar o uso de ajuda durante a atividade.
+
+### Biblioteca técnica
+
+A biblioteca reúne recursos complementares, organizados por disciplina:
+
+- Fórmulas.
+- Glossário.
+- Baralho de conceitos.
+- Demonstrações e simulações.
+- Laboratórios de apoio.
+
+Esses recursos complementam as questões e as resoluções. Não substituem o conteúdo acadêmico de referência.
+
+### Representação matemática e diagramas
+
+A apresentação matemática utiliza um parser interno que gera estruturas MathML para expressões reconhecidas, preservando o texto original da questão. Diagramas técnicos mantêm eixos, sinais, legendas e geometria relevantes para a interpretação.
+
+A precisão científica deve prevalecer sobre efeitos visuais. Nenhuma animação ou ilustração deve alterar o significado físico de uma questão.
+
+## Progressão, exploração e recompensas
+
+O STRUX combina progressão acadêmica e elementos de jogo.
+
+- **XP:** eventos de experiência associados às tentativas e às regras de progressão.
+- **Níveis e combos:** feedback de desempenho durante as atividades.
+- **Batalhas:** confrontos vinculados à conclusão de etapas e campanhas.
+- **Artefatos:** equipamentos, relíquias, cartas, habilidades e colecionáveis.
+- **Museu de engenharia:** acervo de itens e lembranças conquistadas.
+- **Missões:** objetivos de exploração e acompanhamento da jornada.
+- **Revisões:** classificação do entendimento e registro de dúvidas.
+- **Metas de prova:** planejamento de conteúdos a estudar.
+
+O catálogo relacional documentado registra 59 artefatos. Recursos adicionais da jornada, como moedas, companheiros e missões, possuem armazenamento local no navegador e não devem ser confundidos com registros acadêmicos persistidos no Supabase.
+
+### Crônicas da Torre e Convergência
+
+As Crônicas ampliam o universo narrativo por meio de cenas, personagens e registros de exploração. A jornada inclui uma provação de cinco fases associada às Crônicas da Convergência, utilizada como etapa adicional de acesso ao Desafio Supremo quando habilitada pela configuração do servidor.
+
+A Convergência funciona como percurso narrativo e desafio complementar; não substitui os capítulos acadêmicos principais.
+
+### Desafio Supremo
+
+O Desafio Supremo é um desafio secreto ligado à sala de Axel e ao desbloqueio de um colecionável permanente.
+
+- A tentativa é validada pelo servidor.
+- O sistema registra o resultado e a quantidade de tentativas, sem armazenar o texto digitado como solução.
+- O colecionável é permanente.
+- A recompensa é exclusivamente narrativa e visual: não concede XP, atributos, habilidades ou vantagem acadêmica.
+- A solução e as pistas específicas não são publicadas nesta documentação.
+
+## Patas pelo Campus
+
+**Patas pelo Campus** incorpora ao universo do STRUX quatro companheiros inspirados nos cães presentes no ambiente universitário.
+
+| Companheiro | Característica narrativa | Valor associado |
+|---|---|---|
+| Pipoca | A sábia | Sabedoria |
+| Sorriso | O trapaceiro | Criatividade |
+| Júnior | O coração do grupo | Perseverança |
+| Grandão | O protetor | Coragem |
+
+O sistema inclui exploração, pistas, resgate, diálogos, perguntas, níveis de amizade e cenas narrativas. A progressão dos companheiros é complementar à aprendizagem acadêmica e não altera a correção das questões clássicas.
+
+### Experimento de equilíbrio
+
+O módulo também apresenta um laboratório livre no qual o jogador pode explorar o equilíbrio de uma viga biapoiada idealizada. Os controles permitem variar:
+
+- Massa representada pela carga.
+- Vão da viga.
+- Posição da carga.
+- Exibição dos vetores.
+
+O experimento utiliza \(g = 9{,}81\ \text{m/s}^2\) e apresenta a distribuição das reações de apoio. Trata-se de uma simulação didática simplificada, sem peso próprio da viga.
+
+**Persistência:** o progresso dos companheiros e os recursos adicionais dessa jornada são mantidos no navegador. O aviso de privacidade informa que esses recursos não são enviados ao servidor.
 
 ## Painel administrativo
 
-O acesso administrativo utiliza a mesma autenticação do jogo. A opção **Administração** é exibida somente quando o servidor reconhece a permissão correspondente à conta. O painel oferece:
+O painel administrativo utiliza a autenticação do portal e só é disponibilizado quando o servidor confirma a permissão da conta. A autorização é verificada nas operações administrativas; ocultar um botão na interface não é considerado controle de segurança.
 
-| Área | Indicadores e recursos |
+Entre os recursos previstos no código estão:
+
+| Área | Informações e recursos |
 |---|---|
-| Visão geral | Jogadores, sessões, tempo ativo, tentativas, acertos, erros e desempenho por campanha |
-| Jogadores | Relatórios individuais, progresso, uso de dicas, XP, conquistas, revisões e dúvidas |
-| Avaliações | Notas de facilidade, clareza, utilidade e estabilidade; dispositivos; problemas e comentários |
-| Exportação | Arquivos CSV compatíveis com planilhas, para análise autorizada |
+| Visão geral | Jogadores, sessões, tempo estimado de atividade, tentativas e desempenho |
+| Jogadores | Relatórios individuais, progresso e histórico de utilização |
+| Avaliações | Notas de satisfação, clareza, utilidade e estabilidade, além de comentários |
+| Consultas acadêmicas | Indicadores de questões, revisões e recursos de apoio |
+| Exportação | Arquivos CSV para análise autorizada |
 
-O tempo ativo é uma estimativa de utilização, não uma medida de atenção. Os filtros e as regras de agregação estão definidos nas funções administrativas; as contas administrativas são excluídas das estatísticas gerais por padrão. Os registros são destinados ao acompanhamento da beta, e não a atribuir notas.
+O tempo de atividade é uma estimativa baseada em visibilidade, foco e interação recente com a página. Não representa uma medida de atenção, concentração ou tempo efetivo de estudo.
+
+O painel depende da configuração correta das funções RPC e das permissões no Supabase. Sua presença no código não substitui testes com contas comuns e administrativas no ambiente real.
 
 ## Arquitetura e tecnologias
 
 ![Diagrama da arquitetura do STRUX](docs/assets/arquitetura.svg)
 
+O STRUX utiliza uma arquitetura web estática integrada a serviços gerenciados. O portal coordena autenticação, carregamento do jogo, persistência e acesso administrativo.
+
 | Camada | Tecnologia | Responsabilidade |
 |---|---|---|
-| Apresentação | HTML5, CSS3, JavaScript | Interface, animações, acessibilidade e interação |
-| Jogo | JavaScript, iframe e ponte de eventos | Campanhas, estado local, atividades e feedback |
-| Hospedagem | GitHub Pages | Distribuição estática do portal e dos recursos públicos |
-| Autenticação | Supabase Auth | Cadastro, login, confirmação por e-mail e recuperação de senha |
-| API | Supabase JS / RPC | Leitura de dados e chamadas autenticadas às funções PostgreSQL |
-| Persistência | PostgreSQL (Supabase) | Catálogo, perfis, tentativas, XP, conquistas, avaliações e restauração |
-| Segurança | RLS, constraints, transações e funções SQL | Isolamento de jogadores, consistência e autorização |
+| Portal | HTML5, CSS3 e JavaScript | Autenticação, carregador, navegação e integração |
+| Jogo | HTML, CSS e JavaScript carregados em iframe | Campanhas, mapas, questões, narrativa e laboratórios |
+| Distribuição | GitHub Pages | Hospedagem do portal e dos recursos públicos |
+| Autenticação | Supabase Auth | Cadastro, confirmação, login e recuperação de senha |
+| API | Supabase JS v2, PostgREST e RPC | Comunicação autenticada com o backend |
+| Persistência | PostgreSQL / Supabase | Catálogo, tentativas, sessões, XP, revisões e feedback |
+| Segurança | RLS, restrições, funções SQL e esquemas privados | Isolamento de dados e autorização |
+| Matemática | Parser interno e MathML | Apresentação de expressões matemáticas |
+| Diagramas | SVG e recursos gráficos incorporados | Representação de estruturas e fenômenos físicos |
 
 ### Fluxo de execução
 
-O navegador carrega `index.html`, inicia a preparação dos quatro arquivos binários públicos e autentica o usuário. Na V15, os downloads são antecipados e executados em paralelo. O carregador verifica os hashes SHA-256 dos arquivos e do pacote reunido, descompacta o conteúdo gzip e prepara a interface do jogo. A recuperação autenticada do progresso ocorre em paralelo com a preparação dos recursos; a entrada depende do sucesso das duas etapas.
+1. O navegador abre o portal hospedado no GitHub Pages.
+2. O jogador cria uma conta ou autentica-se pelo Supabase Auth.
+3. Antes da primeira participação, o portal apresenta o aviso de privacidade e solicita o aceite.
+4. O carregador obtém as quatro partes do pacote do jogo e confere tamanho e hash SHA-256.
+5. Em paralelo, o portal consulta o ponto de restauração autorizado da conta.
+6. O jogo só é iniciado quando os recursos e a recuperação necessária são concluídos.
+7. O conteúdo é apresentado em iframe, com uma ponte controlada para comunicação com o portal.
+8. Respostas, atividade e operações acadêmicas são encaminhadas ao backend por funções e endpoints autorizados.
 
-Durante as campanhas, a ponte de eventos encaminha as operações de registro para o portal. Uma fila local auxilia o reenvio de operações temporariamente indisponíveis. As funções do banco validam a identidade e as regras de gravação. O painel consulta agregações administrativas por RPC, sem abrir acesso direto às tabelas privadas.
+### Distribuição dos recursos do jogo
 
-## Modelagem do banco de dados
+O pacote principal é dividido em quatro arquivos binários:
 
-A modelagem relacional foi organizada por domínio, com chaves primárias, estrangeiras, restrições de unicidade e validações de domínio. A separação entre entidades procura atender aos princípios de normalização até a **terceira forma normal (3FN)**, reduzindo redundâncias e anomalias de atualização. Existem estados derivados materializados e um ponto de restauração JSONB deliberadamente separado do modelo transacional; portanto, não se afirma que todo o armazenamento seja estritamente normalizado.
+- jogo-v6-01.bin
+- jogo-v6-02.bin
+- jogo-v6-03.bin
+- jogo-v6-04.bin
 
-As migrações 001–011 definem **24 tabelas próprias do STRUX** (18 em `public`, 6 em `strux_private`), além de funções, gatilhos e visões. `auth.users` é uma tabela gerenciada pelo Supabase e não está incluída nessa contagem.
+O portal confere o tamanho e o hash SHA-256 de cada parte antes de utilizá-la. Há uma origem alternativa de download no próprio repositório para recuperação de falhas de entrega.
 
-### Identidade, catálogo e tentativas
+O carregamento é feito sob demanda, após autenticação e aceite de privacidade. Os arquivos binários são recursos públicos do jogo; não devem conter credenciais, chaves secretas ou dados privados de jogadores.
+
+### Separação de responsabilidades
+
+- O portal controla identidade, sessão, aceite, carregamento, sincronização e autorização administrativa.
+- O jogo controla a apresentação das campanhas e as interações do jogador.
+- O backend valida operações persistidas, permissões e regras de gravação.
+- O navegador mantém estados locais necessários à continuidade e às funcionalidades explicitamente locais.
+- O painel administrativo utiliza uma interface isolada e uma lista limitada de operações RPC permitidas.
+
+## Persistência e modelagem de dados
+
+O STRUX utiliza o Supabase para autenticação e persistência de dados acadêmicos. O modelo relacional documentado está organizado por domínios:
+
+- Identidade e perfis.
+- Campanhas, conteúdos, questões, versões e alternativas.
+- Sessões, atividade e tentativas.
+- XP, batalhas e artefatos.
+- Revisões, dúvidas, metas de prova e estado de Sisi.
+- Aceites de privacidade e feedback.
+- Restauração de progresso.
+- Tentativas do Desafio Supremo.
+
+### Registros no servidor
+
+Entre as operações que utilizam o backend estão:
+
+- Abertura e encerramento de sessões.
+- Registro de atividade.
+- Registro de tentativas de questões clássicas.
+- Validação de respostas e eventos de XP.
+- Conclusão de batalhas.
+- Revisões e dúvidas associadas às tentativas.
+- Metas de prova.
+- Aceite e feedback da beta.
+- Consulta administrativa.
+- Consulta e tentativa do Desafio Supremo.
+- Leitura e gravação do ponto de restauração.
+
+A fila local de respostas permite manter operações pendentes durante falhas temporárias de rede e reenviá-las posteriormente. O portal sinaliza registros pendentes e alerta o jogador antes de encerrar uma sessão quando ainda existem operações não confirmadas.
+
+### Restauração e sincronização
+
+O ponto de restauração utiliza um estado JSONB versionado e uma lista explícita de chaves permitidas. A gravação verifica a versão esperada, detecta conflitos e preserva uma cópia local antes de uma substituição confirmada pelo jogador.
+
+Essa sincronização não significa que todos os recursos do jogo sejam enviados à nuvem. O aviso de privacidade identifica como locais, entre outros, moedas, companheiros, missões e novos desafios da jornada complementar.
+
+### Documentação do esquema
+
+A documentação disponível em [docs/modelagem.md](docs/modelagem.md) descreve as migrações 001–011 e registra uma base de 24 tabelas próprias do STRUX — 18 no esquema public e 6 em strux_private — sem contar auth.users, gerenciada pelo Supabase.
+
+**Ressalva de rastreabilidade:** o portal atual também contém chamadas para a função strux_eri_registrar, que não aparece na lista de contratos RPC da documentação de modelagem consultada. Portanto, a contagem de tabelas e a sequência de migrações documentadas devem ser tratadas como uma referência de esquema disponível, não como inventário confirmado de todo o banco atualmente implantado. A documentação do banco precisa ser reconciliada com as migrações e funções efetivamente instaladas antes de uma auditoria ou implantação nova.
+
+A modelagem relacional procura seguir princípios de normalização até a terceira forma normal. O estado JSONB de restauração e alguns estados derivados são escolhas deliberadas de compatibilidade e desempenho, não uma afirmação de que todo o armazenamento seja estritamente normalizado.
+
+### Diagramas do banco
 
 ![DER de identidade, catálogo e tentativas](docs/assets/der-catalogo.svg)
-
-Cada conta tem um perfil associado ao UUID de autenticação. Uma campanha agrupa conteúdos, os conteúdos agrupam questões e cada questão possui versões próprias. Uma versão pode ter alternativas e um gabarito privado. Tentativas referenciam a versão respondida, preservando o histórico mesmo se uma questão for revisada. As sessões e os minutos de atividade são identificados por jogador.
-
-### Progressão, conquistas e revisões
 
 ![DER de progressão e conquistas](docs/assets/der-progressao.svg)
 
 ![DER de revisões, metas e Sisi](docs/assets/der-revisao.svg)
 
-A relação N:N entre jogadores e artefatos é resolvida pela tabela associativa `strux_jogador_artefatos`. O XP é registrado como evento vinculado à tentativa, e as avaliações de revisão são vinculadas a uma tentativa específica. Metas de prova possuem uma relação N:N com campanhas. O estado de Sisi é associado ao par jogador/conteúdo.
-
-### Restauração, privacidade e desafio
-
 ![DER de restauração, privacidade e desafio](docs/assets/der-privacidade.svg)
 
-A restauração utiliza uma linha por jogador com versão e estado JSONB. As avaliações de experiência referenciam o aceite correspondente. O Desafio Supremo registra o resultado das tentativas com identificador de requisição, sem guardar o texto dos chutes. O prêmio é armazenado no mesmo catálogo de conquistas, sem criar uma segunda coleção.
+## Segurança, privacidade e limites
 
-> Nos diagramas, o prefixo `strux_` foi omitido por legibilidade. As caixas roxas representam entidades privadas ou gerenciadas pelo serviço de autenticação. As relações são lidas da entidade referenciada para a dependente; as cardinalidades representam limites estruturais do esquema, não a quantidade de registros em produção.
+A beta possui um aviso de privacidade apresentado antes da participação. Segundo o aviso atualmente incorporado ao portal:
 
-### Organização por domínio
+- A participação nos testes é voluntária, destinada a maiores de 18 anos e não interfere em notas acadêmicas.
+- O cadastro utiliza e-mail, nome ou apelido e código da conta.
+- Durante o jogo podem ser registrados sessões, minutos estimados, questões, respostas, acertos, erros, dicas, tempo de resolução, XP, conquistas, revisões, dúvidas, metas, progresso e tentativas do Desafio Supremo.
+- Administradores autorizados podem consultar e exportar relatórios.
+- O GitHub Pages hospeda o código e os recursos públicos, não os registros individuais dos jogadores.
+- O contato indicado para solicitações sobre dados é strux.suporte@gmail.com.
 
-| Domínio | Tabelas (prefixo `strux_` omitido) |
-|---|---|
-| Identidade | jogadores, administradores |
-| Catálogo | campanhas, conteudos, questoes, questoes_versoes, alternativas, gabaritos |
-| Atividade | sessoes_jogo, intervalos_atividade, tentativas |
-| Progressão | eventos_xp, batalhas_finais, artefatos, jogador_artefatos |
-| Revisão | avaliacoes_revisao, duvidas, metas_prova, meta_campanhas, estado_sisi |
-| Restauração | restauracoes_v14 |
-| Privacidade e feedback | aceites_beta, feedback_beta |
-| Desafio secreto | supremo_tentativas |
+O aviso informa que ainda não há prazo fixo de exclusão automática. A equipe deve revisar a necessidade de conservação ao encerrar o piloto e formalizar as responsabilidades de tratamento de dados antes de ampliar os testes.
 
-Para consultar as chaves, os detalhes de integridade, as funções de comunicação e a sequência de implantação, veja a **[documentação técnica da modelagem](docs/modelagem.md)**.
+### Controles técnicos
 
-## Segurança e privacidade
+- A autenticação é gerenciada pelo Supabase Auth.
+- Operações de negócio verificam a identidade autenticada.
+- RLS, restrições relacionais e funções SQL limitam o acesso aos registros.
+- Dados sensíveis, como gabaritos e permissões administrativas, não devem ser expostos em recursos públicos.
+- Operações administrativas verificam a permissão no servidor.
+- O portal não deve conter chave de serviço, senha SMTP, tokens privados ou credenciais administrativas.
+- O código do Desafio Supremo não deve ser publicado junto com seus recursos públicos.
 
-- A identidade é fornecida pelo Supabase Auth. O banco utiliza `auth.uid()` para restringir as operações à conta autenticada.
-- RLS e privilégios explícitos limitam o acesso aos registros. Gabaritos oficiais, permissões administrativas, restaurações e avaliações ficam no esquema privado.
-- Operações sensíveis são executadas por funções SQL com validações de autorização. Ocultar o botão administrativo, por si só, não é uma medida de segurança suficiente.
-- Chaves compostas, identificadores de requisição e restrições únicas evitam duplicação de determinadas operações. Bloqueios transacionais e controle de versões tratam concorrência e conflitos de restauração.
-- O aviso de privacidade é apresentado antes da primeira participação. São registrados dados de cadastro, utilização, respostas, progresso, aceite e avaliações, conforme o aviso. O contato de suporte é **strux.suporte@gmail.com**.
-- O site público não deve incluir chaves secretas, credenciais SMTP, tokens de sessão, exportações de jogadores, migrações contendo gabaritos nem a solução do desafio secreto.
+### Limites conhecidos
 
-**Limites conhecidos:** o pacote original do jogo ainda contém lógica de correção e respostas no navegador. Por isso, embora os registros oficiais sejam validados no servidor, a plataforma não é um ambiente de prova segura. A integridade do pacote não impede inspeção dos recursos públicos. O responsável pelo tratamento de dados e o prazo de conservação precisam ser formalmente definidos antes da ampliação dos testes. Para eventual pesquisa científica, devem ser verificadas as exigências éticas institucionais aplicáveis.
+O STRUX é uma ferramenta educacional em beta, não um ambiente de prova segura ou de fiscalização acadêmica.
+
+Embora o backend valide registros persistidos, o código do cliente e os recursos públicos podem ser inspecionados. A lógica de interação e parte da correção visual ocorrem no navegador. Por esse motivo, o jogo não deve ser utilizado como sistema antifraude ou como plataforma de avaliação de alto risco.
+
+O aceite da beta não autoriza, por si só, pesquisa científica, publicação de dados identificáveis ou uso dos registros fora das finalidades descritas no aviso. Estudos com participantes devem observar as exigências éticas institucionais aplicáveis.
+
+## Estrutura do repositório
+
+A estrutura pública observada é compacta e centrada no portal estático:
+
+~~~text
+strux/
+├── index.html                 # Portal, autenticação, carregador e integrações
+├── jogo-v6-01.bin             # Parte 1 do pacote do jogo
+├── jogo-v6-02.bin             # Parte 2 do pacote do jogo
+├── jogo-v6-03.bin             # Parte 3 do pacote do jogo
+├── jogo-v6-04.bin             # Parte 4 do pacote do jogo
+├── .nojekyll                  # Publicação estática no GitHub Pages
+├── README.md                  # Visão geral e documentação pública
+├── tools/prepare_profiles.py  # Conversão local para PNG
+├── scripts/                   # Testes de regressão dos perfis
+├── .github/workflows/         # Validação automatizada dos perfis
+└── docs/
+    ├── modelagem.md           # Referência técnica do modelo de dados
+    ├── perfis-jogador.md       # Identidade e poderes dos perfis
+    ├── assets-visuais.md      # Padrão e processo de revisão de artes
+    └── assets/
+        ├── characters-manifest.json
+        ├── characters/profiles/
+        ├── villains/profiles/
+        ├── villains/poses/
+        ├── companions/poses/
+        ├── capa.jpg
+        ├── axel.png
+        ├── sisi.png
+        ├── lorde-elastico.png
+        ├── rei-torq.png
+        ├── sword.png
+        ├── sandal.png
+        ├── arquitetura.svg
+        └── diagramas DER
+~~~
+
+O repositório não apresenta um manifesto package.json ou uma etapa de build Node na raiz. A publicação atual entrega o portal estático diretamente pelo GitHub Pages. O código do portal e suas integrações estão concentrados em index.html; os recursos do jogo são distribuídos nos quatro arquivos binários.
+
+As migrações SQL operacionais e dados privados de correção devem permanecer no armazenamento privado da equipe, não no repositório público.
 
 ## Publicação e manutenção
 
-O repositório utiliza hospedagem estática gratuita via GitHub Pages. A implantação atual separa o portal do pacote de conteúdo, permitindo atualizar a maioria das funcionalidades sem reenviar os recursos pesados.
+### Configuração do GitHub Pages
 
-```text
-strux/
-├── index.html              # Portal, autenticação, carregador e integrações
-├── jogo-v6-01.bin           # Parte 1 do pacote gzip
-├── jogo-v6-02.bin           # Parte 2
-├── jogo-v6-03.bin           # Parte 3
-├── jogo-v6-04.bin           # Parte 4
-├── .nojekyll               # Publicação estática
-├── README.md               # Documentação pública
-└── docs/
-    ├── modelagem.md        # Documentação técnica do banco
-    └── assets/             # Artes e diagramas da documentação
-```
+A publicação atual utiliza:
+
+- Repositório: valewnatalina/strux.
+- Branch: main.
+- Diretório: / (root).
+- Arquivo de entrada: index.html.
+- Arquivo de configuração estática: .nojekyll.
+
+Endereço publicado: [https://valewnatalina.github.io/strux/](https://valewnatalina.github.io/strux/).
 
 ### Atualizar o portal
 
-1. Confirme quais migrações são necessárias à nova versão. Execute apenas as ainda não instaladas no ambiente correto, mantendo cópia de segurança antes de mudanças estruturais.
-2. Faça upload do `index.html` com esse nome exato para a raiz da branch `main`. Não renomeie nem substitua os quatro binários, a menos que a versão explicitamente altere o pacote e seus hashes.
-3. Confira a implantação em **Actions** e a configuração **Settings → Pages → Deploy from a branch → main → / (root)**.
-4. Teste o site publicado via HTTPS com uma conta comum e uma administrativa. Não execute o portal diretamente como `file://`.
-5. Confirme o funcionamento da sincronização, das permissões e da recuperação de progresso antes de divulgar alterações aos jogadores.
+1. Identifique os arquivos realmente afetados pela alteração.
+2. Faça cópia de segurança e confirme a branch de destino.
+3. Se houver alteração do pacote do jogo, atualize os arquivos binários correspondentes e os tamanhos e hashes SHA-256 declarados no carregador.
+4. Se houver mudança de banco, confira o schema instalado e aplique somente as migrações necessárias, na ordem correta e em ambiente apropriado.
+5. Não publique gabaritos privados, solução do Desafio Supremo, tokens ou chaves privilegiadas.
+6. Envie o index.html e os recursos alterados para a branch main.
+7. Acompanhe a implantação em Actions e confirme o estado de Settings → Pages.
+8. Teste o endereço publicado por HTTPS. Não valide o portal abrindo o arquivo como file://.
+9. Confirme login, aceite, carregamento dos binários, integridade dos recursos, restauração e operações de resposta.
+10. Teste com uma conta comum e uma conta administrativa antes de divulgar a atualização.
 
-Para provisionar um novo banco, utilize as migrações privadas originais, na sequência descrita na [documentação de modelagem](docs/modelagem.md). Os scripts operacionais não fazem parte da documentação pública, por conterem dados de correção e regras secretas. Não execute novamente migrações não idempotentes em uma base existente.
+### Verificações após uma atualização
 
-## Registro de atualização
+- Cadastro, confirmação de e-mail, login e recuperação de senha.
+- Aceite de privacidade antes da participação.
+- Carregamento das quatro partes do pacote e conferência SHA-256.
+- Acesso às quatro frentes de aprendizagem.
+- Navegação dos mapas e centralização das regiões.
+- Questões, alternativas, respostas numéricas e resoluções.
+- Renderização matemática e legibilidade dos diagramas.
+- Laboratório de Flexão e comportamento de Boj.
+- Revisão, Atlas, treinamento adaptativo e biblioteca técnica.
+- Registro e reenvio de respostas pendentes.
+- Restauração de progresso e tratamento de conflitos.
+- Atividade, XP, batalhas e conquistas.
+- Permissões administrativas e exportação.
+- Recursos locais de Patas pelo Campus.
+- Desafio Supremo e recuperação do colecionável.
+- Responsividade, acessibilidade e preferência por movimento reduzido.
+- Falhas de rede, desempenho e erros de execução.
 
-- **2027-01-01 — V22:** retrato no acesso ao perfil, poderes próprios desbloqueáveis e limitados a uma ativação por partida, entradas animadas de guardiões e ambientação visual no mapa de Flexão.
-- **2027-01-01 — V21:** sonorização sintetizada de personagens e disparo de Boj, feedback animado apenas em ações novas, transições e celebração de conquistas, respeitando som e movimento.
-- **2027-01-01 — V20:** efeitos visuais de acerto e incentivo à revisão para Kiavi e Rien, com respeito às preferências de movimento e sem mudanças nas regras acadêmicas.
-- **2027-01-01 — V19:** seleção visual na primeira abertura da jornada complementar, arquivo de Kiavi e Rien, opção de escolher depois e restauração da preferência anterior em caso de falha de gravação local.
-- **2027-01-01 — Presença narrativa do jogador:** Kiavi e Rien acompanham Axel na jornada complementar, respondem a cenas selecionadas das Crônicas, aparecem nos confrontos e celebram acertos sem modificar as regras acadêmicas.
-- **2027-01-01 — Perfis de jogador:** Kiavi e Rien adicionados como personagens selecionáveis, com retratos oficiais otimizados, poderes e descrições; escolha persistida no perfil local e reversível sem alterar o progresso acadêmico.
-- **2027-01-01 — Integração visual de Boj:** quatro poses oficiais, ficha de personagem e cenas de Flexão; o disparo no laboratório altera a carga concentrada e atualiza a resposta da viga. A animação da flecha e o feedback de impacto foram refinados nesta atualização.
-- **2027-01-01 — Capítulo complementar de Flexão:** documentação de 12 regiões, 90 questões e laboratório didático com modelo de Euler–Bernoulli.
+Nenhum teste deve ser declarado como executado sem ter sido realizado. A documentação descreve o código observado; não certifica automaticamente o ambiente de produção.
 
-## Estado do projeto
+## Estado atual do projeto
 
-**Versão documentada: V22 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão do portal identificada no código: V340.**
 
-| Área | Situação |
-|---|---|
-| Campanhas, interface e narrativa | Implementadas |
-| Capítulo complementar de Flexão e antagonista Boj | Implementados no cliente; validar animação, laboratório e experiência móvel |
-| Perfis de jogador Kiavi e Rien | Implementados no perfil; escolha persistida localmente e reversível |
-| Cadastro, login e registro de atividade | Implementados; testes iniciais confirmados |
-| Aceite e envio de avaliações | Implementados; registros iniciais confirmados |
-| Progresso em nuvem, XP e conquistas | Implementados; validação integrada em andamento |
-| Desafio Supremo | Implementado; requer validação da migração 011 e do fluxo real |
-| Painel e exportação de avaliações | Implementados; validar em produção |
-| Desempenho do carregamento V15 | Otimizado no código; medir em dispositivos reais |
-| Segurança, privacidade e testes coletivos | Validação pendente antes do lançamento definitivo |
+A tabela distingue a presença de implementação no código da necessidade de validação no ambiente real.
 
-Próximas etapas: testes com diferentes navegadores e celulares; conferência de registros e permissões com duas contas distintas; testes de concorrência e restauração; avaliação da experiência dos participantes; correção de falhas e análise pedagógica.
+| Área | Estado observado | Validação necessária |
+|---|---|---|
+| Portal, cadastro, login e recuperação | Implementados no código | Testar fluxos reais de autenticação |
+| Aceite de privacidade | Implementado | Conferir gravação e bloqueio antes do aceite |
+| Carregador e integridade SHA-256 | Implementados | Testar downloads e origem alternativa |
+| Catálogo clássico de 250 questões | Integrado ao Supabase | Conferir catálogo e gabaritos no banco implantado |
+| Carregamento axial e torção | Integrados ao pacote do jogo | Testes funcionais e regressivos |
+| Cálculo I com Sisi | Integrado ao pacote do jogo | Testes funcionais e matemáticos |
+| Flexão, 12 regiões e 90 questões | Implementados no cliente | Testar questões, mapas e laboratório |
+| Antagonista Boj | Quatro poses e integração ao laboratório | Conferir animação e atualização da carga |
+| Kiavi e Rien (módulo V22) | Perfis, narrativa, efeitos audiovisuais e poderes desbloqueáveis | Testar interface, áudio, regras e persistência local |
+| Exercícios adicionais e treinamento adaptativo | Implementados no cliente | Validar seleção e estatísticas com históricos reais |
+| Atlas e revisão inteligente | Implementados no cliente | Conferir consistência dos registros e filtros |
+| Biblioteca técnica e MathML | Implementadas no cliente | Testar expressões e dispositivos diferentes |
+| Sincronização e restauração do progresso | Implementadas no portal | Testar conflitos, falhas e troca de dispositivo |
+| Registro de tentativas e atividade | Integrado a RPCs | Testar persistência, idempotência e rede instável |
+| Painel administrativo | Implementado no portal | Testar permissões e consultas no Supabase |
+| Patas pelo Campus | Quatro companheiros e recursos locais | Testar persistência no navegador e experiência móvel |
+| Desafio Supremo | Interface e chamadas de validação no servidor | Conferir funções, configuração e fluxo real |
+| Privacidade e conservação de dados | Aviso incorporado ao portal | Formalizar prazos e responsabilidades |
+| Documentação do modelo de dados | Referência 001–011 disponível | Reconciliar funções Eri e schema atualmente implantado |
 
----
+### Divergências e pontos de atenção identificados
 
-**Acesso:** [valewnatalina.github.io/strux](https://valewnatalina.github.io/strux/)  
-**Suporte:** strux.suporte@gmail.com
+1. **Versão:** o README original indicava V16 Beta, e a atualização paralela dos perfis identifica V22 Beta. O portal atual continua declarando V340; V22 identifica a evolução dos perfis, não substitui o marcador do portal.
+2. **Sincronização:** o portal atual possui rotinas de registro de respostas, restauração e gravação em nuvem. Existe, porém, um comentário antigo no próprio index.html que ainda afirma que essas rotinas não estão habilitadas. O comentário precisa ser reconciliado em uma alteração específica do código.
+3. **Modelagem:** docs/modelagem.md documenta as migrações 001–011, mas não lista a chamada RPC de Eri presente no portal atual. O inventário completo do banco depende da conferência das migrações efetivamente instaladas.
+4. **Dados locais:** moedas, companheiros, missões e outros recursos complementares não são sincronizados como se fossem parte do histórico acadêmico do servidor.
+5. **Validação:** o estado descrito neste README foi confrontado com os arquivos públicos do repositório. Não foi realizada auditoria ao vivo no Supabase nem teste de ponta a ponta na publicação durante esta revisão.
 
-As imagens utilizadas nesta documentação pertencem ao conjunto de artes do STRUX. Os diagramas foram elaborados a partir da estrutura SQL do projeto. Nenhuma licença de distribuição de código ou arte é declarada aqui sem autorização expressa de seus responsáveis.
+## Próximas etapas
+
+Prioridade visual: recuperar as artes-mestre de Kiavi e Rien, concluir PNGs e revisar a galeria, além de capturar telas reais de mapas e laboratórios.
+
+1. Reconciliar a documentação de modelagem com todas as funções RPC atualmente utilizadas, especialmente as relacionadas a Eri.
+2. Consolidar uma documentação de continuidade no repositório, com estado atual, preferências aprovadas, decisões técnicas, histórico de alterações e passagem de sessão.
+3. Executar uma bateria de testes com contas distintas, incluindo conta comum e administrativa.
+4. Verificar restauração, conflitos, reenvio de respostas e sincronização em condições reais de rede.
+5. Testar Flexão, Boj, mapas, diagramas e laboratórios em diferentes resoluções e dispositivos.
+6. Validar a consistência matemática e dimensional das questões, alternativas, respostas e resoluções.
+7. Revisar as regras de privacidade, conservação e atendimento aos titulares antes de ampliar a participação.
+8. Realizar avaliação pedagógica estruturada, separando resultados observados de hipóteses sobre aprendizagem.
+
+## Créditos e contato
+
+- **Acesso ao jogo:** [valewnatalina.github.io/strux](https://valewnatalina.github.io/strux/)
+- **Repositório:** [github.com/valewnatalina/strux](https://github.com/valewnatalina/strux)
+- **Suporte:** strux.suporte@gmail.com
+
+As artes e os recursos visuais pertencem ao conjunto de materiais do STRUX. Os diagramas técnicos foram elaborados a partir da documentação de modelagem disponível. Este repositório não declara uma licença de redistribuição de código ou arte sem autorização expressa de seus responsáveis.
