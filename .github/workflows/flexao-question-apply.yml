@@ -1,0 +1,62 @@
+name: STRUX Flexao question clarity integration
+on:
+  push:
+    branches: [fix/flexao-question-clarity-figures]
+    paths: ['.github/workflows/flexao-question-apply.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Apply exact patch and independently check all answer keys
+        run: |
+          test "$(git hash-object index.html)" = f7f0265c66be3c6b1e2efe6c30789f50a3070f48
+          git apply --unidiff-zero --check patches/flexao-question-clarity.patch
+          git apply --unidiff-zero patches/flexao-question-clarity.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          STRUX_FIGURE_FIXTURE=/tmp/strux-flex-figures.html node --test tests/flexao-question-clarity.cjs
+          node scripts/test-player-narrative.cjs
+          node scripts/test-hero-onboarding.cjs
+      - name: Validate all focused figures in Chromium
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          python3 - <<'PY'
+          from pathlib import Path
+          for w in (360,768,1200):
+              Path(f"/tmp/flex-figure-wrapper-{w}.html").write_text(f'''<!doctype html><iframe id="frame" src="strux-flex-figures.html" width="{w}" height="900" style="border:0"></iframe><pre id="result">PENDING</pre><script>const f=document.getElementById("frame");f.addEventListener("load",()=>{{document.getElementById("result").textContent=f.contentDocument.getElementById("result").textContent}})</script>''')
+          PY
+          for WIDTH in 360 768 1200; do
+            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --window-size=1400,1050 --force-device-scale-factor=1 --virtual-time-budget=2000 --dump-dom "file:///tmp/flex-figure-wrapper-$WIDTH.html" > "/tmp/flex-figure-$WIDTH.html" 2> "/tmp/flex-figure-$WIDTH.log"
+            python3 -c 'import re,sys,json; m=re.search(r"<pre id=\"result\">(.*?)</pre>",open(sys.argv[1]).read()); print(m.group(1) if m else "Missing result"); assert m and m.group(1).startswith("FIGURES_PASS"); assert json.loads(m.group(1).split(" ",1)[1])["width"]==int(sys.argv[2])' "/tmp/flex-figure-$WIDTH.html" "$WIDTH"
+          done
+  apply:
+    needs: validate
+    if: github.ref == 'refs/heads/fix/flexao-question-clarity-figures'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: true
+      - name: Commit validated HTML only to isolated branch
+        run: |
+          test "$(git hash-object index.html)" = f7f0265c66be3c6b1e2efe6c30789f50a3070f48
+          git apply --unidiff-zero --check patches/flexao-question-clarity.patch
+          git apply --unidiff-zero patches/flexao-question-clarity.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          node --test tests/flexao-question-clarity.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m 'fix: improve scientific clarity and targeted Flexao figures'
+          git push origin HEAD:refs/heads/fix/flexao-question-clarity-figures
