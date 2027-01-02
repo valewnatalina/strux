@@ -17,6 +17,7 @@ CHECKS = {
     "staleControls", "profileOnly", "mapDisposal",
     "memoryVisible", "memoryWrong", "memorySaved", "memoryReplay", "memoryPanelRetained", "memoryStale", "memoryFits",
     "labVisible", "labWrong", "labExact", "labMove",
+    "comicVisible", "comicNext", "comicEnd", "yardBackdrop",
 }
 BODY = '''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
@@ -69,10 +70,12 @@ LOGIC = r'''<script>
  const memories=()=>collection.querySelector('.cd-memories');
  memories().open=true;
  checks.memoryVisible=memories().querySelectorAll('.cd-memory-card').length===1;
+ const yard=collection.querySelector('.cd-yard');yard.open=true;checks.yardBackdrop=!!yard.querySelector('.cd-yard-backdrop svg')&&yard.scrollWidth<=yard.clientWidth+2;
  checks.memoryFits=memories().scrollWidth<=memories().clientWidth+2;
  const originalB=localStorage.getItem(b);
  click(memories(),'Iniciar investigação');dlg=document.querySelector('dialog[open]');
  const lab=()=>dlg.querySelector('.cd-lab-mini');
+ checks.comicVisible=!!dlg.querySelector('.cd-comic-art svg')&&!!dlg.querySelector('.cd-comic-dog')&&dlg.querySelector('.cd-comic').scrollWidth<=dlg.querySelector('.cd-comic').clientWidth+2;
  const move=v=>{const input=lab().querySelector('input[type=range]');input.value=String(v);input.dispatchEvent(new Event('input',{bubbles:true}));};
  checks.labVisible=!!lab().querySelector('svg')&&lab().scrollWidth<=lab().clientWidth+2&&!!lab().querySelector('input[aria-label]');
  click(lab(),'Verificar modelo');
@@ -82,11 +85,12 @@ LOGIC = r'''<script>
  checks.memoryWrong=localStorage.getItem(b)===originalB&&!textButton(dlg,'Continuar investigação');
  move(2);checks.labExact=lab().querySelector('.cd-lab-result').textContent==='Rₐ = 40 N · Rᵦ = 40 N · Soma = 80 N';
  click(lab(),'Verificar modelo');click(dlg,'Continuar investigação');
+ checks.comicNext=dlg.querySelector('.cd-comic figcaption').textContent.includes('duas extremidades');
  move(0);checks.labMove=lab().querySelector('.cd-lab-result').textContent==='Rₐ = 80 N · Rᵦ = 0 N · Soma = 80 N';
  click(lab(),'Verificar modelo');
  const savedB=localStorage.getItem(b);
  checks.memorySaved=JSON.parse(savedB).memories.length===1&&JSON.parse(savedB).memories[0]==='pipoca'&&localStorage.getItem(a)===initial;
- click(dlg,'Guardar lembrança');click(dlg,'Voltar às memórias');await delay();
+ click(dlg,'Guardar lembrança');checks.comicEnd=!!dlg.querySelector('.cd-comic-quote')&&dlg.querySelector('.cd-comic figcaption').textContent.includes('ponto de encontro');click(dlg,'Voltar às memórias');await delay();
  checks.memoryPanelRetained=memories().open&&document.activeElement===memories().querySelector('summary');
  click(memories(),'Rever memória');dlg=document.querySelector('dialog[open]');click(dlg,'Voltar às memórias');await delay();
  checks.memoryReplay=localStorage.getItem(b)===savedB;
