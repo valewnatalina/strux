@@ -1,0 +1,20 @@
+name: STRUX stage-05 authentication and progress regression
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify_auth_progress_20270102.py'
+      - '.github/workflows/strux-auth-progress-stage05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate original and composed stage-05 snapshots offline
+        run: python3 scripts/verify_auth_progress_20270102.py --repository "$GITHUB_WORKSPACE" --browser
