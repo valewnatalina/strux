@@ -1,0 +1,23 @@
+name: One-time Boj integration
+on:
+  push:
+    branches: [feature/boji-flexao]
+    paths:
+      - ".github/workflows/boji-install.yml"
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply Boj integration
+        run: python .github/scripts/boji_patch.py
+      - name: Commit updated STRUX
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Boj antagonist and interactive bow shots to Flexao"
+          git push origin HEAD:feature/boji-flexao
