@@ -23,7 +23,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, re
           html = pathlib.Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r'<script\\b[^>]*>(.*?)</script>', html, flags=re.I | re.S)
+          scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', html, flags=re.I | re.S)
           matches = [script for script in scripts if "function profile(){" in script]
           assert len(matches) == 1, f"Expected one main profile script, found {len(matches)}"
           pathlib.Path("/tmp/strux-profile-check.js").write_text(matches[0], encoding="utf-8")
