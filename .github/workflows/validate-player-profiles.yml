@@ -9,6 +9,7 @@ on:
       - docs/assets/characters/**
       - docs/perfis-jogador.md
       - scripts/test-player-narrative.cjs
+      - scripts/test-hero-onboarding.cjs
 permissions:
   contents: read
 jobs:
@@ -24,8 +25,8 @@ jobs:
           scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', html, flags=re.I | re.S)
           matches = [script for script in scripts if "function profile(){" in script]
           assert len(matches) == 1, f"Expected one main profile script, found {len(matches)}"
-          assert "identity:{name:'',picture:'',character:''}" in html
-          assert "state.identity.character=id==='custom'?'':id" in html
+          assert "identity:{name:'',picture:'',character:'',characterIntroSeen:false}" in html
+          assert "if(!HeroOnboarding19.choose(id))" in html
           pathlib.Path("/tmp/strux-profile-check.js").write_text(matches[0], encoding="utf-8")
           for name in ("kiavi.jpg", "rien.jpg"):
               data = pathlib.Path("docs/assets/characters", name).read_bytes()
@@ -35,4 +36,6 @@ jobs:
           PY
           node --check /tmp/strux-profile-check.js
       - name: Verify player narrative contracts
-        run: node scripts/test-player-narrative.cjs
+        run: |
+          node scripts/test-player-narrative.cjs
+          node scripts/test-hero-onboarding.cjs
