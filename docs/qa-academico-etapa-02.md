@@ -27,3 +27,9 @@ Base inspecionada: commit 49953f8a9f85373eea3910a720cc6ad07715a5e8. Trabalho iso
 
 ## Integração
 O conector não conseguiu enviar o index.html completo (~26 MB); o patch é pequeno, reproduzível e não altera a versão publicada até ser aplicado e integrado. 
+
+## Torção — triagem numérica adicional
+- 90 IDs únicos e 90 referências preenchidas nos registros de resolução.
+- 53 respostas recalculadas por fórmulas independentes; nenhuma divergência numérica dentro da precisão apresentada (t16 com arredondamento inteiro).
+- t59: enunciado solicita duas casas decimais; confirmar a aceitação do valor arredondado na interface e no gabarito do servidor.
+- Conferir imagens, convenções de sinal e alternativas na próxima rodada. Não confundir esta triagem com homologação final.
