@@ -29,3 +29,6 @@ git apply --check patches/visual-suite-academic-v25.patch
 git apply patches/visual-suite-academic-v25.patch
 ```
 Reconciliar as demais PRs sobre a versão atual da main, executar todos os testes e revisar antes de publicar.
+
+## Resultado confirmado
+[CI 53294374602](https://github.com/valewnatalina/strux/actions/runs/53294374602): 4/4 contratos isolados, 26/26 contratos compostos, reversão integral do patch e 328/328 critérios Chromium (72 navegação, 76 acervo/exploração, 72 jornada, 52 combate, 56 biblioteca). SHA-256: `52ad88c2ea484147240aa69ce7ddc2ba75d81381882ea3cd225a20d96ebd7fb3`. A execução inicial 53294205838 falhou porque a imagem não terminou de decodificar antes da captura; o pré-carregamento da arte e o orçamento de tempo corrigiram a fixture, sem alterar o candidato. Branch de materialização isolada: `design/visual-candidate-academic-v25-20270102`; sua primeira execução 53294472546 não gravou HTML por checkout raso. Corrigida a verificação de ancestralidade com histórico. A CI de materialização precisa ser confirmada antes de afirmar que a branch contém o HTML integrado. Sem publicação.
