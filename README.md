@@ -9,7 +9,7 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V19%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V20%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
 
 **250 questões no catálogo do banco · 90 questões de Flexão no cliente · 4 campanhas · 59 itens catalogados**
 
@@ -247,6 +247,7 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Registro de atualização
 
+- **2027-01-01 — V20:** feedback visual de combate de Kiavi e Rien em respostas e resultados da jornada complementar, incluindo Flexão; efeitos decorativos, sem mudanças nas regras acadêmicas.
 - **2027-01-01 — V19:** seleção visual na primeira abertura da jornada complementar, arquivo de Kiavi e Rien, opção de escolher depois e restauração da preferência anterior em caso de falha de gravação local.
 - **2027-01-01 — Presença narrativa do jogador:** Kiavi e Rien acompanham Axel na jornada complementar, respondem a cenas selecionadas das Crônicas, aparecem nos confrontos e celebram acertos sem modificar as regras acadêmicas.
 - **2027-01-01 — Perfis de jogador:** Kiavi e Rien adicionados como personagens selecionáveis, com retratos oficiais otimizados, poderes e descrições; escolha persistida no perfil local e reversível sem alterar o progresso acadêmico.
@@ -255,7 +256,7 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Estado do projeto
 
-**Versão documentada: V19 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão documentada: V20 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
 
 | Área | Situação |
 |---|---|

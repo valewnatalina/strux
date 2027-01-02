@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V19 (beta)  
+**Versão:** V20 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -59,3 +59,7 @@ A identidade selecionada aparece no início da jornada complementar, no lado do 
 ## V19 — Entrada e arquivo de personagens
 
 Na tela inicial da jornada complementar, sem partida ativa, perfis sem escolha ou dispensa anterior veem cartões de Kiavi e Rien. Não há bloqueio dos capítulos: a pessoa pode escolher depois. O campo booleano `identity.characterIntroSeen` é normalizado com valor falso para perfis antigos sem escolha; uma escolha existente implica verdadeiro. A opção de avatar pessoal também marca a apresentação como vista. O arquivo acessível pelo perfil e pela jornada exibe as artes existentes e biografias, sem introduzir poderes mecânicos. As mudanças de preferência usam uma operação com rollback da identidade em caso de falha de `save()`. Esta melhoria abrange a mesma falha tratada no rascunho PR #12, sem aplicar seu patch histórico. A persistência permanece local. Teste: `node scripts/test-hero-onboarding.cjs`. Validação de interface em navegador permanece pendente.
+
+## V20 — Feedback visual de combate
+
+Kiavi recebe uma teia vetorial e um arco de movimento de chute; Rien recebe pulsos, ondas e anéis sonoros. Os efeitos são apresentados em respostas recém-confirmadas de confrontos individuais e Flexão, usando o evento existente `strux:v66-result`, e não são reativados por simples navegação. Respostas incorretas recebem mensagem de revisão sem indicar defesa mecânica. O resultado final dos modos individuais apresenta uma mensagem de conquista ou continuidade conforme o critério de sucesso já existente. Treino, duelo e ausência de personagem preservam o comportamento anterior; o treino de Flexão não emite o evento. O modo de movimento reduzido e a qualidade baixa mantêm os elementos estáticos. Os renderizadores não modificam XP, energia, dano, pontuação, desbloqueios ou persistência. Não foram criados sprites corporais. O mapa de Flexão permanece no escopo separado do PR #15. Testes automatizados: `node scripts/test-hero-combat.cjs`; a validação visual em navegador continua pendente.
