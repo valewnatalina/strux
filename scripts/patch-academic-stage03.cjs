@@ -1,0 +1,34 @@
+'use strict';
+const fs=require('node:fs');
+function stage3(html){
+ const a=html.indexOf(" const LabPrecision="),b=html.indexOf(" function action(a,id){",a);if(a<0||b<0)throw Error("apply previous patch first");let lab=html.slice(a,b);
+ function c(from,to){const i=lab.indexOf(from);if(i<0||lab.indexOf(from,i+from.length)>=0)throw Error("anchor: "+from.slice(0,100));lab=lab.slice(0,i)+to+lab.slice(i+from.length)}
+ c('<button type="button" data-qa-scale>Reajustar escalas</button>','<button type="button" data-qa-scale>Reajustar escalas</button><button type="button" data-qa-compare aria-pressed="false">Salvar referência</button><button type="button" data-qa-clear hidden>Limpar referência</button>');
+ c('<div class="v80-grid v80-charts qa-lab-charts">','<p id="qaLabCompareInfo" class="qa-lab-compare-info" hidden></p><div class="v80-grid v80-charts qa-lab-charts">');
+ c("let prev=0,shown=null,scales={};","let prev=0,shown=null,scales={},reference=null;");
+ c("const charts=[['V','V','#e2c17b',false],['M','M','#ef9d93',false],['D','v','#a9c9fb',true]];","const charts=[['V','V','#e2c17b',false],['M','M','#ef9d93',false],['D','v','#a9c9fb',true]];const compareInfo=root.querySelector('#qaLabCompareInfo');compareInfo.hidden=!reference;if(reference){const r=reference.params;compareInfo.textContent='Referência tracejada · P='+num(r.P)+' kN · q='+num(r.w)+' kN/m · L='+num(r.L)+' m · a='+num(r.a*r.L)+' m · '+MaterialDB[r.material].name+(r.L!==L?' · comparação por posição relativa x/L':'')+' · Δ|M|max='+num(maxM-reference.maxM)+' kN·m · Δ|v|max='+num(maxD-reference.maxD)+' mm'}");
+ c("const peak=Math.max(...points.map(p=>Math.abs(p[1])));","const refPoints=reference?reference.curves[id]:[];const peak=Math.max(...points.map(p=>Math.abs(p[1])),...refPoints.map(p=>Math.abs(p[1])));");
+ c("root.querySelector('#v80'+id).innerHTML=","const ghost=refPoints.length?'<path data-qa-reference=\"'+id+'\" d=\"'+refPoints.map(([x,v],i)=>(i?'L':'M')+px(x*L)+' '+Y(v)).join(' ')+'\" stroke=\"#d5dbe0\" stroke-width=\"2\" stroke-dasharray=\"6 4\" opacity=\".75\" fill=\"none\"/>':'';root.querySelector('#v80'+id).innerHTML=");
+ c("fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M'+px(cx)","fill=\"none\" stroke-linejoin=\"round\"/>'+ghost+'<path d=\"M'+px(cx)");
+ c("root.querySelector('[data-qa-scale]').addEventListener('click',()=>{scales={};update()});",String.raw`root.querySelector('[data-qa-scale]').addEventListener('click',()=>{scales={};update()});const compareBtn=root.querySelector('[data-qa-compare]'),clearBtn=root.querySelector('[data-qa-clear]');compareBtn.addEventListener('click',()=>{const params={...labState},L=params.L,A=params.a*L,EI=MaterialDB[params.material].E*1e-6*PhysicsEngine.I(params.b,params.h),R=BeamModels.solve(params.model,L,params.P,A,params.w,EI),ex=LabPrecision.extrema(params.model,L,params.P,A,params.w,EI,R),xs=[...new Set([...Array.from({length:161},(_,i)=>L*i/160),A,ex.M.x,ex.D.x])].sort((a,b)=>a-b);const V=xs.map(x=>[x/L,R.V(x)]);if(params.P){const i=xs.indexOf(A);V.splice(i+1,0,[A/L,R.V(A,true)]);if(A===0)V.shift();if(A===L)V.pop()}reference={params,maxM:Math.abs(ex.M.y),maxD:Math.abs(ex.D.y),curves:{V,M:xs.map(x=>[x/L,R.M(x)]),D:xs.map(x=>[x/L,R.v(x)*1000])}};compareBtn.textContent='Atualizar referência';compareBtn.setAttribute('aria-pressed','true');clearBtn.hidden=false;update()});clearBtn.addEventListener('click',()=>{reference=null;compareBtn.textContent='Salvar referência';compareBtn.setAttribute('aria-pressed','false');clearBtn.hidden=true;update()});`);
+ c("['a','Posição relativa (%)',0,100,1]","['a','a/L · Posição (%)',0,100,.1]");
+ new Function(lab);html=html.slice(0,a)+lab+html.slice(b);
+ function replaceOne(from,to){const i=html.indexOf(from);if(i<0||html.indexOf(from,i+from.length)>=0)throw Error("document anchor: "+from.slice(0,100));html=html.slice(0,i)+to+html.slice(i+from.length)}
+ const clarifier=String.raw`
+function qaClarify(kind,card){
+ const r=ClassicGuide.find(kind,card,null),q=card?.querySelector(kind==='c'?'h3':'.question');
+ const notes={'5:q01':'Considere carregamentos estaticamente equivalentes (mesma resultante e mesmo momento resultante), suficientemente longe da aplicação.','5:q07':'Considere material linear elástico e regime de pequenas deformações.','c:fun-5':'Considere uma seção circular maciça; x está na unidade compatível com a expressão dada.','c:fun-7':'Considere um eixo circular maciço.','c:fun-8':'Admita que o raio varia linearmente com x; x em mm.','c:der-5':'Considere x diferente de −2.','c:der-6':'Considere x diferente de −2.','c:der-9':'Considere x > −2.','c:ind-5':'Trabalhe em um intervalo que não contenha x=−2.','c:ind-6':'Trabalhe em um intervalo em que a+bx seja diferente de zero.','c:area-4':'Considere uma função integrável em [a,b], com a<b.','c:area-7':'Use x e L em mm, de forma consistente com as outras unidades.','c:max-6':'Considere também os extremos do domínio, quando aplicável.'};
+ const key=r?kind+':'+r.id:'',note=notes[key],old=card?.querySelector(':scope > .qa-question-assumption');
+ if(!q||!note){old?.remove();return}if(old?.dataset.qaKey===key)return;old?.remove();const p=D.createElement('p');p.className='qa-question-assumption';p.dataset.qaKey=key;p.textContent='Hipótese: '+note;p.style.cssText='font-size:0.86em;line-height:1.4;margin:6px 0 10px;padding:7px 10px;border-left:2px solid currentColor;opacity:.9';q.after(p);
+}
+`;
+ new Function(clarifier);
+ replaceOne("function question(){let card=S.querySelector('.card:has(.question)');",clarifier+"\nfunction question(){let card=S.querySelector('.card:has(.question)');");
+ replaceOne("let fb=card.querySelector('#feedback');resolution(fb,realm);","qaClarify(realm,card);let fb=card.querySelector('#feedback');resolution(fb,realm);");
+ replaceOne("resolution(card.querySelector('.sisi-feedback'),'c');}","qaClarify('c',card);resolution(card.querySelector('.sisi-feedback'),'c');}");
+ html=html.replaceAll("Determine σ (tração positiva).","Determine σ (M sagente positivo, y positivo para cima e tração positiva).");
+ const css='<style id="qa-lab-comparison-20270102">#sx24[data-view="flexlab"] .qa-lab-compare-info{font-size:12px;line-height:1.5;border-left:2px dashed #d5dbe0;padding:7px 10px;color:#d5dbe0;margin:8px 0}#sx24[data-view="flexlab"] [data-qa-compare][aria-pressed="true"]{border-color:#c2a6ff;color:#e1d4ff}#sx24[data-view="flexlab"] .qa-lab-tools button:focus-visible{outline:2px solid #c2a6ff;outline-offset:2px}</style>';
+ const end=html.lastIndexOf("</body></html>");if(end<0)throw Error("no closing body");return html.slice(0,end)+css+html.slice(end);
+}
+if(require.main===module){const file=process.argv[2]||'index.html';const out=stage3(fs.readFileSync(file,'utf8'));if(!process.argv.includes('--check'))fs.writeFileSync(file,out);console.log('Etapa 03 validada'+(process.argv.includes('--check')?' (sem gravar)':''));}
+module.exports=stage3;
