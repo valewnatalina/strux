@@ -1,0 +1,25 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{test}=require('node:test');
+const src=fs.readFileSync(process.env.STRUX_INDEX||require('node:path').join(__dirname,'../index.html'),'utf8').split('\n');
+function pos(p){const i=src.findIndex(l=>l.startsWith(p));assert(i>=0,p);return i}
+const line=p=>src[pos(p)];
+const span=(a,b)=>src.slice(pos(a),pos(b)).join('\n');
+const defs=[line('const fmt=n=>'),line('const esc=s=>'),line('const phases='),span('const bank=[];','// V91–V96'),line('const byId='),line('const regions='),line('const skills='),line('const shop='),span('const Flexao=','const fresh=()=>'),span('const AcademicAnalytics=','// V70 | UI adapter'),line('const fresh=()=>'),line('const int=(x,max='),line('function normalize(raw)'),...src.filter(l=>l.startsWith('function readLocalState(')||l.startsWith('function protectLocalState(')),line('function load(){'),line('function save(){if(!storageOK)'),line('function localProfile()'),line('window.__struxV25ClassicCredit='),line('window.__struxV25Summary=')].join('\n');
+const UID='fixture-player',KEY='strux_expansion_v1:'+UID;
+const run=(extra={})=>({mode:'region',region:0,ids:['a0','a1'],i:0,hp:100,feedback:null,...extra});
+function fixture(raw,{live=false,failBackup=false,failPrimary=false}={}){
+ const original=JSON.stringify(raw),storage=new Map([[KEY,original]]),writes=[];
+ const context=vm.createContext({window:{},localStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){if((failBackup&&k.endsWith(':interrupted-run-backup'))||(failPrimary&&k===KEY))throw Error('quota');writes.push(k);storage.set(k,v);}},KEY,UID,LIVE:live,RAW:raw});
+ vm.runInContext(defs+"\nlet state=fresh(),key=KEY,account=LIVE,storageOK=true,dlg={open:LIVE},activePlayer={id:UID};function notice(t){}function refreshOriginal(){};if(LIVE)load();globalThis.read=()=>JSON.parse(JSON.stringify(normalize(RAW)));globalThis.loadState=()=>{load();return JSON.parse(JSON.stringify(state))};globalThis.credit=()=>window.__struxV25ClassicCredit(UID,'5:fixture');globalThis.summary=()=>window.__struxV25Summary();globalThis.liveState=()=>JSON.parse(JSON.stringify(state));",context,{timeout:1000});
+ return {context,storage,writes,original};
+}
+const raw=(r)=>({v:1,xp:120,coins:20,crystals:2,regions:[0],flexao:{done:['F01'],attempts:{F01:{n:2,ok:1}},last:'F01'},history:[{id:'a0',ok:true,t:Date.now()-1000}],run:r});
+test('valid runs and V160 academic progress retained',()=>{const f=fixture(raw(run()));let p=f.context.read();assert.equal(p.run.region,0);assert.equal(p.xp,120);assert.equal(JSON.stringify(p.flexao.done),'["F01"]');assert.equal(p.flexao.attempts.F01.n,2);assert.equal(p.history.length,1)});
+test('invalid region does not leave a resumable run',()=>{for(const region of [null,-1,6,'0']){const p=fixture(raw(run({region}))).context.read();assert.equal(p.run,null);assert.equal(p.xp,120);assert.equal(JSON.stringify(p.flexao.done),'["F01"]');assert.equal(p.history.length,1)}});
+test('invalid event never resumes',()=>{assert.equal(fixture(raw(run({mode:'event',event:null}))).context.read().run,null);assert.equal(fixture(raw(run({mode:'event',event:'eclipse'}))).context.read().run.event,'eclipse')});
+test('inherited question keys never resume',()=>{for(const id of ['constructor','__proto__','toString','missing'])assert.equal(fixture(raw(run({ids:[id]}))).context.read().run,null)});
+test('summary is read-only and load preserves original before mutation',()=>{const f=fixture(raw(run({region:null})));assert.equal(f.context.summary().xp,120);assert.deepEqual(f.writes,[]);assert.equal(f.context.loadState().run,null);assert.equal(f.storage.get(KEY),f.original);assert.equal(f.storage.get(KEY+':interrupted-run-backup'),f.original)});
+test('quota blocks overwriting invalid save but leaves XP and Flexao readable',()=>{const f=fixture(raw(run({region:null})),{failBackup:true});assert.equal(f.context.loadState().xp,120);assert.equal(f.context.summary().xp,120);f.context.credit();assert.equal(f.storage.get(KEY),f.original)});
+test('classic credit with corrupted run protects original, preserves new modules',()=>{const f=fixture(raw(run({region:null})));f.context.credit();const p=JSON.parse(f.storage.get(KEY));assert.equal(p.xp,130);assert.equal(p.run,null);assert.equal(JSON.stringify(p.flexao.done),'["F01"]');assert.equal(p.history.length,1);assert.equal(f.storage.get(KEY+':interrupted-run-backup'),f.original);const count=f.writes.length;f.context.credit();assert.equal(f.writes.length,count)});
+test('failed live write does not award transient credit',()=>{const f=fixture(raw(run()),{live:true,failPrimary:true});f.context.credit();assert.equal(f.context.liveState().xp,120);assert.equal(f.storage.get(KEY),f.original)});
+test('successful live write updates local state with new modules intact',()=>{const f=fixture(raw(run()),{live:true});f.context.credit();const p=f.context.liveState();assert.equal(p.xp,130);assert.equal(JSON.stringify(p.flexao.done),'["F01"]');assert.equal(p.history.length,1);assert.equal(JSON.parse(f.storage.get(KEY)).xp,130)});
