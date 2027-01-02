@@ -1,0 +1,33 @@
+name: Temporary STRUX syntax check
+on:
+  push:
+    branches: [feature/boji-flexao]
+    paths:
+      - ".github/workflows/boji-check.yml"
+permissions:
+  contents: write
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract expansion script
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          marker = '<script id="strux-v24-expansion">'
+          start = html.index(marker) + len(marker)
+          end = html.index("</script>", start)
+          Path("/tmp/strux-expansion.js").write_text(html[start:end], encoding="utf-8")
+          print("Extracted", end-start, "characters")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check /tmp/strux-expansion.js
+      - name: Remove temporary syntax check
+        run: |
+          git rm .github/workflows/boji-check.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove temporary STRUX syntax check"
+          git push origin HEAD:feature/boji-flexao
