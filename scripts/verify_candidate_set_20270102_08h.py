@@ -25,7 +25,7 @@ INPUTS = [
  ("6fe55135e15d12f7e0b5edec59d83d7a6b0693ac", ["patches/supreme-idempotent-reopen-v23.patch","scripts/test-supreme-idempotent-reopen.cjs","patches/supreme-collection-confirmation-v23.patch","scripts/test-supreme-collection-confirmation.cjs"]),
  ("58aca4daf834b6a121491ade91adcc97853afebc", ["tests/flexao-contract.cjs"]),
  ("089fe9122da4e7ff05fbaa21660b2f392d7aede7", ["scripts/verify-composed-cover.py","tests/test_verify_composed_cover.py"]),
- ("d121617435c2fc2027d61d5f41615f563f0923a2", ["patches/boj-lab-feedback-composed-v23.patch","tests/boj-lab-composed-v23.cjs","scripts/verify-lab-browser.py","scripts/lab-browser-harness.js","scripts/lab-browser-scenarios.js","tests/test_verify_lab_browser.py"]),
+ ("118312baeb381fa649e970aa08af390fd216c302", ["patches/boj-lab-feedback-composed-v23.patch","tests/boj-lab-composed-v23.cjs","scripts/verify-lab-browser.py","scripts/lab-browser-harness.js","scripts/lab-browser-scenarios.js","tests/test_verify_lab_browser.py"]),
  ("72ebf61a658cc8237c222bbf7da742c911c29c46", ["scripts/inventory_portal.py","tests/test_inventory_portal.py","docs/inventario-portal-v340-v23.json"]),
  ("ea778b3ade69e6a3123a70d3bbb7f05a7cf9d265", ["scripts/verify-auth-browser.py","scripts/auth-browser-harness.js","scripts/auth-browser-scenarios.js","tests/test_verify_auth_browser.py","patches/auth-signedout-race-v23.patch","tests/auth-signedout-race.cjs"]),
  ("33e9022b594f63949ec45595fa692b55e6a13ff7", ["patches/profile-identity-confirmation-v23.patch","scripts/test-profile-identity-confirmation.cjs"]),
