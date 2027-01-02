@@ -145,3 +145,5 @@ Validação: 82 âncoras conferidas e sintaxe JavaScript do módulo válida cont
 - Grandão: carga de 120 N a 1 m do apoio A, vão de 4 m, reação em B de 30 N; reflexão sobre propriedades da seção e material.
 
 A verificação visual passa pela mesma máquina de estados e gravação das investigações: nenhuma nova recompensa, requisito de resgate, gabarito da campanha, tabela ou migração. O diagrama é esquemático, não certifica uma estrutura. Vetores nulos são omitidos. Testes novos abrangem limites, equilíbrio, valores de referência, verificação visual, rota alternativa e responsividade. O patch permanece em branch isolada; confirmar a execução do CI antes de declarar aprovação. Sem novos desenhos de personagens ou publicação nesta rodada.
+
+**Resultado final desta rodada:** execução 53293433499 concluída com sucesso, incluindo contratos e a fixture ampliada de Chromium (24 critérios por largura, quatro larguras). Código candidato isolado, ainda sem merge ou deploy.
