@@ -32,7 +32,7 @@ const illustrations=target.map(id=>{const question=Q.find(q=>q.id===id);assert(q
   await set('v69Load',48.25);assert.equal(await page.locator('[data-qa69-reference]').count(),4);
   await page.locator('#qa69Cursor').evaluate(el=>{el.value='250';el.dispatchEvent(new Event('input',{bubbles:true}))});
   assert.match(await page.locator('#qa69X').textContent(),/200,125 mm/);
-  const chart=await page.locator('.qa69-chart svg').first().boundingBox();
+  await page.locator('.qa69-chart svg').first().scrollIntoViewIfNeeded();const chart=await page.locator('.qa69-chart svg').first().boundingBox();
   await page.mouse.click(chart.x+chart.width*.75,chart.y+chart.height*.45);assert.notEqual(await page.locator('#qa69Cursor').inputValue(),'250');
   await page.locator('#qa69Clear').click();assert.equal(await page.locator('[data-qa69-reference]').count(),0);
   await page.locator('#sxLabType').selectOption('tor');await page.waitForFunction(()=>document.querySelector('#qa69Diagrams').textContent.includes('dφ/dx'));
