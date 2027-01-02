@@ -9,9 +9,9 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V15%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V16%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
 
-**250 questões · 43 conteúdos · 3 campanhas · 59 itens catalogados**
+**250 questões no catálogo do banco · 90 questões de Flexão no cliente · 4 campanhas · 59 itens catalogados**
 
 </div>
 
@@ -66,9 +66,9 @@ A eficácia pedagógica é uma hipótese a ser avaliada nos testes com participa
   </tr>
 </table>
 
-**Axel** é o protagonista e orientador da aventura. Seus equipamentos representam instrumentos narrativos para enfrentar os desafios dos reinos. **Sisi** conduz a jornada matemática e apresenta estados emocionais relacionados ao progresso em cada conteúdo. **Lorde Elástico** e **Rei Torq** representam os desafios de carregamento axial e torção, respectivamente.
+**Axel** é o protagonista e orientador da aventura. Seus equipamentos representam instrumentos narrativos para enfrentar os desafios dos reinos. **Sisi** conduz a jornada matemática e apresenta estados emocionais relacionados ao progresso em cada conteúdo. **Lorde Elástico** e **Rei Torq** representam os desafios de carregamento axial e torção, respectivamente. **Boj** é o antagonista do capítulo complementar de Flexão: seu arco transforma disparos em cargas concentradas aplicadas às vigas. O arquivo de personagens do capítulo apresenta quatro poses oficiais — neutro, preparação, ataque e provocação — e sua ficha também integra as Crônicas da Torre.
 
-As artes acima foram extraídas do próprio jogo. As ilustrações de história e batalha integram as campanhas; a opção de galeria de mangás foi retirada na versão V15.
+As artes acima foram extraídas do próprio jogo. As quatro poses de Boj estão incorporadas ao capítulo de Flexão e são reutilizadas no arquivo de personagens, nas cenas narrativas, nos confrontos e no laboratório. A opção de galeria de mangás foi retirada na versão V15.
 
 ## Como jogar
 
@@ -105,6 +105,10 @@ Fundamentos; cinemática; sinais; unidades; cortes; binário; diagramas de torqu
 ### Cálculo I — Treinamento com Sisi
 
 Funções; derivadas; integrais definidas; integrais indefinidas; regras de integração; área sob curvas; máximos e mínimos; condições iniciais.
+
+### Capítulo complementar — Flexão
+
+A campanha de Flexão é implementada no cliente e complementa o catálogo inicial persistido no banco. Possui **12 regiões e 90 questões**, com navegação por mapa, progressão própria, revisão, indicadores de desempenho e cenas opcionais nas Crônicas da Torre. O laboratório utiliza o modelo de Euler–Bernoulli para vigas, com controles de vão, posição e intensidade das cargas, material e condições de apoio. No laboratório, os disparos de Boj representam incrementos de 4 kN na carga concentrada (até 40 kN); cada disparo recalcula as reações, os diagramas de esforço cortante e momento fletor e a linha elástica. A visualização é didática, com deformação amplificada, e não substitui dimensionamento profissional.
 
 ## Progressão e recompensas
 
@@ -234,13 +238,19 @@ strux/
 
 Para provisionar um novo banco, utilize as migrações privadas originais, na sequência descrita na [documentação de modelagem](docs/modelagem.md). Os scripts operacionais não fazem parte da documentação pública, por conterem dados de correção e regras secretas. Não execute novamente migrações não idempotentes em uma base existente.
 
+## Registro de atualização
+
+- **2027-01-01 — Integração visual de Boj:** quatro poses oficiais, ficha de personagem e cenas de Flexão; o disparo no laboratório altera a carga concentrada e atualiza a resposta da viga. A animação da flecha e o feedback de impacto foram refinados nesta atualização.
+- **2027-01-01 — Capítulo complementar de Flexão:** documentação de 12 regiões, 90 questões e laboratório didático com modelo de Euler–Bernoulli.
+
 ## Estado do projeto
 
-**Versão documentada: V15 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão documentada: V16 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
 
 | Área | Situação |
 |---|---|
 | Campanhas, interface e narrativa | Implementadas |
+| Capítulo complementar de Flexão e antagonista Boj | Implementados no cliente; validar animação, laboratório e experiência móvel |
 | Cadastro, login e registro de atividade | Implementados; testes iniciais confirmados |
 | Aceite e envio de avaliações | Implementados; registros iniciais confirmados |
 | Progresso em nuvem, XP e conquistas | Implementados; validação integrada em andamento |
