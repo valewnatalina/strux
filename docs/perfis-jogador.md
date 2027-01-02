@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V17 (beta)  
+**Versão:** V18 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -47,3 +47,11 @@ A validação automatizada verifica a sintaxe do script principal com `node --ch
 5. Usar avatar pessoal limpa apenas `identity.character`.
 6. Editar nome ou imagem pessoal preserva a escolha do personagem.
 7. Layout funciona em desktop e celular e respeita preferência por movimento reduzido.
+
+## V18 — Presença narrativa
+
+A identidade selecionada aparece no início da jornada complementar, no lado do jogador nas arenas individuais e como aliado de Axel nos confrontos de Flexão. Em sete cenas das Crônicas da Torre, o personagem acrescenta uma reação própria na última página, sem substituir falas de Axel, Sisi, Rei Torq ou Boj. Os efeitos de acerto são exclusivamente visuais, respeitam a preferência por movimento reduzido e não oferecem dicas, vantagens ou recompensas. Treinos e duelos não recebem celebrações específicas; os capítulos clássicos em iframes mantêm seus protagonistas. Sem personagem selecionado, as cenas e confrontos conservam o comportamento original. Não há migração de dados nem alteração de persistência. Os títulos de aliados e falas são propostas narrativas desta versão.
+
+### Regressão automatizada
+
+`node scripts/test-player-narrative.cjs` verifica a sintaxe do script da expansão, seleção dos dois personagens, fallback, falas, integração com Flexão e feedback de acerto, integridade JPEG e ausência de mutação de estado pelos renderizadores. Testes visuais em navegador e sincronização entre dispositivos continuam pendentes.

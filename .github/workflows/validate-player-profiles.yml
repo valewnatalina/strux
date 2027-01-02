@@ -8,6 +8,7 @@ on:
       - index.html
       - docs/assets/characters/**
       - docs/perfis-jogador.md
+      - scripts/test-player-narrative.cjs
 permissions:
   contents: read
 jobs:
@@ -33,3 +34,5 @@ jobs:
           print("Profile state, actions and both portrait assets validated.")
           PY
           node --check /tmp/strux-profile-check.js
+      - name: Verify player narrative contracts
+        run: node scripts/test-player-narrative.cjs
