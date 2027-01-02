@@ -1,0 +1,32 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -397,1 +397,27 @@
+-function focusedClassicMethod(r){const guide=focusedClassicMethods[r.ch+':'+r.id];return guide?{...r,...guide}:r;}
++// Focused Calculus I guidance: only the presentation, not the canonical bank.
++const calculusMethods=Object.freeze({
++ 'fun-5':{"method":"Substitua o raio variável na expressão da área circular.","eq":"A(x) = πr(x)²","check":"O raio está em mm; a área está em mm²."},
++ 'fun-7':{"method":"Use a expressão do momento polar de uma seção circular maciça.","eq":"J(x) = π[r(x)]⁴/2","check":"Pressupõe seção circular maciça e raio positivo."},
++ 'fun-8':{"method":"Calcule a inclinação da função linear entre as duas seções.","eq":"r(x) = r(0) + [(r(100)−r(0))/100]x","check":"Verifique os dois valores de contorno."},
++ 'fun-9':{"method":"Projete o deslocamento horizontal sobre o versor do eixo da barra.","eq":"u∥ = u cos θ","check":"A projeção tem a mesma unidade do deslocamento."},
++ 'der-5':{"method":"Aplique a regra da cadeia à potência negativa.","eq":"d(uⁿ)/dx = nuⁿ⁻¹u′","check":"A expressão não está definida em x = −2."},
++ 'der-6':{"method":"Aplique a regra do quociente, derivando numerador e denominador separadamente.","eq":"(N/A)′ = (N′A − NA′)/A²","check":"O denominador deve ser diferente de zero: x ≠ −2."},
++ 'der-7':{"method":"Aplique a regra da cadeia; multiplique pela derivada da função interna.","eq":"[(g(x))²]′ = 2g(x)g′(x)","check":"Não omita a derivada de 3x+1."},
++ 'der-9':{"method":"Derive o logaritmo natural por composição.","eq":"(ln u)′ = u′/u","check":"No domínio real, 2+x > 0."},
++ 'def-8':{"method":"Divida o intervalo no ponto de mudança de deformação e some as parcelas com sinal.","eq":"δ = ∫₀¹⁰⁰ ε dx + ∫₁₀₀²⁰⁰ ε dx","check":"Deformação é adimensional; δ está em mm."},
++ 'def-9':{"method":"Integre a potência cúbica radial entre zero e R.","eq":"J = ∫₀ᴿ 2πr³ dr","check":"Para R em mm, J está em mm⁴."},
++ 'ind-6':{"method":"Substitua u=a+bx e use du=b dx.","eq":"∫u⁻⁴ du = −u⁻³/3 + C","check":"Requer b ≠ 0 e intervalo sem a+bx=0."},
++ 'ind-8':{"method":"Integre a taxa de torque; sem condição de contorno, conserve a constante arbitrária.","eq":"T(x) = ∫ T′(x) dx","check":"Derive o resultado para recuperar −6x²."},
++ 'reg-5':{"method":"Faça a substituição indicada e transforme também o diferencial.","eq":"u = 1+2x; du = 2 dx","check":"O fator 1/2 deve permanecer fora da integral."},
++ 'reg-8':{"method":"Some as áreas circulares das fatias infinitesimais do cone.","eq":"V = ∫₀ʸ π[kx]² dx","check":"O resultado deve ter unidade de volume."},
++ 'reg-9':{"method":"Use anéis diferenciais de espessura dr e área 2πr dr.","eq":"J = ∫ r² dA","check":"O resultado tem dimensão de comprimento à quarta potência."},
++ 'area-5':{"method":"Separe a integral nos dois trechos de expressão diferente.","eq":"δ = ∫₀² ε dx + ∫₂ᴸ ε dx","check":"Use as expressões locais; não some valores pontuais do salto."},
++ 'area-7':{"method":"Analise a dimensão da taxa angular e multiplique pela unidade de comprimento.","eq":"[T/(GJ)] = mm⁻¹; [dx] = mm","check":"Converta x para mm; o giro é adimensional, expresso em rad."},
++ 'area-9':{"method":"Calcule a área algébrica do trapézio de deformações.","eq":"δ = L(ε₁+ε₂)/2","check":"A deformação é adimensional; δ em mm."},
++ 'max-3':{"method":"Para função contínua no intervalo fechado, examine pontos críticos interiores e as duas extremidades.","eq":"Compare f(a), f(b) e f(c) nos pontos críticos c.","check":"Inclua pontos interiores onde f′ não existe."},
++ 'max-6':{"method":"Separe os trechos contínuos e examine os limites laterais em mudanças de seção.","eq":"Compare |N/A| nos extremos, pontos críticos e limites laterais.","check":"Não ignore as extremidades externas da barra."},
++ 'max-9':{"method":"Compare a tensão máxima nos dois diâmetros com torque constante.","eq":"τ₂/τ₁ = (d₁/d₂)³","check":"A razão é adimensional; duplicar d reduz a tensão."},
++ 'cond-8':{"method":"Resolva o sistema de equilíbrio por substituição de R₁ na primeira equação.","eq":"R₁+R₂=60; R₁=2R₂","check":"Verifique as duas equações e mantenha as reações em kN."},
++ 'cond-9':{"method":"Aplique o teorema fundamental do cálculo à derivada do deslocamento.","eq":"∫₀ᴸ u′ dx = u(L)−u(0)","check":"As duas extremidades fixas têm deslocamento zero."}
++});
++function focusedClassicMethod(r){const guide=r.ch==='c'?calculusMethods[r.id]:focusedClassicMethods[r.ch+':'+r.id];return guide?{...r,...guide}:r;}
