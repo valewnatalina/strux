@@ -6,7 +6,7 @@ assert.ok(start>=0&&end>start);
 const s=src.slice(start,end).split('\n');
 const one=p=>{const l=s.find(l=>l.startsWith(p));assert.ok(l,p);return l};
 const cfg=s.findIndex(l=>l.startsWith('const GuardiansConfig=')),stop=s.findIndex((l,i)=>i>cfg&&l==='});');assert.ok(cfg>=0&&stop>cfg);
-const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('const GuardianAudio='),one('function guardianYard('),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
+const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('const GuardianAudio='),one('const GuardianMissions='),one('const MemoryRules='),one('function guardianMission('),one('function guardianMemories('),one('function guardianYard('),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
 const K='strux_campus_v1:fixture',E='strux_expansion_v1:fixture',other='strux_campus_v1:other',IDS=['pipoca','travesso','mel','grandao'];
 function fixture(data={},fail=false,unreadable=[]){
  const readFailures=new Set(unreadable);
@@ -15,7 +15,7 @@ function fixture(data={},fail=false,unreadable=[]){
  const el=(d,t,c,text)=>({tag:t,cls:c,textContent:text,ownerDocument:d,dataset:{},children:[],get isConnected(){return this.tag==='main'||!!this.parent?.isConnected},classList:{toggle(){},add(){}},setAttribute(){},click(){this.onclick?.()},append(...xs){for(const x of xs){if(x?.textContent)messages.push(x.textContent);if(x&&typeof x==='object'){x.parent=this;this.children.push(x)}}},remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null},replaceChildren(){for(const x of this.children)x.parent=null;this.children=[]},querySelector(q){return q===':scope > .cd-collection'?this.children.find(x=>x.cls==='cd-collection')??null:null}});
  const document={createTextNode:text=>({textContent:text})};
  const context=vm.createContext({document,activePlayer:{id:'fixture'},style(){},CampusMotion:{attach(){}},localStorage:{getItem:k=>{if(readFailures.has(k))throw Error('read unavailable');return storage.get(k)??null},setItem(k,v){if(fail)throw Error('quota');writes.push(k);storage.set(k,v)}},el,img:d=>el(d,'img'),btn:(d,t,fn)=>Object.assign(el(d,'button','',t),{onclick:fn}),guardianDialog:(d,t,render,afterClose)=>{const body=el(document,'div'),dialog={open:true,body,classList:{add(){}},close(){if(!this.open)return;this.open=false;afterClose?.()}};dialogs.push(dialog);render(body,dialog);return dialog}});
- vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster};',context,{timeout:2000});
+ vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster,GuardianMissions,MemoryRules};',context,{timeout:2000});
  return {a:context.api,storage,writes,messages,dialogs,context,readFailures,parent:el(document,'main')};
 }
 const found=()=>Object.fromEntries(IDS.map(id=>[id,'2027-01-01T00:00:00Z']));
@@ -168,4 +168,46 @@ test('courtyard reveals only rescued dogs and visits never write progress',()=>{
  buttons[0].click();assert.ok(walk(yard).some(n=>n.textContent?.includes('canto de sombra')));assert.equal(f.storage.get(K),initial);assert.deepEqual(f.writes,[]);
  f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);const before=walk(yard).find(n=>n.cls==='cd-yard-status').textContent;buttons[0].click();assert.equal(walk(yard).find(n=>n.cls==='cd-yard-status').textContent,before);assert.deepEqual(f.writes,[]);
  const next=walk(f.parent).find(n=>n.cls==='cd-yard');assert.ok(walk(next).some(n=>n.textContent?.includes('Resgate um guardião')));assert.equal(walk(next).filter(n=>n.tag==='button').length,0);
+});
+
+const walkMemory=n=>[n,...n.children.flatMap(x=>x.children?walkMemory(x):[])];
+const clickText=(root,label)=>{const b=walkMemory(root).find(n=>n.tag==='button'&&n.textContent===label);assert.ok(b,label);b.click();return b};
+const memoryPanel=f=>walkMemory(f.parent).find(n=>n.cls==='cd-memories');
+test('legacy memory state, filtering, no duplicate reward and isolated persistence',()=>{
+ const f=fixture({[K]:state({memories:['mel','mel','unknown',null]})});
+ assert.equal(JSON.stringify(f.a.get(K).memories),'["mel"]');
+ assert.equal(f.a.MemoryRules.finish(K,'unknown'),false);
+ assert.equal(f.a.MemoryRules.finish(K,'mel'),true);assert.equal(f.writes.length,0);
+ const xp=f.a.GuardianRules.xp(K,'mel');
+ assert.equal(f.a.MemoryRules.finish(K,'pipoca'),true);assert.equal(f.writes.length,1);
+ assert.equal(f.a.GuardianRules.xp(K,'mel'),xp);
+ assert.equal(JSON.stringify(f.a.get(other).memories),'[]');
+ const reload=fixture(Object.fromEntries(f.storage));assert.equal(JSON.stringify(reload.a.get(K).memories),'["mel","pipoca"]');
+ const partial=fixture({[K]:JSON.stringify({v:1,found:{pipoca:'2027-01-01T00:00:00Z'},memories:['mel','pipoca']})});
+ assert.equal(JSON.stringify(partial.a.get(K).memories),'["pipoca"]');assert.equal(partial.a.MemoryRules.finish(K,'mel'),false);
+});
+test('all four investigations require two correct choices and do not grant academic progress',()=>{
+ const f=fixture({[K]:state()});f.a.mountCollection(f.parent,true);
+ for(const id of IDS){
+  const m=f.a.GuardianMissions[id],card=walkMemory(memoryPanel(f)).find(n=>n.cls==='cd-memory-card'&&walkMemory(n).some(x=>x.textContent===m.title));
+  clickText(card,'Iniciar investigação');const d=f.dialogs.at(-1);
+  const before=f.writes.length;
+  clickText(d.body,m.steps[0].options[(m.steps[0].answer+1)%3]);assert.equal(f.writes.length,before);
+  const old=clickText(d.body,m.steps[0].options[m.steps[0].answer]);old.click();
+  const next=clickText(d.body,'Continuar investigação');next.click();assert.equal(f.writes.length,before);
+  clickText(d.body,m.steps[1].options[m.steps[1].answer]);assert.equal(f.writes.length,before+1);
+  clickText(d.body,'Guardar lembrança');clickText(d.body,'Voltar às memórias');
+  const updated=walkMemory(memoryPanel(f)).find(n=>n.cls==='cd-memory-card'&&walkMemory(n).some(x=>x.textContent===m.title));
+  clickText(updated,'Rever memória');clickText(f.dialogs.at(-1).body,'Voltar às memórias');assert.equal(f.writes.length,before+1);
+ }
+ assert.equal(f.a.get(K).memories.length,4);assert.ok(walkMemory(memoryPanel(f)).some(n=>n.cls==='cd-memory-final'));
+ assert.equal(f.a.GuardianRules.xp(K,'mel'),13);
+});
+test('failed save rolls back memory and stale mission choices cannot write',()=>{
+ const f=fixture({[K]:state()},true);f.a.mountCollection(f.parent,true);
+ const m=f.a.GuardianMissions.pipoca;clickText(memoryPanel(f),'Iniciar investigação');
+ const d=f.dialogs.at(-1);clickText(d.body,m.steps[0].options[m.steps[0].answer]);clickText(d.body,'Continuar investigação');
+ const last=clickText(d.body,m.steps[1].options[m.steps[1].answer]);assert.equal(f.a.get(K).memories.length,0);assert.deepEqual(f.writes,[]);
+ assert.ok(walkMemory(d.body).some(n=>n.textContent?.includes('Não foi possível salvar a memória')));
+ f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);assert.equal(d.open,false);last.click();assert.deepEqual(f.writes,[]);
 });
