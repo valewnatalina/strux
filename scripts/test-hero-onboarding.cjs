@@ -4,8 +4,8 @@ const start=html.indexOf(tag)+tag.length,code=html.slice(start,html.indexOf('</s
 new vm.Script(code);
 const a=code.indexOf('const HeroOnboarding19='),b=code.indexOf('// END V19 character onboarding',a);assert.ok(a>=0&&b>a);
 const state={identity:{character:'',characterIntroSeen:false,name:'Jogador',picture:'original'},run:null,xp:78,coins:4,flexao:{done:['F01']}};
-let persist=true,saved=[];
-const c={state,storageOK:true,PlayerNarrative18:{home:()=>'<old-home>'},button:(label,action)=>'<button data-action="'+action+'">'+label+'</button>',save:()=>{if(persist)saved.push(JSON.stringify(state.identity));return persist}};
+let persist=true,saved=[],refreshes=0;
+const c={state,storageOK:true,refreshOriginal:()=>{refreshes++},PlayerNarrative18:{home:()=>'<old-home>'},button:(label,action)=>'<button data-action="'+action+'">'+label+'</button>',save:()=>{if(persist)saved.push(JSON.stringify(state.identity));return persist}};
 vm.createContext(c);vm.runInContext(code.slice(a,b)+'\nthis.hero=HeroOnboarding19;',c);
 const hero=c.hero;
 assert.equal(hero.needs(),true);assert.match(hero.home(),/herointro:kiavi/);assert.match(hero.home(),/herointro:rien/);assert.match(hero.home(),/herointro:later/);
@@ -18,7 +18,7 @@ assert.equal(hero.choose('kiavi'),true);assert.equal(state.identity.character,'k
 const previous=JSON.stringify(state);persist=false;assert.equal(hero.choose('rien'),false);assert.equal(JSON.stringify(state),previous);persist=true;
 assert.equal(hero.choose('rien'),true);assert.equal(state.identity.character,'rien');assert.equal(hero.choose('custom'),true);assert.equal(state.identity.character,'');assert.equal(hero.needs(),false);
 assert.equal(state.identity.picture,'original');assert.equal(state.identity.name,'Jogador');assert.equal(state.xp,78);assert.equal(state.coins,4);assert.deepEqual(state.flexao.done,['F01']);
-assert.match(code,/characterIntroSeen:raw\.identity\?\.characterIntroSeen===true/);
+assert.equal(refreshes,saved.length);assert.match(code,/characterIntroSeen:raw\.identity\?\.characterIntroSeen===true/);
 assert.ok(code.includes('heroarchive:HeroOnboarding19.archive')&&code.includes('screen===\'home\'&&HeroOnboarding19.needs()')&&code.includes("if(screen!=='profile')return;if(!HeroOnboarding19.choose(id))"));
 assert.ok(html.includes('id="strux-v19-hero-onboarding"'));
 console.log('PASS: onboarding, skip, existing run, storage failure, switching, personal avatar, archive and progress invariance.');

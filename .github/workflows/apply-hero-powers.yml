@@ -4,6 +4,7 @@ on:
     branches: [feature/realm-cinematics-v22]
     paths:
       - scripts/apply-hero-powers.py
+      - scripts/test-hero-onboarding.cjs
       - .github/workflows/apply-hero-powers.yml
 permissions:
   contents: write
