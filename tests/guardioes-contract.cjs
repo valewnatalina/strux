@@ -6,7 +6,7 @@ assert.ok(start>=0&&end>start);
 const s=src.slice(start,end).split('\n');
 const one=p=>{const l=s.find(l=>l.startsWith(p));assert.ok(l,p);return l};
 const cfg=s.findIndex(l=>l.startsWith('const GuardiansConfig=')),stop=s.findIndex((l,i)=>i>cfg&&l==='});');assert.ok(cfg>=0&&stop>cfg);
-const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('const GuardianAudio='),one('const GuardianMissions='),one('const MemoryRules='),one('function guardianMission('),one('function guardianMemories('),one('function guardianYard('),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
+const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('const GuardianAudio='),one('const GuardianMissions='),one('const MemoryRules='),one('const GuardianLab='),one('function guardianLabSvg('),one('function guardianLabView('),one('function guardianMission('),one('function guardianMemories('),one('function guardianYard('),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
 const K='strux_campus_v1:fixture',E='strux_expansion_v1:fixture',other='strux_campus_v1:other',IDS=['pipoca','travesso','mel','grandao'];
 function fixture(data={},fail=false,unreadable=[]){
  const readFailures=new Set(unreadable);
@@ -15,7 +15,7 @@ function fixture(data={},fail=false,unreadable=[]){
  const el=(d,t,c,text)=>({tag:t,cls:c,textContent:text,ownerDocument:d,dataset:{},children:[],get isConnected(){return this.tag==='main'||!!this.parent?.isConnected},classList:{toggle(){},add(){}},setAttribute(){},click(){this.onclick?.()},append(...xs){for(const x of xs){if(x?.textContent)messages.push(x.textContent);if(x&&typeof x==='object'){x.parent=this;this.children.push(x)}}},remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null},replaceChildren(){for(const x of this.children)x.parent=null;this.children=[]},querySelector(q){return q===':scope > .cd-collection'?this.children.find(x=>x.cls==='cd-collection')??null:null}});
  const document={createTextNode:text=>({textContent:text})};
  const context=vm.createContext({document,activePlayer:{id:'fixture'},style(){},CampusMotion:{attach(){}},localStorage:{getItem:k=>{if(readFailures.has(k))throw Error('read unavailable');return storage.get(k)??null},setItem(k,v){if(fail)throw Error('quota');writes.push(k);storage.set(k,v)}},el,img:d=>el(d,'img'),btn:(d,t,fn)=>Object.assign(el(d,'button','',t),{onclick:fn}),guardianDialog:(d,t,render,afterClose)=>{const body=el(document,'div'),dialog={open:true,body,classList:{add(){}},close(){if(!this.open)return;this.open=false;afterClose?.()}};dialogs.push(dialog);render(body,dialog);return dialog}});
- vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster,GuardianMissions,MemoryRules};',context,{timeout:2000});
+ vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster,GuardianMissions,MemoryRules,GuardianLab};',context,{timeout:2000});
  return {a:context.api,storage,writes,messages,dialogs,context,readFailures,parent:el(document,'main')};
 }
 const found=()=>Object.fromEntries(IDS.map(id=>[id,'2027-01-01T00:00:00Z']));
@@ -210,4 +210,28 @@ test('failed save rolls back memory and stale mission choices cannot write',()=>
  const last=clickText(d.body,m.steps[1].options[m.steps[1].answer]);assert.equal(f.a.get(K).memories.length,0);assert.deepEqual(f.writes,[]);
  assert.ok(walkMemory(d.body).some(n=>n.textContent?.includes('Não foi possível salvar a memória')));
  f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);assert.equal(d.open,false);last.click();assert.deepEqual(f.writes,[]);
+});
+
+test('seven lab models preserve exact equilibrium, moment and displacement at the required targets',()=>{
+ const f=fixture(),L=f.a.GuardianLab;
+ const a=L.read('pipoca',0,2),b=L.read('pipoca',1,0.5);
+ assert.equal(a.A,40);assert.equal(a.B,40);assert.equal(a.pass,true);
+ assert.equal(b.A,70);assert.equal(b.B,10);assert.equal(b.pass,true);assert.equal(L.read('pipoca',1,2).pass,false);
+ for(const x of [0,.5,1,1.5,2,2.5,3,3.5,4])for(const id of ['pipoca','grandao']){const r=L.read(id,0,x);assert.equal(r.A+r.B,r.P);assert.ok(r.A>=0&&r.B>=0)}
+ assert.ok(Math.abs(L.read('travesso',0,.3).M-3)<1e-9);assert.ok(Math.abs(L.read('travesso',1,5).M-3)<1e-9);
+ assert.equal(L.read('mel',0,2).position,8);assert.equal(L.read('mel',1,3).distance,6);
+ assert.equal(L.read('grandao',0,1).B,30);assert.equal(L.spec('grandao',1),null);
+ for(const raw of [NaN,Infinity,-1,4.1,.25])assert.equal(L.read('pipoca',0,raw),null);
+ assert.equal(L.read('unknown',0,1),null);
+});
+test('visual verification uses the same completion gate and no extra rewards',()=>{
+ const f=fixture({[K]:state()});f.a.mountCollection(f.parent,true);
+ clickText(memoryPanel(f),'Iniciar investigação');const d=f.dialogs.at(-1);
+ const lab=()=>walkMemory(d.body).find(n=>n.cls==='cd-lab-mini');
+ const move=v=>{const range=walkMemory(lab()).find(n=>n.type==='range');range.value=String(v);range.oninput()};
+ clickText(lab(),'Verificar modelo');assert.equal(f.writes.length,0);
+ move(2);clickText(lab(),'Verificar modelo');clickText(d.body,'Continuar investigação');
+ move(1);clickText(lab(),'Verificar modelo');assert.equal(f.writes.length,1);
+ clickText(d.body,'Guardar lembrança');clickText(d.body,'Voltar às memórias');
+ assert.equal(JSON.stringify(f.a.get(K).memories),'["pipoca"]');assert.equal(f.a.GuardianRules.xp(K,'mel'),13);
 });
