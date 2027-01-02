@@ -2,35 +2,38 @@ name: STRUX Flexao map regression
 on:
   pull_request:
     paths:
-      - 'index.html'
-      - 'tests/flexao-map-navigation.cjs'
-      - 'tests/flexao-classic-layout.cjs'
-      - '.github/workflows/flexao-map-regression.yml'
+      - index.html
+      - patches/flexao-map-v23.patch
+      - patches/flexao-parity-v23.patch
+      - tests/flexao-map-navigation.cjs
+      - tests/flexao-classic-layout.cjs
+      - tests/flexao-map-v23-hooks.cjs
+      - scripts/verify-flexao-browser.py
+      - .github/workflows/flexao-map-regression.yml
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Test Flexao map and navigation renderers
-        run: STRUX_UI_FIXTURE=/tmp/strux-flex-map.html node --test tests/flexao-map-navigation.cjs tests/flexao-classic-layout.cjs
-      - name: Chromium layout smoke on actual map art and CSS
+      - name: Compose V23 from the exact baseline
         run: |
-          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
-          test -n "$CHROME"
-          "$CHROME" --version
-          python3 - <<'PY'
-          from pathlib import Path
-          for width in (360, 768, 1200):
-              html = f'''<!doctype html><html><body style="margin:0"><iframe id="frame" src="strux-flex-map.html" width="{width}" height="940" style="border:0"></iframe><pre id="result">PENDING</pre><script>const f=document.getElementById("frame");f.addEventListener("load",()=>{{const d=f.contentDocument;const result=d.getElementById("test-result").textContent;document.getElementById("result").textContent=result}});</script></body></html>'''
-              Path(f"/tmp/flex-wrapper-{width}.html").write_text(html)
-          PY
-          for WIDTH in 360 768 1200; do
-            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --window-size=1400,1050 --force-device-scale-factor=1 --virtual-time-budget=2000 --dump-dom "file:///tmp/flex-wrapper-$WIDTH.html" > "/tmp/flex-map-$WIDTH.html" 2> "/tmp/flex-map-$WIDTH.log"
-            python3 -c 'import re,sys,json; s=open(sys.argv[1]).read(); m=re.search(r"<pre id=\"result\">(.*?)</pre>",s); print(m.group(1) if m else "Missing browser result"); assert m and m.group(1).startswith("STRUX_LAYOUT_PASS"); assert json.loads(m.group(1).split(" ",1)[1])["viewport"]==int(sys.argv[2])' "/tmp/flex-map-$WIDTH.html" "$WIDTH"
-          done
+          candidate="$(mktemp -d)"
+          git show 045ca8ee1a688cdd1ca921edddb334554e51eb68:index.html > "$candidate/index.html"
+          (
+            cd "$candidate"
+            for patch in flexao-map-v23 flexao-parity-v23; do
+              git apply --check "$GITHUB_WORKSPACE/patches/$patch.patch"
+              git apply "$GITHUB_WORKSPACE/patches/$patch.patch"
+            done
+          )
+          echo "CANDIDATE=$candidate" >> "$GITHUB_ENV"
+      - name: Flexao map and question layout in Chromium
+        run: |
+          python3 scripts/verify-flexao-browser.py --root "$CANDIDATE" --expected-sha256 cd8eb9985c2aab66885921bbd2f28cf9cd38805c4b3381d6237744ceb800b006
