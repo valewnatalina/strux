@@ -113,3 +113,20 @@ O candidato passou a conter 73 substituições, incluindo dez novas alterações
 A sonorização usa motivos curtos sintetizados por Web Audio, não gravações de latidos: Pipoca tem notas suaves, Sorriso um motivo agudo e ágil, Júnior uma sequência ascendente e Grandão um timbre mais grave. Os sons de resgate, carinho, brincadeira e visita dependem da preferência existente de som, inicialmente desativada, e de ações explícitas. A reprodução anterior é interrompida ao iniciar outro motivo; o contexto é encerrado ao final, na desmontagem da coleção ou quando a página principal fica oculta. Nenhum arquivo de áudio externo ou chamada de rede.
 
 Validação desta rodada: os 73 pontos foram compatíveis com o blob `e5a425ebe7da0393c2e49b16a89a8e9a2317b303` da main e a sintaxe do módulo foi conferida. A execução anterior do CI (run 53290446021, candidato de 63 pontos) concluiu contratos e Chromium com sucesso. Novos testes cobrem pátio sem gravação, isolamento de perfil, opt-in e ciclo de vida do áudio. A execução atual deve ser consultada no Actions; a qualidade perceptiva dos sons e o visual final ainda exigem inspeção humana. As histórias usam traços ficcionais existentes, não novos fatos verificados sobre os animais reais. Sem merge ou publicação nesta rodada.
+
+### Continuidade — Memórias da Torre e investigações secundárias
+
+O manifesto chegou a 82 substituições (nove novas nesta rodada). A seção recolhível Memórias da Torre integra a coleção sem duplicar o Pátio ou a campanha. Cada investigação é acessível após o respectivo resgate, contém duas escolhas com feedback e tentativas ilimitadas, e registra uma lembrança narrativa independente das notas e do XP. Não existe cronômetro, custo, moeda, alteração de gabarito ou vantagem em combate.
+
+| Guardião | Missão | Conteúdo | Lembrança |
+|---|---|---|---|
+| Pipoca | A memória esquecida da Torre | Simetria e reações de apoio | A sombra dos reencontros |
+| Sorriso | O mistério da bola desaparecida | Momento de uma força e braço de alavanca | O caminho da bola |
+| Júnior | As pegadas interrompidas | Taxa de variação e velocidade constante | O mapa dos amigos |
+| Grandão | O último corredor | Equilíbrio de uma viga e limites do modelo | O caminho seguro |
+
+O oitavo desafio distingue análise didática de verificação de resistência real; o resultado da maquete não é autorização de travessia. As situações e os lugares são ficcionais; foram usadas as artes existentes, sem novos desenhos definitivos. A conclusão das quatro investigações libera uma pequena mensagem coletiva, sem modificar as condições da cena final já existente.
+
+Persistência: campo opcional `memories` no save local v1. Normaliza IDs únicos de guardiões resgatados, mantém saves antigos sem migração destrutiva, grava apenas na segunda resposta correta, reverte falha de gravação e não repete a gravação ao rever a lembrança. A conclusão de uma investigação incompleta não é salva. A coleção preserva os painéis abertos no mesmo perfil, restaura o foco no resumo das memórias ao fechar a missão e descarta callbacks antigos na troca de perfil.
+
+Validação: 82 âncoras conferidas e sintaxe JavaScript do módulo válida contra a main lida nesta rodada (blob `0f4de1834495ed969a336c09fef8d65192a02d1c`). As execuções 53292661798 e 53292733873 dos contratos e da fixture de navegador existente foram aprovadas. A revisão do runner adiciona sete critérios de navegador (20 por largura, quatro larguras, 80 previstos): abertura, tentativa incorreta, gravação, replay, retenção de painel e foco, isolamento e largura do conteúdo. Consultar a execução 53292761777 para o resultado dessa ampliação. Não houve merge, deploy ou alteração de dados reais.
