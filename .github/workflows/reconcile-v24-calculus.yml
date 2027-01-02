@@ -1,4 +1,4 @@
-name: STRUX reconcile V24 and calculus quality
+name: STRUX reconcile V24 and calculus quality v2
 on:
   push:
     branches: [integration/strux-v23-ux-quality-20270102]
