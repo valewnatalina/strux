@@ -1,0 +1,50 @@
+name: Guardiões da Torre - candidato isolado
+on:
+  push:
+    branches: [feature/guardioes-narrativa-20270101]
+    paths:
+      - 'tools/guardioes-narrativa-patch.json'
+      - 'tools/apply-guardioes-narrativa.py'
+      - 'tests/guardioes-*.cjs'
+      - 'tests/test_verify_guardioes_browser.py'
+      - 'scripts/verify-guardioes-browser.py'
+      - '.github/workflows/guardioes-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preparar cópia da main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          mkdir -p "$RUNNER_TEMP/strux-guardioes"
+          git show origin/main:index.html > "$RUNNER_TEMP/strux-guardioes/index.html"
+          git rev-parse origin/main > "$RUNNER_TEMP/strux-guardioes/base-commit.txt"
+          python3 tools/apply-guardioes-narrativa.py --check --target "$RUNNER_TEMP/strux-guardioes/index.html"
+          python3 tools/apply-guardioes-narrativa.py --target "$RUNNER_TEMP/strux-guardioes/index.html"
+      - name: Contratos de regras e animação
+        run: |
+          node tests/guardioes-contract.cjs "$RUNNER_TEMP/strux-guardioes/index.html"
+          node tests/guardioes-motion.cjs "$RUNNER_TEMP/strux-guardioes/index.html"
+      - name: Verificar em Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=$(sha256sum "$RUNNER_TEMP/strux-guardioes/index.html" | cut -d ' ' -f 1)
+          python3 scripts/verify-guardioes-browser.py --root "$RUNNER_TEMP/strux-guardioes" --expected-sha256 "$sha"
+      - name: Resumo do candidato
+        if: success()
+        run: |
+          echo "Base validada:" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/strux-guardioes/base-commit.txt" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "$RUNNER_TEMP/strux-guardioes/index.html" >> "$GITHUB_STEP_SUMMARY"
+          echo "Sem commit, merge ou deploy automático." >> "$GITHUB_STEP_SUMMARY"
