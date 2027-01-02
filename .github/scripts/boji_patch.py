@@ -89,8 +89,7 @@ flex_replace("return Object.freeze({GameState,PhysicsEngine,BeamModels,MaterialD
 
 flexbegin = "{id:'flexbegin',realm:'flex',title:'A ponte interrompida',actor:'Axel',hint:'Conclua os cinco desafios da primeira região de Flexão.',available:p=>['F01','F02','F03','F04','F05'].every(id=>p.flexao.done.includes(id)),lines:['A ponte não se sustenta apenas com força. O caminho depende da geometria, dos vínculos e da forma como as cargas se distribuem.','Os primeiros fundamentos foram dominados. Agora cada região revela um novo princípio de resistência.'],route:'flexao',action:'Continuar Flexão'},"
 boji_scene = "{id:'boji',realm:'flex',title:'Boj, o arqueiro das vigas',actor:'Boj',hint:'Disponível no arquivo de personagens.',available:p=>true,lines:['Boj é o antagonista da campanha de Flexão. Seu arco transforma cada flecha em uma força concentrada aplicada sobre as vigas.','Axel precisa compreender a posição e a intensidade de cada carga para prever reações, esforços internos, momento fletor e deformação.'],route:'flexao',action:'Voltar à Flexão'},"
-html = once(html, flexbegin, flexbegin+"
- "+boji_scene, "Cena de Boj nas Crônicas")
+html = once(html, flexbegin, flexbegin+"\n "+boji_scene, "Cena de Boj nas Crônicas")
 story_old = '<h2>${esc(scene.title)}</h2><p class="v74-speaker">'
 story_new = r'''<h2>${esc(scene.title)}</h2>${scene.id==="boji"?'<img class="v350-boji-story-portrait" src="'+Flexao.BojiArt.src("taunt")+'" alt="'+esc(Flexao.BojiArt.alt("taunt"))+'" decoding="async" draggable="false">':''}<p class="v74-speaker">'''
 html = once(html, story_old, story_new, "Retrato de Boj nas Crônicas")
