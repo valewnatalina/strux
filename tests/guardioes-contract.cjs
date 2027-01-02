@@ -248,7 +248,7 @@ test('comic panels follow investigation phase without changing the memory gate',
  clickText(d.body,m.steps[0].options[m.steps[0].answer]);clickText(d.body,'Continuar investigação');
  assert.ok(walkMemory(d.body).some(n=>n.textContent===c.discovery));assert.equal(f.writes.length,0);
  clickText(d.body,m.steps[1].options[m.steps[1].answer]);clickText(d.body,'Guardar lembrança');
- assert.ok(walkMemory(d.body).some(n=>n.textContent===c.ending));assert.ok(walkMemory(d.body).some(n=>n.textContent.includes(c.line)));
+ assert.ok(walkMemory(d.body).some(n=>n.textContent===c.ending));assert.ok(walkMemory(d.body).some(n=>n.textContent?.includes(c.line)));
  assert.equal(f.writes.length,1);
 });
 test('reunion has four frames, respects dialogue and mentions memories only when collected',()=>{
