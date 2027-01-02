@@ -13,9 +13,9 @@ Snapshot de PRs abertos: 17; 16 em rascunho, #10 pronto para revisão. Nenhum fo
 | #2 | Rótulo de conta V340; patch V160 histórico. | Não confundir versão da evolução V23 com runtime V340; README/modelagem coordenar com #6/#10. |
 | #3 | Recuperação de expansão, patch específico V340/V23. | Validar isolamento local e fluxo browser. |
 | #4 | Gate estático, transformações, composição reproduzível. | Não é pipeline de publicação; revisar CI antes de obrigatoriedade. |
-| #5 | Contratos Flexão históricos V160; suite independente. | Revalidar contra candidato atual; não equivale à validação das fontes. |
+| #5 | Contratos Flexão históricos V160; suite independente. | Revalidado 4/4 no candidato das 05h; não equivale à validação das fontes. |
 | #6 | Memória mestre, backlog e revisão documental. | Consolidar com #2/#10; estado de runtime não é estado de migração. |
-| #9 | Boj/laboratório, acessibilidade e feedback (HTML histórico). | Confrontar com #25 e #15 antes de escolher o menor patch. |
+| #9 | Boj/laboratório, acessibilidade e feedback (HTML histórico). | O patch histórico aplica em main mas não no candidato 05h (contexto em index.html:1812); teste antigo não encontra a função esperada. Reconciliar focalmente com #25/#15, não aplicar em cadeia. |
 | #10 | README, galeria de personagens e preparação de recursos; pronto para revisão no snapshot. | Revise imagens/manifesto de recursos e conflito documental com #6/#2. |
 | #15 | Mapa e paridade Flexão; patches V23 reconciliados. | Primeiro mapa, depois paridade. Preservar efeitos de heróis e validar largura/foco. |
 | #17 | Efeitos de combate V20 alternativos, HTML histórico. | Comparar com evoluções V21–V23 já em main; não reaplicar efeito duplicado. |
