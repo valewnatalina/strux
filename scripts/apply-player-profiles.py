@@ -10,6 +10,14 @@ def replace_once(old, new, label):
     return html.replace(old, new, 1)
 
 if "v340-character-picker" in html:
+    start = html.index("function profile(){")
+    end = html.index("\n", start)
+    profile_source = html[start:end]
+    corrected = profile_source.replace(r"\`", "\`")
+    if corrected != profile_source:
+        html = html[:start] + corrected + html[end:]
+        path.write_text(html, encoding="utf-8")
+        print("Corrected escaped template literal delimiters.")
     print("Player profile patch already applied.")
     raise SystemExit(0)
 
