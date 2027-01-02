@@ -1,0 +1,64 @@
+name: STRUX cover navigation apply
+on:
+  push:
+    branches: [fix/cover-navigation-layout]
+    paths: ['.github/workflows/cover-navigation-apply.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate exact patch and hero regressions
+        run: |
+          test "$(git hash-object index.html)" = bfba6b4bfb0013a56d1beeeac05da8e7ced32003
+          git apply --unidiff-zero --check patches/cover-navigation-layout.patch
+          git apply --unidiff-zero patches/cover-navigation-layout.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          STRUX_COVER_FIXTURE=/tmp/cover-navigation.html node --test tests/cover-navigation-layout.cjs
+          node scripts/test-player-narrative.cjs
+          node scripts/test-hero-onboarding.cjs
+          node scripts/test-hero-av.cjs
+          node scripts/test-hero-powers.cjs
+      - name: Test real menu script and CSS on isolated DOM in Chromium
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          python3 - <<'PY'
+          from pathlib import Path
+          for w in (320,360,768,1200):
+              Path(f"/tmp/cover-wrapper-{w}.html").write_text(f'''<!doctype html><iframe id="frame" src="cover-navigation.html" width="{w}" height="1500" style="border:0"></iframe><pre id="result">PENDING</pre><script>const f=document.getElementById("frame");f.addEventListener("load",()=>{{const check=()=>{{const n=f.contentDocument.getElementById("result");if(n.textContent==="PENDING")setTimeout(check,70);else document.getElementById("result").textContent=n.textContent}};check()}})</script>''')
+          PY
+          for WIDTH in 320 360 768 1200; do
+            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --window-size=1400,1700 --force-device-scale-factor=1 --virtual-time-budget=4000 --dump-dom "file:///tmp/cover-wrapper-$WIDTH.html" > "/tmp/cover-$WIDTH.html" 2> "/tmp/cover-$WIDTH.log"
+            python3 -c 'import re,sys,json; m=re.search(r"<pre id=\"result\">(.*?)</pre>",open(sys.argv[1]).read(),re.S); print(m.group(1) if m else "Missing result"); assert m and m.group(1).startswith("COVER_PASS"); assert json.loads(m.group(1).split(" ",1)[1])["width"]==int(sys.argv[2])' "/tmp/cover-$WIDTH.html" "$WIDTH"
+          done
+  apply:
+    needs: validate
+    if: github.ref == 'refs/heads/fix/cover-navigation-layout'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: true
+      - name: Commit validated HTML only to isolated branch
+        run: |
+          test "$(git hash-object index.html)" = bfba6b4bfb0013a56d1beeeac05da8e7ced32003
+          git apply --unidiff-zero --check patches/cover-navigation-layout.patch
+          git apply --unidiff-zero patches/cover-navigation-layout.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          node --test tests/cover-navigation-layout.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m 'fix: stabilize home header and organize account navigation'
+          git push origin HEAD:refs/heads/fix/cover-navigation-layout
