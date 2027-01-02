@@ -4,6 +4,7 @@ on:
     branches: [feature/boji-flexao]
     paths:
       - ".github/workflows/boji-install.yml"
+      - ".github/scripts/boji_patch.py"
 permissions:
   contents: write
 jobs:
