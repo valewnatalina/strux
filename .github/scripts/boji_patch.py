@@ -101,9 +101,7 @@ for pose in ("neutral","prepare","attack","taunt"):
         raise SystemExit("Asset incompleto: "+pose)
     asset_blocks.append('<script type="application/octet-stream" id="v350-boji-'+pose+'">'+b64+'</script>')
 asset_tag = '<script id="strux-v24-expansion">'
-html = once(html, asset_tag, "
-".join(asset_blocks)+"
-"+asset_tag, "Blocos das quatro poses")
+html = once(html, asset_tag, "\n".join(asset_blocks)+"\n"+asset_tag, "Blocos das quatro poses")
 
 css = r'''
 /* V350 · Boj — antagonista de Flexão, arquivo de personagem e disparo didático. */
@@ -159,8 +157,7 @@ css = r'''
 '''
 last_style=html.rfind("</style>")
 if last_style<0: raise SystemExit("Folha de estilos final não localizada")
-html=html[:last_style]+css+"
-"+html[last_style:]
+html=html[:last_style]+css+"\n"+html[last_style:]
 checks = [
     all('id="v350-boji-'+p+'"' in html for p in ("neutral","prepare","attack","taunt")),
     "function bojiDossier()" in html and "${bojiDossier()}" in html,
