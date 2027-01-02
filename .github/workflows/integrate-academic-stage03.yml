@@ -1,0 +1,43 @@
+name: QA acadêmico etapa 03 (isolado)
+on:
+  push:
+    branches:
+      - qa/academico-etapa-03-v23
+    paths:
+      - .github/workflows/integrate-academic-stage03.yml
+permissions:
+  contents: write
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/qa/academico-etapa-03-v23'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/academico-etapa-03-v23
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Aplicar patches e executar contratos científicos
+        run: |
+          node scripts/patch-lab-qa.cjs index.html --check
+          node scripts/patch-lab-qa.cjs index.html
+          node scripts/patch-academic-stage03.cjs index.html --check
+          node scripts/patch-academic-stage03.cjs index.html
+          node scripts/test-lab-qa.cjs index.html
+          node scripts/test-lab-precision-contract.cjs index.html
+          node scripts/test-academic-flex-bank.cjs index.html
+      - name: Instalar Chromium para fixture de laboratório
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Testar interações no navegador isolado
+        run: node scripts/test-lab-browser-fixture.cjs index.html
+      - name: Registrar HTML somente na branch de QA
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git diff --cached --quiet && exit 0
+          git commit -m 'qa: integrar etapa 03 sobre V23 após testes'
+          git push origin HEAD:refs/heads/qa/academico-etapa-03-v23
