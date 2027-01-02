@@ -24,8 +24,9 @@ diff --git a/index.html b/index.html
 @@ -1852,1 +1857,1 @@
 -  if(a==='flexfilter' &&['errors','all'].includes(id)){reviewFilter=id;reviewPage=0;go('flexreview');return true}if(a==='flexpage'&&['prev','next'].includes(id)){reviewPage=Math.max(0,reviewPage+(id==='next'?1:-1));go('flexreview');return true}if(a==='flexatlas'){academicScope='extra';academicFilter={topic:'flex',period:'all'};go('academic');return true}if(['flexstudy','flexreview','flexprogress'].includes(a)){practice=null;go(a);return true}if(a==='train'&&id==='flex'){startPractice();return true}if(a==='flexnext'){if(practice&&feedback!==null)nextPractice();return true}if(a==='trainmenu')practice=null;if(a==='flexao'||a==='flexlab'){go(a);return true}if(a==='flexphase'){const i=Number(id);if(Number.isInteger(i)&&i>=0&&i<Config.names.length&&GameState.unlocked(s(),i)){practice=null;phase=i;go('flexphase')}return true}if(a==='flexq'){const q=Q.find(q=>q.id===id);if(q&&GameState.unlocked(s(),q.phase)){if(screen!=='flexquestion')questionFrom=screen==='flexreview'?'flexreview':'flexphase';practice=null;selected=q.id;feedback=null;phase=q.phase;go('flexquestion')}return true}return false}
 +  if(a==='flexfilter' &&['errors','all'].includes(id)){reviewFilter=id;reviewPage=0;go('flexreview');return true}if(a==='flexpage'&&['prev','next'].includes(id)){if(screen!=='flexreview')return true;const next=clamp(reviewPage+(id==='next'?1:-1),0,reviewPages()-1);if(next!==reviewPage){reviewPage=next;go('flexreview')}return true}if(a==='flexatlas'){academicScope='extra';academicFilter={topic:'flex',period:'all'};go('academic');return true}if(['flexstudy','flexreview','flexprogress'].includes(a)){practice=null;go(a);return true}if(a==='train'&&id==='flex'){startPractice();return true}if(a==='flexnext'){if(practice&&feedback!==null)nextPractice();return true}if(a==='trainmenu')practice=null;if(a==='flexao'||a==='flexlab'){go(a);return true}if(a==='flexphase'){const i=Number(id);if(Number.isInteger(i)&&i>=0&&i<Config.names.length&&GameState.unlocked(s(),i)){practice=null;phase=i;go('flexphase')}return true}if(a==='flexq'){const q=Q.find(q=>q.id===id);if(q&&GameState.unlocked(s(),q.phase)){if(screen!=='flexquestion')questionFrom=screen==='flexreview'?'flexreview':'flexphase';practice=null;selected=q.id;feedback=null;phase=q.phase;go('flexquestion')}return true}return false}
-@@ -3062,1 +3067,42 @@
--</body></html>
+@@ -3061,1 +3066,42 @@
+-</style>
++</style>
 +<style id="strux-flex-map-navigation">
 +/* Flexão: contrast, responsive map geometry, accessible touch targets. */
 +#sx24[data-view^=flex] .v270-chapter-nav{gap:8px;padding:7px;background:#f7e5e5!important}
@@ -67,4 +68,3 @@ diff --git a/index.html b/index.html
 +#sx24[data-view^=flex] .v18-hero-panel[data-hero] :is(small,p,strong){color:inherit!important}
 +@media(max-width:700px){#sx24[data-view=flexao] .v360-map-panel{margin:12px auto}#sx24[data-view=flexao] .v360-route .v270-regions{grid-template-columns:1fr}#sx24[data-view^=flex] .v270-chapter-nav{gap:4px;padding:5px}#sx24[data-view^=flex] .v270-chapter-nav button{font-size:12px!important}#sx24[data-view=flexphase] .v360-phase-next button{width:100%}}
 +</style>
-+</body></html>
