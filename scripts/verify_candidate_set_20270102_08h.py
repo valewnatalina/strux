@@ -9,7 +9,7 @@ import tarfile
 import tempfile
 
 BASE = "045ca8ee1a688cdd1ca921edddb334554e51eb68"
-EXPECTED = "292df49b925e9ff9ae9fba607e154b1c08625fa834c1bd4494b30e6e23821a28"
+EXPECTED = "89ee0efa9d6173bcdfebad7e748439118d9c55c17b9d797a4dc52d02e78f8072"
 INPUTS = [
  ("6efb6c8834e5638d048006e2cd59c36bfb31f8e6", ["tests/auth-regression.cjs"]),
  ("984f55ce57b5dbbf09dfb2ae00d0dde6f6c1ef78", ["patches/expansion-resume-v340-v23.patch", "tests/expansion-resume-v340.cjs"]),
@@ -17,7 +17,7 @@ INPUTS = [
  ("dbfedffcc26f944b6e20751e24303131ed18833e", ["patches/cover-navigation-v23.patch", "tests/cover-navigation-layout.cjs", "scripts/verify-cover-browser.py"]),
  ("2236df2df897d68d74c2acb2fc477c8e5091817a", ["tools/apply-guardioes-narrativa.py", "tools/guardioes-narrativa-patch.json", "tests/guardioes-contract.cjs","scripts/verify-guardioes-browser.py","tests/test_verify_guardioes_browser.py"]),
  ("186cddf129aba6a1cf2638069c5a7546babe862c", ["scripts/patch-lab-qa.cjs", "scripts/test-lab-qa.cjs", "scripts/test-lab-precision-contract.cjs"]),
- ("20f012fe0df10e872ae6c4964658bb92e1989b2c", ["design/integrate_ux.py", "design/strux-ux-foundation.css", "design/test_integrate_ux.py","patches/region-rewards-v23.patch","tests/test-region-rewards.cjs","scripts/verify-region-rewards-browser.py","patches/art-zoom-accessibility-v23.patch","tests/test-art-zoom-accessibility.cjs","scripts/verify-art-zoom-browser.py"]),
+ ("4083a00a7472e67628203bfa731cb25a10e82355", ["design/integrate_ux.py", "design/strux-ux-foundation.css", "design/test_integrate_ux.py","patches/region-rewards-v23.patch","tests/test-region-rewards.cjs","scripts/verify-region-rewards-browser.py","patches/art-zoom-accessibility-v23.patch","tests/test-art-zoom-accessibility.cjs","scripts/verify-art-zoom-browser.py"]),
  ("af6518a209272b8e6e4110e3d4774aeda09d48eb", ["patches/release-labels-v340-v23.patch", "scripts/verify_portal_release.py", "tests/test_verify_portal_release.py"]),
  ("b296f5e3348e2c4290d6a24eb9d15cecd35da145", ["patches/flexao-map-v23.patch", "patches/flexao-parity-v23.patch", "tests/flexao-map-navigation.cjs", "tests/flexao-classic-layout.cjs", "tests/flexao-map-v23-hooks.cjs", "scripts/verify-flexao-browser.py"]),
  ("82e362e820e86cdf8f238d90fef83dba0d4d4bb8", ["patches/flexao-focused-figures-v23.patch", "tests/flexao-focused-figures-v23.cjs"]),
@@ -82,13 +82,17 @@ def main():
   run(sys.executable,"-m","unittest","discover","-s","tests","-p","test_verify_guardioes_browser.py","-v")
   run(sys.executable,"-m","unittest","discover","-s","tests","-p","test_verify_auth_browser.py","-v")
   run(sys.executable,"-m","unittest","discover","-s","tests","-p","test_verify_lab_browser.py","-v")
+  browser_failures=[]
   for script,folder in (("scripts/verify-composed-cover.py","cover-fixtures"),("scripts/verify-flexao-browser.py","flexao-fixtures"),("scripts/verify-guardioes-browser.py","guardioes-fixtures"),("scripts/verify-auth-browser.py","auth-fixtures"),("scripts/verify-region-rewards-browser.py","region-fixtures"),("scripts/verify-art-zoom-browser.py","zoom-fixtures"),("scripts/verify-lab-browser.py","lab-fixtures")):
    cmd=[sys.executable,script,"--root",str(root),"--expected-sha256",EXPECTED]
    if not args.browser: cmd.extend(["--prepare-only",str(root/folder)])
-   run(*cmd)
+   try: run(*cmd)
+   except subprocess.CalledProcessError:
+    browser_failures.append(script)
   run("node","scripts/test-lab-qa.cjs","index.html")
   run("node","scripts/test-lab-precision-contract.cjs","index.html")
   run(sys.executable,"-m","unittest","discover","-s","design","-p","test_integrate_ux.py","-v")
   run(sys.executable,str(scripts/"verify_release.py"),"--root",str(root))
   run(sys.executable,str(scripts/"verify_transformed.py"),"--root",str(root))
+  if browser_failures: raise RuntimeError("Failed fixture runners: "+", ".join(browser_failures))
 if __name__=="__main__":main()
