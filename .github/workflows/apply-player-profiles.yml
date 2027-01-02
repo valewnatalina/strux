@@ -18,6 +18,21 @@ jobs:
           fetch-depth: 0
       - name: Patch the existing game without replacing its embedded assets
         run: python3 scripts/apply-player-profiles.py
+      - name: Validate the main game script and portrait files
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script\\b[^>]*>(.*?)</script>', html, flags=re.I | re.S)
+          matches = [script for script in scripts if "function profile(){" in script]
+          assert len(matches) == 1, f"Expected one main profile script, found {len(matches)}"
+          pathlib.Path("/tmp/strux-profile-check.js").write_text(matches[0], encoding="utf-8")
+          for name in ("kiavi.jpg", "rien.jpg"):
+              data = pathlib.Path("docs/assets/characters", name).read_bytes()
+              assert data.startswith(bytes.fromhex("ffd8ff")) and data.endswith(bytes.fromhex("ffd9")), f"Invalid JPEG: {name}"
+              assert len(data) > 3000, f"Portrait unexpectedly small: {name}"
+          PY
+          node --check /tmp/strux-profile-check.js
       - name: Commit the updated game
         env:
           BRANCH: ${{ github.ref_name }}
