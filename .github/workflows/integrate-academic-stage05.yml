@@ -1,0 +1,46 @@
+name: QA acadêmico etapa 05
+on:
+  push:
+    branches:
+      - qa/academico-etapa-05
+    paths:
+      - .github/workflows/integrate-academic-stage05.yml
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/qa/academico-etapa-05'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inspecionar integridade e bancos originais
+        run: node scripts/inspect-classic-banks-05.cjs
+      - name: Aplicar laboratório de seções variáveis
+        run: |
+          node scripts/patch-variable-lab-05.cjs index.html --check
+          node scripts/patch-variable-lab-05.cjs index.html
+          node scripts/test-lab-qa.cjs index.html
+          node scripts/test-lab-precision-contract.cjs index.html
+          node scripts/test-academic-flex-bank.cjs index.html
+          node scripts/test-realm-ambience.cjs
+      - name: Preparar Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Testar laboratórios e figuras
+        run: |
+          node scripts/test-lab-browser-fixture.cjs index.html
+          node scripts/test-material-and-art-stage04.cjs index.html
+          node scripts/test-variable-lab-05.cjs index.html
+      - name: Registrar HTML na ramificação isolada
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git diff --cached --check
+          git diff --cached --quiet && exit 0
+          git commit -m 'QA: laboratório avançado de seções variáveis validado'
+          git push origin HEAD:refs/heads/qa/academico-etapa-05

@@ -1,0 +1,19 @@
+name: Auditoria dos bancos originais
+on:
+  push:
+    branches:
+      - qa/academico-etapa-05
+    paths:
+      - .github/workflows/audit-classic-banks-05.yml
+      - scripts/test-classic-banks-05.cjs
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-classic-banks-05.cjs
