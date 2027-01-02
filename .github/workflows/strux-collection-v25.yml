@@ -1,0 +1,52 @@
+name: STRUX V25 collection and exploration
+on:
+  push:
+    branches: [design/ux-foundation-20270101]
+    paths:
+      - 'patches/collection-exploration-v25.patch'
+      - 'tests/test-collection-exploration.cjs'
+      - 'scripts/verify-collection-browser.py'
+      - '.github/workflows/strux-collection-v25.yml'
+permissions:
+  contents: read
+jobs:
+  collection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 575f1a938f6c0473d1148bcf583bb3c2ca83204f
+          path: candidate
+          persist-credentials: false
+      - name: Validate patch and reversible change
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp candidate/index.html "$RUNNER_TEMP/base.html"
+          git -C candidate apply --check "$GITHUB_WORKSPACE/patches/collection-exploration-v25.patch"
+          git -C candidate apply "$GITHUB_WORKSPACE/patches/collection-exploration-v25.patch"
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" node --test tests/test-collection-exploration.cjs
+          git -C candidate apply -R "$GITHUB_WORKSPACE/patches/collection-exploration-v25.patch"
+          cmp "$RUNNER_TEMP/base.html" candidate/index.html
+      - name: Compose with validated visual modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          for patch in visual-composition-v25 library-ux-v23 collection-exploration-v25; do
+            git -C candidate apply --check "$GITHUB_WORKSPACE/patches/$patch.patch"
+            git -C candidate apply "$GITHUB_WORKSPACE/patches/$patch.patch"
+          done
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" node --test tests/test-collection-exploration.cjs tests/test-journey-composition.cjs tests/test-combat-composition.cjs tests/test-library-ux.cjs
+          sha256sum candidate/index.html
+      - name: Browser fixtures on same composed candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(sha256sum candidate/index.html | cut -d ' ' -f 1)"
+          for runner in collection journey combat library; do
+            python3 "scripts/verify-${runner}-browser.py" --root candidate --expected-sha256 "$sha"
+          done
