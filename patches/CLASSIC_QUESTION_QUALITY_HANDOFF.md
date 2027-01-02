@@ -1,0 +1,10 @@
+# STRUX — Qualidade das questões clássicas
+Base V21: 49953f8a9f85373eea3910a720cc6ad07715a5e8.
+Commit HTML: 2d7ddd7706f49c7ae171f816e429d3faff1c6f91.
+Blob: 5e2eb480611359edda026a59b909e2826a6e0b02.
+
+Escopo: 25 resoluções guiadas direcionadas (14 Axial e 11 Torção), incluindo equilíbrio vertical, distinção EA versus EA/L e GJ versus GJ/L, distribuição de torque e arredondamento de t59. O overlay não altera enunciados, respostas canônicas, pontuação ou progressão. Duas figuras de conversão de Torção tornam-se opcionais quando o enunciado exato corresponde e a figura não contém controles interativos; os nós e eventos são preservados. Eri fechado recebe apresentação compacta, sem mudar lógica de pistas, XP, eventos ou disponibilidade da ajuda. A estética dos capítulos, artes narrativas e demais figuras permanece.
+
+Validação: [53238799891](https://github.com/valewnatalina/strux/actions/runs/53238799891), ambos jobs concluídos com sucesso. 29/29 testes Node, incluindo 12 referências numéricas independentes, 12 fórmulas específicas, preservação dos 250 registros da coleção ClassicGuide e contratos da apresentação. Chromium executou 9 verificações em cada uma de três configurações de janela (360/768/1200 solicitadas; largura efetiva não medida), todas aprovadas. Fixture isolada usa helper real e CSS adicional, não os capítulos completos. Primeira execução teve falha no critério geométrico de details fechado; ajustado para visibilidade nativa, sem alteração do produto. Workflow de escrita removido; CI permanente somente leitura.
+
+Coordenação: V22 (e9d38f31282679ba53974ce1b1bfbd5b20d38ab0) avançou durante a rodada. Quatro âncoras do patch conferidas como únicas e intactas na V22, mas a combinação ainda não foi aplicada ou testada. PR #15 interface Flexão e PR #20 qualidade Flexão aguardam integração. Não alterar efeitos, avatares, poderes, documentação compartilhada ou banco. Próximo ciclo: consolidar branches, testar capítulos completos e auditar Cálculo I e a página inicial. Não declarar 170 gabaritos clássicos integralmente auditados nem revisão visual integral. Nenhum merge na main ou deploy realizado.

@@ -1,0 +1,63 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -381,1 +381,30 @@
+-const norm=t=>String(t||'').normalize('NFC').replace(/\s+/g,' ').trim();
++// V381: target the requested quantity rather than a generic chapter formula.
++const focusedClassic=Object.freeze({
++ '5:q10':['Multiplique as unidades do módulo de elasticidade e da área.','[EA] = (N/mm²)·mm² = N','EA é rigidez da seção; EA/L é rigidez de mola.'],
++ '5:q16':['Determine N pelo equilíbrio de cada corpo livre, mantendo tração positiva.','ΣFₓ = 0','O salto em B corresponde à carga concentrada; mudar a seção em C não altera N sem carga axial aplicada.'],
++ '5:q21':['Some algebricamente as três parcelas de alongamento já fornecidas.','δ = δ₁ + δ₂ + δ₃','Todas as parcelas estão em polegadas; não é preciso converter.'],
++ '5:q35':['Isole o cone inferior e imponha equilíbrio vertical, com y positivo para cima.','ΣFᵧ = N(y) − W(y) = 0','Na face superior, N aponta para cima e o peso para baixo.'],
++ '5:q36':['Calcule o volume do cone inferior e multiplique pelo peso específico.','N(y) = ρπ(r₀y/L)²y/3','ρ representa peso por volume; N cresce com y³.'],
++ '5:q37':['Use a semelhança geométrica para obter o raio da seção e multiplique sua área por E.','EA(y) = Eπ(r₀y/L)²','Com E constante, EA cresce com y².'],
++ '5:q40':['Isole o trecho inferior de comprimento y e equilibre seu peso.','N(y) = wy','Na ponta livre y=0, N=0.'],
++ '5:q43':['Some as forças das partes com a mesma deformação axial.','(EA)ef = E₁A₁ + E₂A₂','A rigidez de seção tem unidade de força, não de força por comprimento.'],
++ '5:q44':['Aplique a lei de Hooke a cada material com deformação comum.','σᵢ = Eᵢε','A razão das tensões em módulo é a razão dos módulos E.'],
++ '5:q45':['Distribua a força total conforme EᵢAᵢ, com deformação comum.','|P₂| = |P| E₂A₂/(E₁A₁ + E₂A₂)','As magnitudes das duas parcelas somam 90 kN.'],
++ '5:q46':['Calcule a posição da resultante das tensões Eᵢε.','z̄ = Σ(EᵢAᵢzᵢ)/Σ(EᵢAᵢ)','O centro é ponderado por EA, não apenas pela área.'],
++ '5:q50':['Integre a contribuição local E dA pela seção.','(EA)ef = ∫_A E dA','O resultado tem unidade de força.'],
++ '5:q78':['Distribua a força total de acordo com as rigidezes de seção.','N₁ = N E₁A₁/(E₁A₁ + E₂A₂)','A soma das parcelas deve recuperar N.'],
++ '5:q67':['Compare N=EAε para a mesma deformação axial.','Nᵢ = EᵢAᵢε','Maior EA implica maior módulo de força para ε comum não nula.'],
++ '7:t05':['Multiplique as unidades de G e J.','[GJ] = (N/mm²)·mm⁴ = N·mm²','GJ é rigidez de seção; GJ/L é rigidez de mola à torção.'],
++ '7:t06':['Converta separadamente a força e o braço de alavanca.','1 kN·m = 10⁶ N·mm','Multiplique 1,2 por 10⁶.'],
++ '7:t19':['Compare os momentos polares das duas seções, mantendo T e G.','J = πd⁴/32; φ′ = T/(GJ)','Duplicar d multiplica J por 16.'],
++ '7:t20':['Integre a contribuição de torque na coroa circular.','T(R/2 ≤ r ≤ R)/T = 1 − (1/2)⁴','A fração está entre zero e um; converta para porcentagem.'],
++ '7:t48':['Use a fração de torque resistida pelo núcleo de raio r′.','Tnúcleo/T = (r′/R)⁴','A raiz positiva deve ficar entre zero e um.'],
++ '7:t59':['Converta radianos em graus e arredonde somente ao final.','θ(°) = θ(rad)·180/π','Duas casas decimais: 3,44°.'],
++ '7:t68':['Compare os momentos polares, pois G é igual nos dois eixos.','GJ₂/GJ₁ = (d₂/d₁)⁴','O comprimento não entra na razão GJ₂/GJ₁.'],
++ '7:t70':['Integre a contribuição do núcleo circular em relação à seção total.','Tnúcleo/T = (r/R)⁴','A fração é adimensional.'],
++ '7:t71':['Subtraia duas espessuras do diâmetro externo.','d = D − 2t','A espessura radial aparece nos dois lados do diâmetro.'],
++ '7:t73':['Divida o momento polar do tubo pelo da seção maciça de mesmo D.','Jtubo/Jmaciço = 1 − (d/D)⁴','A fração é menor que 1; não depende do comprimento.'],
++ '7:t82':['Compare a quarta potência dos raios locais.','J = πR⁴/2','Triplicar R multiplica J por 81.']
++});
++function focusedClassicRow(r){const v=focusedClassic[r.ch+':'+r.id];return v?{...r,method:v[0],eq:v[1],check:v[2],ans:r.id==='t59'&&r.ch==='7'?'3,44 °':r.ans}:r}
++const norm=t=>String(t||'').normalize('NFC').replace(/\s+/g,' ').trim();
+@@ -383,1 +412,1 @@
+-function render(r,doc=D){const section=doc.createElement('section');section.className='v240-guide';section.dataset.guideId=r.id;section.setAttribute('aria-label','Resolução guiada');const steps=[['01 · Estratégia',r.method,r.eq],['02 · Desenvolvimento',r.why,''],['03 · Resultado de referência',r.ans,''],['04 · Conferência',r.check,r.context?'Consulte a figura e o contexto da apostila para esta questão.':'']];for(const [name,text,eq] of steps){const a=doc.createElement('article');const h=doc.createElement('strong');h.textContent=name;const p=doc.createElement('p');p.textContent=text;a.append(h,p);if(eq){const b=doc.createElement('p');b.className='v240-equation';b.textContent=eq;b.setAttribute('aria-label','Relação de referência ou observação complementar');a.append(b)}section.append(a)}return section;}
++function render(r,doc=D){r=focusedClassicRow(r);const section=doc.createElement('section');section.className='v240-guide';section.dataset.guideId=r.id;section.setAttribute('aria-label','Resolução guiada');const steps=[['01 · Estratégia',r.method,r.eq],['02 · Desenvolvimento',r.why,''],['03 · Resultado de referência',r.ans,''],['04 · Conferência',r.check,r.context?'Consulte a figura e o contexto da apostila para esta questão.':'']];for(const [name,text,eq] of steps){const a=doc.createElement('article');const h=doc.createElement('strong');h.textContent=name;const p=doc.createElement('p');p.textContent=text;a.append(h,p);if(eq){const b=doc.createElement('p');b.className='v240-equation';b.textContent=eq;b.setAttribute('aria-label','Relação de referência ou observação complementar');a.append(b)}section.append(a)}return section;}
+@@ -394,1 +423,10 @@
+-function question(){let card=S.querySelector('.card:has(.question)');if(!card||!card.querySelector('#check'))return;card.classList.add('v18-question');const q=card.querySelector('.question');if(q&&!q.dataset.v18){layout?.classList.remove('v18-side-open');q.dataset.v18='1';if(layout){const row=el('div','v18-question-nav');row.append(detail('Ferramentas de estudo',[sidebarButton(),btn('Guia de gráficos',graph),btn('Glossário de símbolos',()=>showGloss(realm))]));card.prepend(row)}q.setAttribute('role','heading');q.setAttribute('aria-level','2');const note=card.querySelector('#note');if(note){let group=realm==='5'?note.closest('.notes'):note.parentElement;if(group&&!group.closest('details')&&!group.classList.contains('st-old-confidence')){const f=detail('Anotações pessoais',[]);group.before(f);f.append(group)}}const eri=card.querySelector(':scope > .strux-eri');if(eri){const target=card.querySelector('.options,.numrow,.num');if(target)target.after(eri)}const source=card.querySelector(':scope > .source,:scope > .foot');if(source){source.classList.add('v18-reference')}}let fb=card.querySelector('#feedback');resolution(fb,realm);if(fb?.querySelector('.v18-resolution')){const next=card.querySelector('#next');if(next&&!next.classList.contains('hide')){const a=next.parentElement;if(a&&!a.classList.contains('v18-next-row')){let row=el('div','v18-next-row');fb.after(row);row.append(next)}}} }
++// Only conversion exercises whose text contains every datum; never hide interactive diagrams.
++function compactConversionFigure(card,kind){
++ const q=card.querySelector('.question'),text=String(q?.textContent||'').normalize('NFC').replace(/\s+/g,' ').trim();
++ const allowed=kind==='7'&&['Converta um torque de 1,2 kN·m para N·mm.','Converta 0,06 rad para graus (duas casas decimais).'].includes(text);
++ if(!allowed)return;
++ const figure=card.querySelector(':scope > .figure');
++ if(!figure||figure.querySelector('input,select,textarea,canvas,a,[tabindex],[role="button"],[contenteditable],button:not([data-v180-zoom])')||!figure.querySelector('svg,img'))return;
++ const fold=detail('Ilustração complementar',[ ]);fold.classList.add('v381-optional-figure');figure.before(fold);fold.append(figure);
++}
++function question(){let card=S.querySelector('.card:has(.question)');if(!card||!card.querySelector('#check'))return;card.classList.add('v18-question');const q=card.querySelector('.question');if(q&&!q.dataset.v18){layout?.classList.remove('v18-side-open');q.dataset.v18='1';if(layout){const row=el('div','v18-question-nav');row.append(detail('Ferramentas de estudo',[sidebarButton(),btn('Guia de gráficos',graph),btn('Glossário de símbolos',()=>showGloss(realm))]));card.prepend(row)}q.setAttribute('role','heading');q.setAttribute('aria-level','2');const note=card.querySelector('#note');if(note){let group=realm==='5'?note.closest('.notes'):note.parentElement;if(group&&!group.closest('details')&&!group.classList.contains('st-old-confidence')){const f=detail('Anotações pessoais',[]);group.before(f);f.append(group)}}const eri=card.querySelector(':scope > .strux-eri');if(eri){const target=card.querySelector('.options,.numrow,.num');if(target)target.after(eri)}const source=card.querySelector(':scope > .source,:scope > .foot');if(source){source.classList.add('v18-reference')}}compactConversionFigure(card,realm);let fb=card.querySelector('#feedback');resolution(fb,realm);if(fb?.querySelector('.v18-resolution')){const next=card.querySelector('#next');if(next&&!next.classList.contains('hide')){const a=next.parentElement;if(a&&!a.classList.contains('v18-next-row')){let row=el('div','v18-next-row');fb.after(row);row.append(next)}}} }
+@@ -444,1 +482,11 @@
+- const inject=(text,realm)=>text.replace(/<\/body>\s*<\/html>\s*$/i,'<style id="strux-v18-ui">'+css+'</style><script id="strux-v18-ui-script">('+struxV18UI.toString()+')('+JSON.stringify(realm)+');<'+'/script><script id="strux-v190-library">('+struxV190Library.toString()+')();<'+'/script></body></html>');
++ const v381Css=`
++#screen .v18-question .v381-optional-figure{margin:8px 0!important}
++#screen .v18-question .v381-optional-figure>summary{min-height:32px}
++#screen .v18-question .strux-eri:has(button[aria-expanded="false"]){grid-template-columns:40px minmax(0,1fr)!important;align-items:center!important;padding:8px!important;gap:8px!important;background:transparent!important}
++#screen .v18-question .strux-eri:has(button[aria-expanded="false"])>img{width:40px!important;height:48px!important}
++#screen .v18-question .strux-eri:has(button[aria-expanded="false"])>div>small,#screen .v18-question .strux-eri:has(button[aria-expanded="false"])>div>p:not(.eri-status){display:none!important}
++#screen .v18-question .strux-eri:has(button[aria-expanded="false"]) button{min-height:40px}
++#screen .v18-question .strux-eri .eri-status:empty{display:none}
++#screen .v18-question .v381-optional-figure[open]>.figure{margin:8px 0!important}
++`;
++ const inject=(text,realm)=>text.replace(/<\/body>\s*<\/html>\s*$/i,'<style id="strux-v18-ui">'+css+v381Css+'</style><script id="strux-v18-ui-script">('+struxV18UI.toString()+')('+JSON.stringify(realm)+');<'+'/script><script id="strux-v190-library">('+struxV190Library.toString()+')();<'+'/script></body></html>');
