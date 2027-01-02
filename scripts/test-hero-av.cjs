@@ -24,4 +24,6 @@ c.D.hidden=false;c.sessionOpen=false;av.play('boji');assert.equal(made.length,0)
 c.sessionOpen=true;state.identity.character='kiavi';assert.equal(JSON.stringify(state),original);
 for(const hook of ["HeroAV21.response(ok,!duel&&r.mode!=='train')","HeroAV21.response(feedback,!practice,newVictory)","HeroAV21.play('boji')","HeroAV21.finish(Boolean(trialPassed||pass)","function go(name){HeroAV21.stop()","HeroAV21.transition()"])assert.ok(code.includes(hook),hook);
 assert.ok(html.includes('strux-v21-audiovisual')&&html.includes('prefers-reduced-motion:reduce'));
-console.log('PASS: cue timing, stop, mute, motion, visibility, result hooks and state invariance.');
+assert.ok(html.includes('.v20-hero-feedback:not([data-v21]) .v20-power-art g{animation:none!important}'));
+for(const route of ['quests','companions','skills','play','map','shop'])assert.ok(code.includes("go('"+route+"');sound()"),route);
+console.log('PASS: cue timing, stop, mute, motion, visibility, result hooks, legacy reward sounds and state invariance.');
