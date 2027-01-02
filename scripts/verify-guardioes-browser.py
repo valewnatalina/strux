@@ -31,7 +31,8 @@ LOGIC = r'''<script>
  const a='strux_campus_v1:fixtureA',b='strux_campus_v1:fixtureB',e='strux_expansion_v1:fixtureA';
  const initial=JSON.stringify({v:1,found:{pipoca:'2027-01-01T00:00:00Z'},active:'pipoca',settings:{motion:false,dialogue:true,sound:false}});
  const flex=n=>JSON.stringify({flexao:{done:Array.from({length:n},(_,i)=>'F'+String(i+1).padStart(2,'0'))}});
- const textButton=(r,t)=>[...r.querySelectorAll('button')].find(n=>n.textContent===t);
+ const textButton=(r,t)=>{if(!r)throw new Error('Missing container for '+t);return [...r.querySelectorAll('button')].find(n=>n.textContent===t)};
+ const click=(r,t)=>{const button=textButton(r,t);if(!button)throw new Error('Missing button '+t);button.click()};
  const zone=()=>document.querySelector('.cd-zone');
  const mark=()=>map.querySelector('.cd-mark');
  const delay=()=>new Promise(ok=>setTimeout(ok,75));
@@ -69,26 +70,26 @@ LOGIC = r'''<script>
  checks.memoryVisible=memories().querySelectorAll('.cd-memory-card').length===1;
  checks.memoryFits=memories().scrollWidth<=memories().clientWidth+2;
  const originalB=localStorage.getItem(b);
- textButton(memories(),'Iniciar investigação').click();dlg=document.querySelector('dialog[open]');
+ click(memories(),'Iniciar investigação');dlg=document.querySelector('dialog[open]');
  textButton(dlg,'A = 80 N; B = 0 N').click();
  checks.memoryWrong=localStorage.getItem(b)===originalB&&!textButton(dlg,'Continuar investigação');
- textButton(dlg,'A = 40 N; B = 40 N').click();textButton(dlg,'Continuar investigação').click();
+ textButton(dlg,'A = 40 N; B = 40 N').click();click(dlg,'Continuar investigação');
  textButton(dlg,'A reação em A aumenta; a de B diminui').click();
  const savedB=localStorage.getItem(b);
  checks.memorySaved=JSON.parse(savedB).memories.length===1&&JSON.parse(savedB).memories[0]==='pipoca'&&localStorage.getItem(a)===initial;
- textButton(dlg,'Guardar lembrança').click();textButton(dlg,'Voltar às memórias').click();await delay();
+ click(dlg,'Guardar lembrança');click(dlg,'Voltar às memórias');await delay();
  checks.memoryPanelRetained=memories().open&&document.activeElement===memories().querySelector('summary');
- textButton(memories(),'Rever memória').click();dlg=document.querySelector('dialog[open]');textButton(dlg,'Voltar às memórias').click();await delay();
+ click(memories(),'Rever memória');dlg=document.querySelector('dialog[open]');click(dlg,'Voltar às memórias');await delay();
  checks.memoryReplay=localStorage.getItem(b)===savedB;
  activePlayer={id:'fixtureA'};C.mountCollection(collection,true);memories().open=true;
- textButton(memories(),'Iniciar investigação').click();dlg=document.querySelector('dialog[open]');
+ click(memories(),'Iniciar investigação');dlg=document.querySelector('dialog[open]');
  const oldMemoryChoice=textButton(dlg,'A = 40 N; B = 40 N');
  activePlayer={id:'fixtureB'};C.mountCollection(collection,true);await delay();oldMemoryChoice.click();
  checks.memoryStale=!dlg.open&&localStorage.getItem(a)===initial&&localStorage.getItem(b)===savedB&&!memories().open;
  map.remove();await delay();
  checks.mapDisposal=document.querySelectorAll('.cd-zone').length===0;
  document.getElementById('test-result').textContent=(Object.values(checks).every(Boolean)?'GUARDIANS_PASS ':'GUARDIANS_FAIL ')+JSON.stringify({width:innerWidth,checks});
-})().catch(e=>document.getElementById('test-result').textContent='GUARDIANS_ERROR '+e.name);
+})().catch(e=>document.getElementById('test-result').textContent='GUARDIANS_ERROR '+e.name+': '+e.message+' '+(e.stack||'').split('\n').slice(0,3).join(' '));
 </script></body></html>'''
 
 
