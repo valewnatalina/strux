@@ -32,3 +32,35 @@ test('reduced motion and touch hover do not start animation',()=>{
  const f=fixture('mel');f.reduce();f.fire();assert.equal(f.pending,0);
  const touch=fixture('mel');touch.fire('pointerenter',{pointerType:'touch'});assert.equal(touch.pending,0);
 });
+
+const audioLine=block.split('\n').find(x=>x.startsWith('const GuardianAudio='));
+assert.ok(audioLine);
+function audioFixture(){
+ const contexts=[];
+ class Context{
+  constructor(){this.currentTime=0;this.state='running';this.destination={};this.tones=[];this.closed=false;this.oscillators=[];contexts.push(this)}
+  createOscillator(){const ctx=this,o={frequency:{setValueAtTime(hz){ctx.tones.push(hz)}},connect(){},start(){},stop(){}};this.oscillators.push(o);return o}
+  createGain(){return {gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}}}
+  close(){this.closed=true;return Promise.resolve()}
+ }
+ const api=vm.runInNewContext(audioLine+'\nGuardianAudio');
+ const doc={hidden:false,defaultView:{AudioContext:Context}};
+ return {api,doc,contexts};
+}
+test('guardian audio is opt-in and rejects hidden pages, invalid profiles and stale callbacks',()=>{
+ const {api,doc,contexts}=audioFixture();
+ assert.equal(api.play(doc,'mel','play',false),false);
+ assert.equal(api.play(doc,'unknown','play',true),false);
+ assert.equal(api.play(doc,'mel','play',true,()=>false),false);
+ doc.hidden=true;assert.equal(api.play(doc,'mel','play',true),false);
+ assert.equal(contexts.length,0);
+});
+test('four short audio motifs are distinct and replacement closes the previous context',()=>{
+ const {api,doc,contexts}=audioFixture();
+ for(const id of ['pipoca','travesso','mel','grandao'])assert.equal(api.play(doc,id,'play',true),true);
+ assert.equal(new Set(contexts.map(c=>c.tones.join(','))).size,4);
+ assert.ok(contexts.slice(0,-1).every(c=>c.closed));assert.equal(contexts.at(-1).closed,false);
+ const last=contexts.at(-1);last.oscillators.at(-1).onended();assert.equal(last.closed,true);
+ assert.equal(api.play(doc,'mel','rescue',true),true);assert.equal(contexts.at(-1).tones.length,4);
+ api.stop();assert.equal(contexts.at(-1).closed,true);
+});
