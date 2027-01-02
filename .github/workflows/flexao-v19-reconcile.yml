@@ -1,0 +1,89 @@
+name: STRUX reconcile Flexao with V19
+on:
+  push:
+    branches: [feat/flexao-chapter-map-navigation]
+    paths: ['.github/workflows/flexao-v19-reconcile.yml']
+permissions:
+  contents: read
+env:
+  TARGET: cce50bf351c714334d6c2903f5b8468299cc8b4f
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Construct combined HTML and test both development fronts
+        run: |
+          test "$(git hash-object index.html)" = ce3a5a3f8aabe3df0fe46731af5dc1fe575f23c8
+          test "$(git rev-parse "$TARGET:index.html")" = 3da785cf9566ebc45c4fb8b02017b79e5b6666a3
+          python3 scripts/reconcile-flexao-v19.py "$TARGET" /tmp/combined.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-ff --no-commit "$TARGET" || test "$(git diff --name-only --diff-filter=U)" = index.html
+          test "$(git rev-parse MERGE_HEAD)" = "$TARGET"
+          test -z "$(git diff --name-only --diff-filter=U | grep -v '^index.html$' || true)"
+          cp /tmp/combined.html index.html
+          git add -- index.html
+          test -z "$(git diff --name-only --diff-filter=U)"
+          git diff --cached --check "$TARGET"
+          git diff --cached --exit-code "$TARGET" -- README.md docs .github/workflows/validate-player-profiles.yml scripts/test-player-narrative.cjs scripts/test-hero-onboarding.cjs
+          STRUX_UI_FIXTURE=/tmp/strux-flex-map.html node --test tests/flexao-map-navigation.cjs tests/flexao-classic-layout.cjs
+          node scripts/test-player-narrative.cjs
+          node scripts/test-hero-onboarding.cjs
+          python3 - <<'PY'
+          import pathlib,re
+          html=pathlib.Path("index.html").read_text()
+          scripts=[s for s in re.findall(r'<script\b[^>]*>(.*?)</script>',html,re.I|re.S) if 'function profile(){' in s]
+          assert len(scripts)==1
+          pathlib.Path('/tmp/strux-combined.js').write_text(scripts[0])
+          PY
+          node --check /tmp/strux-combined.js
+      - name: Confirm map still renders on combined V19 in Chromium
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          python3 - <<'PY'
+          from pathlib import Path
+          for width in (360,768,1200):
+              Path(f"/tmp/combined-{width}.html").write_text(f'''<!doctype html><iframe id="frame" src="strux-flex-map.html" width="{width}" height="940" style="border:0"></iframe><pre id="result">PENDING</pre><script>const f=document.getElementById("frame");f.addEventListener("load",()=>{{document.getElementById("result").textContent=f.contentDocument.getElementById("test-result").textContent}});</script>''')
+          PY
+          for WIDTH in 360 768 1200; do
+            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --window-size=1400,1050 --force-device-scale-factor=1 --virtual-time-budget=2000 --dump-dom "file:///tmp/combined-$WIDTH.html" > "/tmp/combined-result-$WIDTH.html" 2> "/tmp/combined-$WIDTH.log"
+            python3 -c 'import re,sys,json; m=re.search(r"<pre id=\"result\">(.*?)</pre>",open(sys.argv[1]).read()); print(m.group(1) if m else "Missing result"); assert m and m.group(1).startswith("STRUX_LAYOUT_PASS"); assert json.loads(m.group(1).split(" ",1)[1])["viewport"]==int(sys.argv[2])' "/tmp/combined-result-$WIDTH.html" "$WIDTH"
+          done
+  reconcile:
+    needs: validate
+    if: github.ref == 'refs/heads/feat/flexao-chapter-map-navigation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Merge pinned V19 only into feature branch
+        run: |
+          test "$(git hash-object index.html)" = ce3a5a3f8aabe3df0fe46731af5dc1fe575f23c8
+          test "$(git rev-parse "$TARGET:index.html")" = 3da785cf9566ebc45c4fb8b02017b79e5b6666a3
+          python3 scripts/reconcile-flexao-v19.py "$TARGET" /tmp/combined.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-ff --no-commit "$TARGET" || test "$(git diff --name-only --diff-filter=U)" = index.html
+          test "$(git rev-parse MERGE_HEAD)" = "$TARGET"
+          test -z "$(git diff --name-only --diff-filter=U | grep -v '^index.html$' || true)"
+          cp /tmp/combined.html index.html
+          git add -- index.html
+          test -z "$(git diff --name-only --diff-filter=U)"
+          git diff --cached --check "$TARGET"
+          git diff --cached --exit-code "$TARGET" -- README.md docs .github/workflows/validate-player-profiles.yml scripts/test-player-narrative.cjs scripts/test-hero-onboarding.cjs
+          node --test tests/flexao-map-navigation.cjs tests/flexao-classic-layout.cjs
+          node scripts/test-player-narrative.cjs
+          node scripts/test-hero-onboarding.cjs
+          git commit -m 'merge: reconcile Flexao UI with upstream V19 without replacing hero changes'
+          git push origin HEAD:refs/heads/feat/flexao-chapter-map-navigation
