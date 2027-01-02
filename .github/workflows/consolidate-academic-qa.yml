@@ -1,0 +1,51 @@
+name: Consolidar QA acadêmico na base atual
+on:
+  push:
+    branches:
+      - qa/academico-etapa-04-v24
+    paths:
+      - .github/workflows/consolidate-academic-qa.yml
+permissions:
+  contents: write
+jobs:
+  consolidate:
+    if: github.ref == 'refs/heads/qa/academico-etapa-04-v24'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/academico-etapa-04-v24
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Portar apenas módulos acadêmicos sobre a main atual
+        run: |
+          source=$(git rev-parse HEAD)
+          git fetch origin main --depth=1
+          git switch --detach FETCH_HEAD
+          git restore --source="$source" --staged --worktree -- scripts/patch-lab-qa.cjs scripts/test-lab-qa.cjs scripts/test-lab-precision-contract.cjs scripts/patch-academic-stage03.cjs scripts/test-lab-browser-fixture.cjs scripts/test-academic-flex-bank.cjs scripts/patch-academic-stage04.cjs scripts/patch-academic-art-finish.cjs scripts/test-material-and-art-stage04.cjs docs/qa-academico-etapa-02.md docs/qa-academico-etapa-03.md docs/qa-academico-etapa-04.md
+          node scripts/patch-lab-qa.cjs index.html
+          node scripts/patch-academic-stage03.cjs index.html
+          node scripts/patch-academic-stage04.cjs index.html
+          node scripts/patch-academic-art-finish.cjs index.html
+      - name: Verificar contratos matemáticos e banco de Flexão
+        run: |
+          node scripts/test-lab-qa.cjs index.html
+          node scripts/test-lab-precision-contract.cjs index.html
+          node scripts/test-academic-flex-bank.cjs index.html
+      - name: Instalar Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Verificar os três laboratórios e as 44 ilustrações
+        run: |
+          node scripts/test-lab-browser-fixture.cjs index.html
+          node scripts/test-material-and-art-stage04.cjs index.html
+      - name: Criar branch consolidada sem alterar a main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git diff --cached --check
+          git commit -m 'QA acadêmico: laboratórios, 44 figuras vetoriais e revisão dos catálogos'
+          git push origin HEAD:refs/heads/qa/academico-etapa-04-integrada
