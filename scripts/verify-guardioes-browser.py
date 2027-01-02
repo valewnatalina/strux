@@ -15,6 +15,7 @@ CHECKS = {
     "fourCards", "progress", "mapLocked", "mapUpdated", "marker", "mapDialog",
     "staleMapAnswer", "mapRemount", "collectionDialog", "collectionCloses",
     "staleControls", "profileOnly", "mapDisposal",
+    "memoryVisible", "memoryWrong", "memorySaved", "memoryReplay", "memoryPanelRetained", "memoryStale", "memoryFits",
 }
 BODY = '''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
@@ -63,6 +64,27 @@ LOGIC = r'''<script>
  checks.staleControls=localStorage.getItem(a)===initial&&localStorage.getItem(b)===initial;
  textButton(collection,'Retirar da equipe').click();
  checks.profileOnly=localStorage.getItem(a)===initial&&JSON.parse(localStorage.getItem(b)).active===null;
+ const memories=()=>collection.querySelector('.cd-memories');
+ memories().open=true;
+ checks.memoryVisible=memories().querySelectorAll('.cd-memory-card').length===1;
+ checks.memoryFits=memories().scrollWidth<=memories().clientWidth+2;
+ const originalB=localStorage.getItem(b);
+ textButton(memories(),'Iniciar investigação').click();dlg=document.querySelector('dialog[open]');
+ textButton(dlg,'A = 80 N; B = 0 N').click();
+ checks.memoryWrong=localStorage.getItem(b)===originalB&&!textButton(dlg,'Continuar investigação');
+ textButton(dlg,'A = 40 N; B = 40 N').click();textButton(dlg,'Continuar investigação').click();
+ textButton(dlg,'A reação em A aumenta; a de B diminui').click();
+ const savedB=localStorage.getItem(b);
+ checks.memorySaved=JSON.parse(savedB).memories.length===1&&JSON.parse(savedB).memories[0]==='pipoca'&&localStorage.getItem(a)===initial;
+ textButton(dlg,'Guardar lembrança').click();textButton(dlg,'Voltar às memórias').click();await delay();
+ checks.memoryPanelRetained=memories().open&&document.activeElement===memories().querySelector('summary');
+ textButton(memories(),'Rever memória').click();dlg=document.querySelector('dialog[open]');textButton(dlg,'Voltar às memórias').click();await delay();
+ checks.memoryReplay=localStorage.getItem(b)===savedB;
+ activePlayer={id:'fixtureA'};C.mountCollection(collection,true);memories().open=true;
+ textButton(memories(),'Iniciar investigação').click();dlg=document.querySelector('dialog[open]');
+ const oldMemoryChoice=textButton(dlg,'A = 40 N; B = 40 N');
+ activePlayer={id:'fixtureB'};C.mountCollection(collection,true);await delay();oldMemoryChoice.click();
+ checks.memoryStale=!dlg.open&&localStorage.getItem(a)===initial&&localStorage.getItem(b)===savedB&&!memories().open;
  map.remove();await delay();
  checks.mapDisposal=document.querySelectorAll('.cd-zone').length===0;
  document.getElementById('test-result').textContent=(Object.values(checks).every(Boolean)?'GUARDIANS_PASS ':'GUARDIANS_FAIL ')+JSON.stringify({width:innerWidth,checks});
