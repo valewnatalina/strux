@@ -1,0 +1,29 @@
+name: STRUX classic chapter quality regression
+on:
+  pull_request:
+    paths:
+      - index.html
+      - tests/classic-chapter-question-quality.cjs
+      - .github/workflows/classic-quality.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate classic guides
+        run: |
+          STRUX_CLASSIC_FIXTURE=/tmp/classic-quality.html node --test tests/classic-chapter-question-quality.cjs
+      - name: Validate actual DOM helper and compact controls in Chromium
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          for WIDTH in 360 768 1200; do
+            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --window-size="$WIDTH,1000" --virtual-time-budget=1000 --dump-dom file:///tmp/classic-quality.html > "/tmp/classic-$WIDTH.html" 2> "/tmp/classic-$WIDTH.log"
+            python3 -c 'import re,sys; m=re.search(r"<pre id=\"result\">(.*?)</pre>",open(sys.argv[1]).read()); print(m.group(1) if m else "Missing result"); assert m and m.group(1).startswith("CLASSIC_PASS")' "/tmp/classic-$WIDTH.html"
+          done
