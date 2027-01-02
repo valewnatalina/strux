@@ -66,8 +66,8 @@ A eficácia pedagógica é uma hipótese a ser avaliada nos testes com participa
     <td align="center" width="25%"><img src="docs/assets/rei-torq.png" width="170" alt="Rei Torq"><br><b>Rei Torq</b><br>Torção</td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img src="docs/assets/characters/kiavi.jpg" width="150" alt="Kiavi"><br><b>Kiavi</b><br>Chute de impacto e teias</td>
-    <td align="center" width="25%"><img src="docs/assets/characters/rien.jpg" width="150" alt="Rien"><br><b>Rien</b><br>Ondas sonoras</td>
+    <td align="center" width="25%"><img src="docs/assets/characters/kiavi.jpg" width="108" alt="Kiavi"><br><b>Kiavi</b><br>Chute de impacto e teias</td>
+    <td align="center" width="25%"><img src="docs/assets/characters/rien.jpg" width="108" alt="Rien"><br><b>Rien</b><br>Ondas sonoras</td>
     <td width="25%"></td>
     <td width="25%"></td>
   </tr>
