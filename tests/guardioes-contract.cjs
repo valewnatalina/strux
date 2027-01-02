@@ -6,7 +6,7 @@ assert.ok(start>=0&&end>start);
 const s=src.slice(start,end).split('\n');
 const one=p=>{const l=s.find(l=>l.startsWith(p));assert.ok(l,p);return l};
 const cfg=s.findIndex(l=>l.startsWith('const GuardiansConfig=')),stop=s.findIndex((l,i)=>i>cfg&&l==='});');assert.ok(cfg>=0&&stop>cfg);
-const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('const GuardianAudio='),one('const GuardianMissions='),one('const MemoryRules='),one('const GuardianLab='),one('function guardianLabSvg('),one('function guardianLabView('),one('function guardianMission('),one('function guardianMemories('),one('function guardianYard('),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
+const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('const GuardianAudio='),one('const GuardianMissions='),one('const MemoryRules='),one('const GuardianLab='),one('function guardianLabSvg('),one('function guardianLabView('),one('const GuardianComic='),one('function guardianBackdrop('),one('function guardianComicPanel('),one('function guardianReunion('),one('function guardianMission('),one('function guardianMemories('),one('function guardianYard('),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
 const K='strux_campus_v1:fixture',E='strux_expansion_v1:fixture',other='strux_campus_v1:other',IDS=['pipoca','travesso','mel','grandao'];
 function fixture(data={},fail=false,unreadable=[]){
  const readFailures=new Set(unreadable);
@@ -15,7 +15,7 @@ function fixture(data={},fail=false,unreadable=[]){
  const el=(d,t,c,text)=>({tag:t,cls:c,textContent:text,ownerDocument:d,dataset:{},children:[],get isConnected(){return this.tag==='main'||!!this.parent?.isConnected},classList:{toggle(){},add(){}},setAttribute(){},click(){this.onclick?.()},append(...xs){for(const x of xs){if(x?.textContent)messages.push(x.textContent);if(x&&typeof x==='object'){x.parent=this;this.children.push(x)}}},remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null},replaceChildren(){for(const x of this.children)x.parent=null;this.children=[]},querySelector(q){return q===':scope > .cd-collection'?this.children.find(x=>x.cls==='cd-collection')??null:null}});
  const document={createTextNode:text=>({textContent:text})};
  const context=vm.createContext({document,activePlayer:{id:'fixture'},style(){},CampusMotion:{attach(){}},localStorage:{getItem:k=>{if(readFailures.has(k))throw Error('read unavailable');return storage.get(k)??null},setItem(k,v){if(fail)throw Error('quota');writes.push(k);storage.set(k,v)}},el,img:d=>el(d,'img'),btn:(d,t,fn)=>Object.assign(el(d,'button','',t),{onclick:fn}),guardianDialog:(d,t,render,afterClose)=>{const body=el(document,'div'),dialog={open:true,body,classList:{add(){}},close(){if(!this.open)return;this.open=false;afterClose?.()}};dialogs.push(dialog);render(body,dialog);return dialog}});
- vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster,GuardianMissions,MemoryRules,GuardianLab};',context,{timeout:2000});
+ vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster,GuardianMissions,MemoryRules,GuardianLab,GuardianComic,guardianBackdrop};',context,{timeout:2000});
  return {a:context.api,storage,writes,messages,dialogs,context,readFailures,parent:el(document,'main')};
 }
 const found=()=>Object.fromEntries(IDS.map(id=>[id,'2027-01-01T00:00:00Z']));
@@ -234,4 +234,28 @@ test('visual verification uses the same completion gate and no extra rewards',()
  move(1);clickText(lab(),'Verificar modelo');assert.equal(f.writes.length,1);
  clickText(d.body,'Guardar lembrança');clickText(d.body,'Voltar às memórias');
  assert.equal(JSON.stringify(f.a.get(K).memories),'["pipoca"]');assert.equal(f.a.GuardianRules.xp(K,'mel'),13);
+});
+
+test('five original scenery backdrops are distinct, offline and decorative',()=>{
+ const f=fixture();const art=['pipoca','travesso','mel','grandao','yard'].map(f.a.guardianBackdrop);
+ assert.equal(new Set(art).size,5);
+ for(const svg of art){assert.ok(svg.startsWith('<svg'));assert.ok(svg.endsWith('</svg>'));assert.ok(svg.includes('aria-hidden="true"'));assert.ok(!/<image|<script|https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(svg))}
+});
+test('comic panels follow investigation phase without changing the memory gate',()=>{
+ const f=fixture({[K]:state()});f.a.mountCollection(f.parent,true);clickText(memoryPanel(f),'Iniciar investigação');
+ const d=f.dialogs.at(-1),c=f.a.GuardianComic.pipoca,m=f.a.GuardianMissions.pipoca;
+ assert.ok(walkMemory(d.body).some(n=>n.textContent===c.opening));
+ clickText(d.body,m.steps[0].options[m.steps[0].answer]);clickText(d.body,'Continuar investigação');
+ assert.ok(walkMemory(d.body).some(n=>n.textContent===c.discovery));assert.equal(f.writes.length,0);
+ clickText(d.body,m.steps[1].options[m.steps[1].answer]);clickText(d.body,'Guardar lembrança');
+ assert.ok(walkMemory(d.body).some(n=>n.textContent===c.ending));assert.ok(walkMemory(d.body).some(n=>n.textContent.includes(c.line)));
+ assert.equal(f.writes.length,1);
+});
+test('reunion has four frames, respects dialogue and mentions memories only when collected',()=>{
+ const f=fixture({[K]:state({memories:IDS,settings:{dialogue:false,motion:false,sound:false}}),[E]:JSON.stringify({flexao:{done:flex(90)}})});
+ f.a.guardianEnding(f.context.document,K);
+ const body=f.dialogs.at(-1).body;
+ assert.equal(walkMemory(body).filter(n=>n.cls==='cd-reunion-frame').length,4);
+ assert.ok(walkMemory(body).some(n=>n.textContent?.includes('As quatro lembranças')));
+ assert.ok(!walkMemory(body).some(n=>n.textContent?.includes('Eu conheço um atalho')));
 });
