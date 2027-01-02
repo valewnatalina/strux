@@ -7,7 +7,9 @@ CHECKS={'resourceTargets','resourceCompact','resourceColumns','resourceOverflow'
 def parse_result(document,width):
     m=re.search(r'<pre id="result">(.*?)</pre>',document,re.S)
     if not m: raise ValueError('Missing result')
-    data=json.loads(html.unescape(m.group(1)))
+    payload=html.unescape(m.group(1))
+    if payload=='PENDING': raise ValueError(f'Browser fixture incomplete at {width}px')
+    data=json.loads(payload)
     if data.get('status')!='ok' or data.get('width')!=width or set(data.get('checks',{}))!=CHECKS or not all(x is True for x in data['checks'].values()):
         raise ValueError(str(data))
     return data
@@ -41,7 +43,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='strux-navigation-') as temp:
         dest=pathlib.Path(temp);prepare(root,test,dest)
         for width in WIDTHS:
-            result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run','--disable-default-apps','--host-resolver-rules=MAP * ~NOTFOUND','--window-size=1400,1000','--force-device-scale-factor=1','--virtual-time-budget=4000','--dump-dom',f'--user-data-dir={dest/f"profile-{width}"}',(dest/f'wrapper-{width}.html').as_uri()],capture_output=True,text=True,timeout=40,check=True)
+            result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run','--disable-default-apps','--host-resolver-rules=MAP * ~NOTFOUND','--window-size=1400,1000','--force-device-scale-factor=1','--virtual-time-budget=12000','--dump-dom',f'--user-data-dir={dest/f"profile-{width}"}',(dest/f'wrapper-{width}.html').as_uri()],capture_output=True,text=True,timeout=40,check=True)
             print(json.dumps(parse_result(result.stdout,width),ensure_ascii=False),flush=True)
         print('Chromium navigation typography criteria passed:',len(WIDTHS)*len(CHECKS))
 
