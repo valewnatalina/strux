@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 10
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -22,7 +23,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 6edffb9a5a2b3953458481f36d186df7672a7346
+          git merge-base --is-ancestor 6edffb9a5a2b3953458481f36d186df7672a7346 HEAD
+          test "$(git diff --name-only 6edffb9a5a2b3953458481f36d186df7672a7346 HEAD)" = .github/workflows/materialize-visual-candidate.yml
           git apply --check visual-source/patches/visual-suite-academic-v25.patch
           git apply visual-source/patches/visual-suite-academic-v25.patch
           sha="$(sha256sum index.html | cut -d ' ' -f 1)"
@@ -38,6 +40,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
       - uses: actions/checkout@v4
         with:
           ref: 395fe6292f2b812e340f609a7f47d03706f1238c
@@ -48,7 +52,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/design/visual-candidate-academic-v25-20270102
-          test "$(git rev-parse HEAD^)" = 6edffb9a5a2b3953458481f36d186df7672a7346
+          git merge-base --is-ancestor 6edffb9a5a2b3953458481f36d186df7672a7346 HEAD
+          test "$(git diff --name-only 6edffb9a5a2b3953458481f36d186df7672a7346 HEAD)" = .github/workflows/materialize-visual-candidate.yml
           git apply --check visual-source/patches/visual-suite-academic-v25.patch
           git apply visual-source/patches/visual-suite-academic-v25.patch
           test "$(sha256sum index.html | cut -d ' ' -f 1)" = 52ad88c2ea484147240aa69ce7ddc2ba75d81381882ea3cd225a20d96ebd7fb3
