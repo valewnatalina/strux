@@ -65,3 +65,11 @@ node --test tests/guardioes-contract.cjs
 ```
 
 5/5 grupos aprovados após a correção: preservação de IDs (incluindo registro inativo), fronteiras de Flexão e deduplicação sem soma entre trilhas, saves legados e quatro interações únicas, rollback de amizade em falha de quota, rollback da conclusão. Sintaxe do script de cães verificada com Node. Esses testes não executam o navegador real; interações, responsividade, som e resgate completo permanecem sujeitos ao aceite em navegador. Nenhum acesso ao banco remoto, merge ou deploy.
+
+## Revalidação de isolamento de perfis — 02/01/2027, rodada 05h
+
+Na base `045ca8ee1a688cdd1ca921edddb334554e51eb68`, a assinatura de renderização da coleção ignorava a chave do perfil. Se dois perfis locais tivessem estados e progresso iguais, a reutilização do mesmo elemento pai podia preservar a interface anterior e seus callbacks, que mantinham a chave do primeiro perfil. A seleção ou interação subsequente poderia atuar sobre a coleção errada.
+
+O 29º ponto acrescenta a chave do perfil à assinatura de renderização, sem mudar o formato do armazenamento ou os identificadores dos cães. Um perfil inalterado ainda reaproveita sua coleção; a troca para outro perfil com estado idêntico força a remontagem. O teste de contrato usa dois estados locais sintéticos iguais e verifica a seleção, o destino da gravação e o estado original preservado: 5/6 grupos antes e 6/6 após a alteração. Sintaxe do script de guardiões validada com Node.
+
+O cenário reproduz a reutilização de um contêiner com DOM simulado; o fluxo de troca de sessão em navegador real permanece sujeito ao aceite manual. Não se trata de validação do cadastro, sincronização entre dispositivos ou acesso à base remota.
