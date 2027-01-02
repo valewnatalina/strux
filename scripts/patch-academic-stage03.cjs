@@ -18,7 +18,7 @@ function stage3(html){
 function qaClarify(kind,card){
  const r=ClassicGuide.find(kind,card,null),q=card?.querySelector(kind==='c'?'h3':'.question');
  const notes={'5:q01':'Considere carregamentos estaticamente equivalentes (mesma resultante e mesmo momento resultante), suficientemente longe da aplicação.','5:q07':'Considere material linear elástico e regime de pequenas deformações.','c:fun-5':'Considere uma seção circular maciça; x está na unidade compatível com a expressão dada.','c:fun-7':'Considere um eixo circular maciço.','c:fun-8':'Admita que o raio varia linearmente com x; x em mm.','c:der-5':'Considere x diferente de −2.','c:der-6':'Considere x diferente de −2.','c:der-9':'Considere x > −2.','c:ind-5':'Trabalhe em um intervalo que não contenha x=−2.','c:ind-6':'Trabalhe em um intervalo em que a+bx seja diferente de zero.','c:area-4':'Considere uma função integrável em [a,b], com a<b.','c:area-7':'Use x e L em mm, de forma consistente com as outras unidades.','c:max-6':'Considere também os extremos do domínio, quando aplicável.'};
- const key=r?kind+':'+r.id:'',note=notes[key],old=card?.querySelector(':scope > .qa-question-assumption');
+ const key=r?kind+':'+r.id:'',note=notes[key],old=card?.querySelector('.qa-question-assumption');
  if(!q||!note){old?.remove();return}if(old?.dataset.qaKey===key)return;old?.remove();const p=D.createElement('p');p.className='qa-question-assumption';p.dataset.qaKey=key;p.textContent='Hipótese: '+note;p.style.cssText='font-size:0.86em;line-height:1.4;margin:6px 0 10px;padding:7px 10px;border-left:2px solid currentColor;opacity:.9';q.after(p);
 }
 `;
