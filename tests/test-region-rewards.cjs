@@ -53,3 +53,25 @@ test('map investigation retains existing toolbar, entry and region locks',()=>{
  assert.match(h,/data-action="region:2" disabled/);
  assert.match(h,/data-action="chest:0"/);
 });
+if(process.env.STRUX_REWARD_FIXTURE){
+ const marker='/* BL-014: compact conquest reward cards';
+ const start=html.indexOf(marker),end=html.indexOf('#sx24[data-view^=flex]',start);
+ assert.ok(start>=0&&end>start);
+ const css=html.slice(start,end);
+ assert.ok(!/https?:\/\/|@import|url\(/i.test(css));
+ const fragment=rewards(renderer([0,1,2],[0]));
+ const width=Number(process.env.STRUX_UI_WIDTH||360);
+ assert.ok([320,360,768,1200].includes(width));
+ fs.writeFileSync(process.env.STRUX_REWARD_FIXTURE,`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>body{margin:0;background:#171d18;font:16px system-ui;color:#eff3ed}#sx24{box-sizing:border-box;width:100%;padding:16px;min-width:0}*{box-sizing:border-box}button{font:inherit;border:1px solid #799477;color:#eff3ed;background:#31413c;border-radius:6px}details{max-width:100%}summary{cursor:pointer}${css}</style><main id="sx24" data-view="map">${fragment}</main><pre id="test-result">PENDING</pre><script>
+ const d=document.querySelector('.v407-rewards'),history=d.querySelector('.v407-reward-history'),labels=[...d.querySelectorAll('.v407-reward-row button')],checks={};
+ checks.collapsed=!d.open&&!history.open;d.querySelector('summary').click();
+ checks.mainOpen=d.open&&!history.open;
+ checks.targets=[d.querySelector('summary'),history.querySelector('summary'),...labels].every(x=>x.getBoundingClientRect().height>=44);
+ checks.count=labels.length===2&&d.querySelector('.v407-reward-count').textContent==='2 disponíveis';
+ checks.actions=labels.map(x=>x.dataset.action).join(',')==='chest:1,chest:2'&&labels.every(x=>x.getAttribute('aria-label').startsWith('Abrir baú de '));
+ checks.grid=[...d.querySelectorAll('.v407-reward-row')].every(x=>{const a=x.getBoundingClientRect(),b=x.querySelector('button').getBoundingClientRect();return b.left>=a.left&&b.right<=a.right&&b.bottom<=a.bottom&&b.top>=a.top});
+ checks.overflow=document.documentElement.scrollWidth<=innerWidth;
+ history.querySelector('summary').click();checks.history=history.open&&history.querySelectorAll('li').length===1;
+ document.getElementById('test-result').textContent=(innerWidth===${width}&&Object.values(checks).every(Boolean)?'STRUX_REWARDS_PASS ':'STRUX_REWARDS_FAIL ')+JSON.stringify({width:innerWidth,checks})
+ </script></html>`);
+}
