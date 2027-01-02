@@ -14,6 +14,8 @@ on:
       - scripts/test-hero-powers.cjs
       - scripts/test-hero-cinematics.cjs
       - scripts/test-realm-ambience.cjs
+      - scripts/test-compact-profile.cjs
+      - scripts/test-hero-motion.cjs
 permissions:
   contents: read
 jobs:
@@ -47,3 +49,5 @@ jobs:
           node scripts/test-hero-powers.cjs
           node scripts/test-hero-cinematics.cjs
           node scripts/test-realm-ambience.cjs
+          node scripts/test-compact-profile.cjs
+          node scripts/test-hero-motion.cjs
