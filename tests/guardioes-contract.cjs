@@ -6,7 +6,7 @@ assert.ok(start>=0&&end>start);
 const s=src.slice(start,end).split('\n');
 const one=p=>{const l=s.find(l=>l.startsWith(p));assert.ok(l,p);return l};
 const cfg=s.findIndex(l=>l.startsWith('const GuardiansConfig=')),stop=s.findIndex((l,i)=>i>cfg&&l==='});');assert.ok(cfg>=0&&stop>cfg);
-const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
+const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('const GuardianAudio='),one('function guardianYard('),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
 const K='strux_campus_v1:fixture',E='strux_expansion_v1:fixture',other='strux_campus_v1:other',IDS=['pipoca','travesso','mel','grandao'];
 function fixture(data={},fail=false,unreadable=[]){
  const readFailures=new Set(unreadable);
@@ -156,4 +156,16 @@ test('initial read failure shows a collection warning without replacing raw data
  f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);
  const walk=n=>[n,...n.children.flatMap(x=>x.children?walk(x):[])];
  assert.ok(!walk(f.parent).some(n=>n.textContent?.includes('Nenhuma alteração será salva nesta sessão')));
+});
+
+
+test('courtyard reveals only rescued dogs and visits never write progress',()=>{
+ const initial=JSON.stringify({v:1,found:{pipoca:'2027-01-01T00:00:00Z'},active:'pipoca',settings:{dialogue:true,motion:false,sound:false}});
+ const f=fixture({[K]:initial});f.a.mountCollection(f.parent,true);
+ const walk=n=>[n,...n.children.flatMap(x=>x.children?walk(x):[])];
+ const yard=walk(f.parent).find(n=>n.cls==='cd-yard');assert.ok(yard);
+ const buttons=walk(yard).filter(n=>n.tag==='button');assert.equal(buttons.length,1);assert.equal(buttons[0].textContent,'Visitar Pipoca');
+ buttons[0].click();assert.ok(walk(yard).some(n=>n.textContent?.includes('canto de sombra')));assert.equal(f.storage.get(K),initial);assert.deepEqual(f.writes,[]);
+ f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);const before=walk(yard).find(n=>n.cls==='cd-yard-status').textContent;buttons[0].click();assert.equal(walk(yard).find(n=>n.cls==='cd-yard-status').textContent,before);assert.deepEqual(f.writes,[]);
+ const next=walk(f.parent).find(n=>n.cls==='cd-yard');assert.ok(walk(next).some(n=>n.textContent?.includes('Resgate um guardião')));assert.equal(walk(next).filter(n=>n.tag==='button').length,0);
 });
