@@ -15,12 +15,20 @@ def integrate(original: bytes, css: bytes) -> bytes:
     if re.search(rb'</?style\b', css, re.I):
         raise ValueError("Unexpected style tag in CSS source")
     block = START + b'\n' + css.rstrip() + b'\n' + END + b'\n'
+    # Fail closed on malformed or alternate declarations of the module rather
+    # than insert a duplicate or consume an unrelated following style block.
+    declarations = re.findall(rb'<style\b[^>]*\bid\s*=\s*["\']strux-ux-foundation-20270101["\'][^>]*>', original, re.I)
     count = original.count(START)
+    if len(declarations) != count:
+        raise ValueError("Noncanonical UX module declaration; inspect before applying")
     if count > 1:
         raise ValueError("Duplicate UX module; inspect before applying")
     if count == 1:
         start = original.index(START)
-        end = original.index(END, start) + len(END)
+        end = original.find(END, start + len(START))
+        if end < 0 or re.search(rb'<style\b', original[start+len(START):end], re.I):
+            raise ValueError("Malformed UX module; inspect before applying")
+        end += len(END)
         if original[end:end+1] == b'\n':
             end += 1
         return original[:start] + block + original[end:]
