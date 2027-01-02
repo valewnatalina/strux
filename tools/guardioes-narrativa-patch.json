@@ -122,6 +122,10 @@
         [
           "const st=get(k);st.seenEnding=true;save(k);const group=",
           "const st=get(k),previous=st.seenEnding;st.seenEnding=true;if(!save(k)){st.seenEnding=previous;const warning=el(doc,'p','','Não foi possível salvar a conclusão. Tente novamente.');warning.setAttribute('role','status');body.append(warning)}const group="
+        ],
+        [
+          "const signature=()=>JSON.stringify([st,GuardianRules.progress(k)]);",
+          "const signature=()=>JSON.stringify([k,st,GuardianRules.progress(k)]);"
         ]
       ]
     }
