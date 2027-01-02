@@ -26,4 +26,7 @@ for(const hook of ["HeroAV21.response(ok,!duel&&r.mode!=='train')","HeroAV21.res
 assert.ok(html.includes('strux-v21-audiovisual')&&html.includes('prefers-reduced-motion:reduce'));
 assert.ok(html.includes('.v20-hero-feedback:not([data-v21]) .v20-power-art g{animation:none!important}'));
 for(const route of ['quests','companions','skills','play','map','shop'])assert.ok(code.includes("go('"+route+"');sound()"),route);
+made=[];marks=[];av.play('kiaviGuardArm');assert.equal(made.length,2);made=[];av.play('rienGuardArm');assert.equal(made.length,2);
+made=[];marks=[];av.response(true,true);assert.ok(marks.some(m=>m.selector==='.v24-combat-effect'&&m.el.dataset.v21==='attack'));
+made=[];marks=[];av.finish(false,true);assert.ok(marks.some(m=>m.selector==='.v24-outcome'&&m.el.dataset.v21==='retry'));
 console.log('PASS: cue timing, stop, mute, motion, visibility, result hooks, legacy reward sounds and state invariance.');
