@@ -1,0 +1,55 @@
+name: STRUX classic chapter quality apply
+on:
+  push:
+    branches: [fix/classic-chapter-question-quality]
+    paths: ['.github/workflows/classic-quality-apply.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate exact patch and classic guides
+        run: |
+          test "$(git hash-object index.html)" = 1e47a25d9df4514b08495ca03b4572aee3d807f5
+          git apply --unidiff-zero --check patches/classic-chapter-question-quality.patch
+          git apply --unidiff-zero patches/classic-chapter-question-quality.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          STRUX_CLASSIC_FIXTURE=/tmp/classic-quality.html node --test tests/classic-chapter-question-quality.cjs
+      - name: Validate actual DOM helper and compact controls in Chromium
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          for WIDTH in 360 768 1200; do
+            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --window-size="$WIDTH,1000" --virtual-time-budget=1000 --dump-dom file:///tmp/classic-quality.html > "/tmp/classic-$WIDTH.html" 2> "/tmp/classic-$WIDTH.log"
+            python3 -c 'import re,sys; m=re.search(r"<pre id=\"result\">(.*?)</pre>",open(sys.argv[1]).read()); print(m.group(1) if m else "Missing result"); assert m and m.group(1).startswith("CLASSIC_PASS")' "/tmp/classic-$WIDTH.html"
+          done
+  apply:
+    needs: validate
+    if: github.ref == 'refs/heads/fix/classic-chapter-question-quality'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: true
+      - name: Apply validated HTML only to feature branch
+        run: |
+          test "$(git hash-object index.html)" = 1e47a25d9df4514b08495ca03b4572aee3d807f5
+          git apply --unidiff-zero --check patches/classic-chapter-question-quality.patch
+          git apply --unidiff-zero patches/classic-chapter-question-quality.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          node --test tests/classic-chapter-question-quality.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m 'fix: focus Axial and Torcao guides and compact redundant visuals'
+          git push origin HEAD:refs/heads/fix/classic-chapter-question-quality
