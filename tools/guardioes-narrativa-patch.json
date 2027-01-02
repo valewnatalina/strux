@@ -338,6 +338,18 @@
         [
           "sec.append(controls,guardianYard(doc,k,current),guardianMemories(doc,k,openMemory));",
           "const yard=guardianYard(doc,k,current),memories=guardianMemories(doc,k,openMemory);yard.open=openYard;memories.open=openMemories;sec.append(controls,yard,memories);"
+        ],
+        [
+          "if(!valid()||!m||!st.found[id])return;return guardianDialog(doc,m.title,",
+          "if(!valid()||!m||!st.found[id])return;let closed=false;const onClose=()=>{if(closed)return;closed=true;afterClose?.()};return guardianDialog(doc,m.title,"
+        ],
+        [
+          "btn(doc,'Voltar às memórias',()=>dlg.close())",
+          "btn(doc,'Voltar às memórias',()=>{dlg.close();onClose()})"
+        ],
+        [
+          "if(MemoryRules.done(k,id)){page=m.steps.length}draw()},afterClose)}",
+          "if(MemoryRules.done(k,id)){page=m.steps.length}draw()},onClose)}"
         ]
       ]
     }
