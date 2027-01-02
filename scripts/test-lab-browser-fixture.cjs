@@ -1,0 +1,43 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+(async()=>{
+ const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
+ const phy=html.match(/ const PhysicsEngine=Object\.freeze\([^\n]+/)[0],beam=html.match(/ const BeamModels=Object\.freeze\([^\n]+/)[0];
+ const a=html.indexOf(' const LabPrecision='),b=html.indexOf(' function action(a,id){',a);assert(a>=0&&b>a);
+ const lab=html.slice(a,b);new Function(lab);
+ const styles=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].filter(m=>m[1].includes('.v80-lab')||m[1].includes('.qa-lab-')).map(m=>m[1]).join('\n');
+ const source="(()=>{const D=document,view=D.querySelector('#fixture'),dlg={open:true},screen='flexlab',state={settings:{motion:false,quality:'low'}},MaterialDB={steel:{name:'Aço',E:200},al:{name:'Alumínio',E:70},bronze:{name:'Bronze',E:105}},BojiArt={src:()=>'',alt:()=>'Boj'},esc=s=>String(s),button=(t,a)=>'<button>'+t+'</button>',fmt=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3}),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let frame=0,bojiShotEpoch=0,labUpdate=()=>{};\n"+phy+'\n'+beam+'\n'+lab+"\nview.innerHTML=lab();setup();window.__lab=labState;})();";
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1100,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setContent('<style>body{margin:0;background:#18251e;color:#eaf2eb;font:14px system-ui}#fixture{padding:12px}*{box-sizing:border-box}svg{max-width:100%}'+styles+'</style><div id="sx24" data-view="flexlab"><div id="fixture"></div></div>');
+  await page.addScriptTag({content:source});
+  const wait=()=>page.waitForFunction(()=>document.querySelector('#v80M')?.innerHTML.includes('stroke-linejoin'));
+  await wait();
+  const change=async(key,value)=>{const field=page.locator('[data-qa-exact="'+key+'"]');await field.fill(String(value));await field.press('Enter');await page.waitForFunction(([k,v])=>Math.abs(window.__lab[k]-(k==='a'?v/100:v))<1e-9,[key,value]);await page.waitForTimeout(60)};
+  await page.locator('[data-qa-compare]').click();
+  await page.waitForFunction(()=>document.querySelectorAll('[data-qa-reference]').length===3);
+  await change('P',24);
+  await page.waitForFunction(()=>document.querySelector('#qaLabCompareInfo').textContent.includes('Δ|M|max=18 kN·m'));assert.equal(await page.locator('[data-qa-reference]').count(),3);
+  assert.match(await page.locator('#qaLabCompareInfo').textContent(),/Δ\|M\|max=18 kN·m/);
+  await change('P',12.5);assert.equal(await page.evaluate(()=>window.__lab.P),12.5);
+  await page.locator('[data-qa-preset="third"]').click();
+  await page.waitForFunction(()=>Math.abs(window.__lab.a-1/3)<1e-12);
+  await page.locator('[data-qa-symbol]').uncheck();
+  await page.waitForFunction(()=>document.querySelector('#v80BeamBody').textContent.includes('12 kN'));
+  await page.locator('[data-qa-clear]').click();
+  await page.waitForFunction(()=>document.querySelectorAll('[data-qa-reference]').length===0);
+  await page.locator('[data-qa-preset="uniform"]').click();
+  await page.waitForFunction(()=>window.__lab.P===0&&window.__lab.w===4);
+  await page.waitForTimeout(60);
+  assert(!/NaN|Infinity/.test(await page.locator('#v80BeamBody').innerHTML()));
+  for(const id of ['V','M','D'])assert(!/NaN|Infinity/.test(await page.locator('#v80'+id).innerHTML()));
+  await page.locator('#qaLabCursor').evaluate(e=>{e.value='250';e.dispatchEvent(new Event('input',{bubbles:true}))});await page.waitForFunction(()=>document.querySelector('#qaLabX').textContent.includes('1,5'));
+  await page.locator('[data-qa-preset="end"]').click();await page.waitForFunction(()=>window.__lab.model==='cantilever');
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(100);
+  assert.equal(errors.length,0,errors.join('\n'));
+  console.log('Browser fixture: exact input, symbolic presets, comparison curves, shared cursor, zero load, cantilever, mobile viewport; no uncaught errors.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
