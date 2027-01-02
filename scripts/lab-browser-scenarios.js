@@ -26,7 +26,7 @@
   exact('P',41);
   checks.invalid=labState.P===13.25&&ctrl('P','exact').value==='13.25'&&note()===beforeInvalid;
   preset('uniform');
-  checks.preset=labState.model==='simple'&&labState.P===0&&labState.w===4&&ctrl('P','exact').value==='0'&&rows('#qaLabParams','q')==='4 kN';
+  checks.preset=labState.model==='simple'&&labState.P===0&&labState.w===4&&ctrl('P','exact').value==='0'&&rows('#qaLabParams','q')==='4 kN/m';
   checks.balance=Math.abs(num(rows('#v80Metrics','RA'))+num(rows('#v80Metrics','RB'))-(labState.P+labState.w*labState.L))<1e-6;
   preset('center');
   checks.jump=q('#qaLabX').textContent.startsWith('x = ')&&rows('#qaLabReadout','V(x)').includes('V⁻')&&rows('#qaLabReadout','V(x)').includes('V⁺')&&q('#v80V').querySelectorAll('circle').length===2;
