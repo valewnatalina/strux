@@ -13,6 +13,7 @@ on:
       - scripts/test-hero-av.cjs
       - scripts/test-hero-powers.cjs
       - scripts/test-hero-cinematics.cjs
+      - scripts/test-realm-ambience.cjs
 permissions:
   contents: read
 jobs:
@@ -45,3 +46,4 @@ jobs:
           node scripts/test-hero-av.cjs
           node scripts/test-hero-powers.cjs
           node scripts/test-hero-cinematics.cjs
+          node scripts/test-realm-ambience.cjs

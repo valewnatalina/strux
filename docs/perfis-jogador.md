@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V24 (beta)  
+**Versão:** V25 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -79,3 +79,7 @@ A árvore apresenta retrato, nível, quantidade de poderes desbloqueados, progre
 ## V24 — Cinemática de combate e conclusão
 
 A preparação de um poder mostra seu símbolo, nome, efeito limitado e indicação de próxima resposta. Não há tempo de carregamento nem alteração de consumo. Chute, teia, pulso e barreira usam sinais sonoros de preparação distintos. Nas missões regionais com guardião, a animação pós-resposta passa a incluir um efeito visual entre os combatentes e reação do retrato, sem alterar dano ou resposta. A tela final regional apresenta uma frase de Kiavi/Rien a partir do resultado `pass` já calculado, sem alegar derrota do guardião quando a missão não foi concluída. Nenhum novo efeito de confronto ou tela final foi acrescentado ao Supremo, duelos, treino, arenas ou capítulos clássicos. O movimento é disparado pelos eventos existentes e respeita as preferências de acessibilidade. Não altera os recibos, regras ou persistência corrigidos nas frentes paralelas #27/#29; não mescla esses PRs. Teste novo `scripts/test-hero-cinematics.cjs`, além da suíte de áudio ampliada. Inspeção visual e audível real desta versão pendente.
+
+## V25 — Ambientação de entrada
+
+Cinco motivos originais sintetizados por Web Audio: axial (grave e metálico), torção (variação tonal), cálculo (notas ascendentes), convergência mista (camadas harmônicas) e Flexão (grave descendente). A entrada regional usa o tema da disciplina declarado no briefing; Flexão toca apenas ao entrar de fora de suas telas. São vinhetas inferiores a um segundo, não música contínua. Usam o controle de som e cancelamento existentes. Reabrir a mesma tela, avançar questões, acessar Supremo e retornar dentro de Flexão não dispara a vinheta. Efeito visual localizado e breve, sem alteração de física, questões, XP, poderes, persistência ou DOM dos capítulos clássicos. Respeita movimento reduzido e baixa qualidade; não há animação corporal ou repouso contínuo. Teste `scripts/test-realm-ambience.cjs`. PR #31 é um candidato consolidado anterior à V24 e exige reconciliação antes de integrar; não foi mesclado automaticamente. Validação visual e audível real ainda pendente.
