@@ -1,0 +1,45 @@
+name: STRUX materialize verified V23 candidate
+on:
+  push:
+    branches: [integration/strux-v23-ux-quality-20270102]
+    paths: ['.github/workflows/materialize-v23-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reproduce exact 08h candidate and repeat offline verification
+        run: |
+          git diff --exit-code 045ca8ee1a688cdd1ca921edddb334554e51eb68 -- index.html 'jogo-*.bin'
+          python3 scripts/verify_candidate_set_20270102_08h.py --repository "$GITHUB_WORKSPACE" --browser
+  materialize:
+    needs: validate
+    if: github.ref == 'refs/heads/integration/strux-v23-ux-quality-20270102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Export exact previously verified bytes and pinned tests
+        run: |
+          git diff --exit-code 045ca8ee1a688cdd1ca921edddb334554e51eb68 -- index.html 'jogo-*.bin'
+          python3 scripts/verify_candidate_set_20270102_08h.py --repository "$GITHUB_WORKSPACE" --compose-only --export "$GITHUB_WORKSPACE"
+          echo '89ee0efa9d6173bcdfebad7e748439118d9c55c17b9d797a4dc52d02e78f8072  index.html' | sha256sum -c -
+          git diff --check -- index.html
+          git diff --exit-code 045ca8ee1a688cdd1ca921edddb334554e51eb68 -- 'jogo-*.bin' README.md
+          git add -- index.html patches scripts tests design tools docs/inventario-portal-v340-v23.json
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'integration: materialize exact verified STRUX V23 08h candidate'
+          git push origin HEAD:refs/heads/integration/strux-v23-ux-quality-20270102
