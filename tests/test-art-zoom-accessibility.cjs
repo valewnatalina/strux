@@ -38,7 +38,7 @@ test('scroll viewport has an explicit tab stop, accessible name and matching hin
  assert.equal(h.dialog.attrs['aria-labelledby'],'v180ArtTitle');
 });
 test('viewport focus styling is scoped and close control has 44px targets',()=>{
- assert.match(style,/#v180ArtDialog \.v180-art-viewport:focus-visible\{[^}]*outline:3px solid #b9ef73/);
+ assert.match(style,/#v180ArtDialog \.v180-art-viewport:focus\{[^}]*outline-width:3px;outline-style:solid;outline-color:#b9ef73/);
  assert.match(style,/#v180ArtDialog \[data-v180-close\]\{[^}]*min-width:44px;min-height:44px/);
 });
 test('new art begins at top left even if prior scroll position persisted',()=>{
@@ -73,7 +73,7 @@ if(process.env.STRUX_ART_ZOOM_FIXTURE){
   checks.initialFocus=document.activeElement===close;
   checks.viewportSemantics=v.tabIndex===0&&v.getAttribute('role')==='region'&&!!v.getAttribute('aria-label')&&v.getAttribute('aria-describedby')==='v180ArtHint'&&document.getElementById('v180ArtHint').textContent.includes('teclado');
   v.focus();checks.viewportFocus=document.activeElement===v;
-  const outline=getComputedStyle(v),focusRule=[...document.styleSheets].flatMap(sheet=>[...sheet.cssRules]).some(r=>r.selectorText==='#v180ArtDialog .v180-art-viewport:focus-visible'&&r.style.outline.includes('3px solid'));checks.focusStyle=focusRule&&(!v.matches(':focus-visible')||(outline.outlineStyle==='solid'&&parseFloat(outline.outlineWidth)>=3));
+  const outline=getComputedStyle(v),focusRule=[...document.styleSheets].flatMap(sheet=>[...sheet.cssRules]).some(r=>r.selectorText==='#v180ArtDialog .v180-art-viewport:focus'&&r.style.outlineWidth==='3px'&&r.style.outlineStyle==='solid'&&r.style.outlineOffset==='-3px');checks.focusStyle=focusRule&&outline.outlineStyle==='solid'&&outline.outlineWidth==='3px'&&outline.outlineColor==='rgb(185, 239, 115)'&&outline.outlineOffset==='-3px';
   const box=close.getBoundingClientRect();checks.closeTarget=box.width>=44&&box.height>=44;
   const range=v.scrollWidth-v.clientWidth;
   checks.responsiveOverflow=innerWidth>600||range>100;
