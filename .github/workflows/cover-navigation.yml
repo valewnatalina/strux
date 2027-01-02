@@ -1,0 +1,36 @@
+name: STRUX cover navigation regression
+on:
+  pull_request:
+    paths:
+      - index.html
+      - patches/cover-navigation-v23.patch
+      - tests/cover-navigation-layout.cjs
+      - scripts/verify-cover-browser.py
+      - .github/workflows/cover-navigation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compose V23 from immutable base and proposal
+        run: |
+          BASE=045ca8ee1a688cdd1ca921edddb334554e51eb68
+          candidate="$(mktemp -d)"
+          git show "$BASE:index.html" > "$candidate/index.html"
+          (
+            cd "$candidate"
+            git apply --check "$GITHUB_WORKSPACE/patches/cover-navigation-v23.patch"
+            git apply "$GITHUB_WORKSPACE/patches/cover-navigation-v23.patch"
+          )
+          echo "CANDIDATE=$candidate" >> "$GITHUB_ENV"
+      - name: Chromium checks at exact viewport widths
+        run: |
+          python3 scripts/verify-cover-browser.py --root "$CANDIDATE" \
+            --expected-sha256 4a1b3b639943adaaea77e29c5c9b43178d7bd556df11084e64b7264481753c82
