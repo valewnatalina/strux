@@ -1,0 +1,56 @@
+name: STRUX Flexao UI patch
+on:
+  push:
+    branches: [feat/flexao-chapter-map-navigation]
+    paths: ['.github/workflows/flexao-map-apply.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify exact source, apply patch and test renderers
+        run: |
+          test "$(git hash-object index.html)" = 0197ff47fdf3c43f2420ad2e8ea5935c99cff2d0
+          git apply --unidiff-zero --check patches/flexao-chapter-map-navigation.patch
+          git apply --unidiff-zero patches/flexao-chapter-map-navigation.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          STRUX_UI_FIXTURE=/tmp/strux-flex-map.html node --test tests/flexao-map-navigation.cjs
+      - name: Chromium layout smoke on real map art and CSS
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          "$CHROME" --version
+          for WIDTH in 360 768 1200; do
+            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --window-size="$WIDTH,1000" --force-device-scale-factor=1 --virtual-time-budget=1500 --dump-dom file:///tmp/strux-flex-map.html > "/tmp/flex-map-$WIDTH.html" 2> "/tmp/flex-map-$WIDTH.log"
+            python3 -c 'import re,sys; s=open(sys.argv[1]).read(); m=re.search(r"<pre id=\"test-result\">(.*?)</pre>",s); print(m.group(1) if m else "Missing browser result"); assert m and m.group(1).startswith("STRUX_LAYOUT_PASS")' "/tmp/flex-map-$WIDTH.html"
+          done
+  apply:
+    needs: validate
+    if: github.ref == 'refs/heads/feat/flexao-chapter-map-navigation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: Commit only validated HTML on the isolated branch
+        run: |
+          test "$(git hash-object index.html)" = 0197ff47fdf3c43f2420ad2e8ea5935c99cff2d0
+          git apply --unidiff-zero --check patches/flexao-chapter-map-navigation.patch
+          git apply --unidiff-zero patches/flexao-chapter-map-navigation.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          node --test tests/flexao-map-navigation.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m 'feat: improve Flexao map and chapter navigation'
+          git push origin HEAD:refs/heads/feat/flexao-chapter-map-navigation
