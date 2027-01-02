@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V22 (beta)  
+**Versão:** V23 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -71,3 +71,7 @@ O módulo `HeroAV21` usa o contexto Web Audio já existente, sem áudio externo.
 ## V22 — Identidade e poderes desbloqueáveis
 
 O avatar oficial escolhido passa a aparecer também no botão Perfil da expansão e no atalho Perfil e museu dos capítulos clássicos quando disponível. O avatar pessoal original permanece guardado. A preferência continua local por conta/dispositivo; não altera o cadastro remoto. Kiavi: Chute de impacto (nível 3) e Teia de proteção (nível 5); Rien: Pulso sonoro (nível 3) e Barreira de ressonância (nível 5). Desbloqueio manual sem custo adicional; lista persistida em `identity.heroPowers`, normalizada por nível e identificadores. Cada partida permite somente uma ativação do personagem selecionado, válida para a próxima resposta, mesmo após pausa/reabertura. Ataque: +3 dano apenas em acerto e guardião regional vivo; defesa: reduz 5 da perda normal de 15 em erro. Não acumula com bônus de dano ou escudo integral existentes. Defesa também em Sobrevivência/Torre. Excluídos treinos, eventos, duelos, Contra o Tempo, Pesadelo, Supremo e capítulo secreto; Flexão e capítulos clássicos não têm alterações de regras. Nenhum benefício em XP, notas, respostas, moedas ou desbloqueios acadêmicos diretos. Trocar personagem não repõe a ativação. Entradas de Boj e guardiões com efeito e som breve; brilho ambiental no mapa de Flexão respeita movimento reduzido. Não há novas artes corporais, trilha contínua ou sincronização remota. Testes automatizados: `node scripts/test-hero-powers.cjs`; inspeção visual e sonora em navegador pendente.
+
+## V23 — Apresentação e transparência dos poderes
+
+A árvore apresenta retrato, nível, quantidade de poderes desbloqueados, progresso de XP e estados bloqueado/pronto/desbloqueado. A confirmação de desbloqueio tem som próprio e animação única, com foco no estado atualizado. O confronto registra o benefício incremental efetivo da habilidade, limitado à vida restante do inimigo, à energia do jogador e à não acumulação com bônus comum ou escudo. Se não houver efeito, a ativação ainda é consumida. O campo opcional `run.heroPower.applied` é apenas informativo, limitado a 0–3 (ataque) ou 0–5 (defesa) na resposta confirmada; partidas antigas não recebem comprovantes retroativos. O rascunho da questão é capturado antes de persistir a ativação. Não altera o balanceamento V22, XP, notas ou capítulos clássicos/Flexão. Testes de contrato ampliados em `scripts/test-hero-powers.cjs`. Verificação de aparência e som em navegador real permanece pendente. PRs paralelos de questões e mapas não foram mesclados nesta atualização.
