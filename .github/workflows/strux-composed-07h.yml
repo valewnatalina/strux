@@ -1,0 +1,20 @@
+name: STRUX 07h composed browser regression
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify_candidate_set_20270102_07h.py'
+      - '.github/workflows/strux-composed-07h.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compose exact candidate; contracts and offline browser fixtures
+        run: python3 scripts/verify_candidate_set_20270102_07h.py --repository "$GITHUB_WORKSPACE" --browser
