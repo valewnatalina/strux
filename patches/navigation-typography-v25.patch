@@ -1,0 +1,83 @@
+--- a/index.html
++++ b/index.html
+@@ -3443,2 +3443,80 @@
+ </style>
++<style id="strux-v25-navigation-typography">
++/* Scope: resources, journey navigation, region directory and Flexão map.
++   No question, physics, profile, pin coordinates or unlock changes. */
++#sx24:is([data-view=home],[data-view=resources],[data-view=map],[data-view=flexao],[data-view=flexstudy]) #sxView{
++ --v25-title-size:clamp(24px,3.4vw,34px);
++ --v25-body-size:clamp(14px,1.5vw,16px);
++ --v25-quiet:#c1d1c5;
++}
++#sx24:is([data-view=home],[data-view=resources],[data-view=map],[data-view=flexao],[data-view=flexstudy]) #sxView h2{
++ font-size:var(--v25-title-size)!important;line-height:1.18;letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:balance;
++}
++#sx24:is([data-view=resources],[data-view=map]) #sxView>p:not(.sx-kicker){max-width:72ch;font-size:var(--v25-body-size);line-height:1.6}
++#sx24[data-view=resources] .v250-resources{gap:8px;margin-top:14px}
++#sx24[data-view=resources] .v250-group{margin:0;box-shadow:none;overflow:hidden}
++#sx24[data-view=resources] .v250-group>summary{min-height:52px;padding:10px 14px;line-height:1.4}
++#sx24[data-view=resources] .v250-group>summary>span{min-width:0;overflow-wrap:anywhere}
++#sx24[data-view=resources] .v250-group>summary small{font-size:12px;line-height:1.35}
++#sx24[data-view=resources] .v250-group>.sx58-resource-grid{
++ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0!important;padding:4px 12px!important;
++}
++#sx24[data-view=resources] .v250-resources .sx-tile{
++ min-height:76px!important;display:grid!important;grid-template-columns:30px minmax(0,1fr);
++ grid-template-rows:auto auto;align-items:center;align-content:center;gap:4px 10px;
++ border:0!important;border-bottom:1px solid #506258!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
++ min-width:0;text-align:left;padding:12px!important;
++}
++#sx24[data-view=resources] .v250-resources .sx-tile>svg{grid-column:1;grid-row:1/3;width:26px;height:26px;max-width:100%}
++#sx24[data-view=resources] .v250-resources .sx-tile>strong{grid-column:2;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
++#sx24[data-view=resources] .v250-resources .sx-tile>.sx-muted{grid-column:2;font-size:12px;line-height:1.4;overflow-wrap:anywhere;color:var(--v25-quiet)}
++#sx24[data-view=resources] .v250-resources .sx-tile:hover{background:#31453a!important}
++#sx24[data-view=resources] .v250-resources .sx-tile::after{display:none!important}
++#sx24[data-view=resources] .v250-resources .sx-tile:focus-visible{outline:3px solid #b9ef73!important;outline-offset:-3px!important}
++#sx24[data-view=resources] .v250-group>summary:focus-visible{outline:3px solid #b9ef73!important;outline-offset:-3px!important}
++#sx24[data-view=map] .v250-region-list>button{
++ min-height:52px;align-items:center;line-height:1.35;box-shadow:none!important;
++ border-radius:10px;min-width:0;
++}
++#sx24[data-view=map] .v250-region-list>button:not(:disabled):focus-visible{outline:3px solid #b9ef73!important;outline-offset:2px!important}
++#sx24[data-view=map] .v250-region-list>button:disabled{opacity:1!important;background:#25302a!important;color:#aebdb2!important;border-color:#4d6053!important}
++#sx24[data-view=map] .v250-region-list>button:disabled small{color:#c1cdc3!important}
++#sx24[data-view=flexao] .v340-painted-map{
++ position:relative;isolation:isolate;width:100%;max-width:880px;aspect-ratio:1648/928;margin-inline:auto;
++}
++#sx24[data-view=flexao] .v340-painted-map .v340-map-art{object-fit:contain;pointer-events:none}
++#sx24[data-view=flexao] .v340-painted-map:after{animation:none!important;opacity:0!important;pointer-events:none}
++#sx24[data-view=flexao] .v340-map-footer{align-items:start;gap:12px}
++#sx24[data-view=flexao] .v340-map-footer>span{line-height:1.5}
++#sx24[data-view=flexao] .v340-map-footer details{min-width:0;max-width:100%}
++#sx24[data-view=flexao] :is(.v340-map-footer details,.v270-route-list)>summary{min-height:44px;align-content:center;cursor:pointer;overflow-wrap:anywhere}
++#sx24[data-view=flexao] .v270-regions button{min-height:48px;min-width:0;overflow-wrap:anywhere}
++#sx24[data-view=flexao] .v270-regions button small{line-height:1.4}
++#sx24[data-view=flexao] :is(.v270-regions button,.v270-route-list>summary,.v340-map-footer summary,.v350-boji-poses button,.v270-chapter-nav button):focus-visible{
++ outline:3px solid #842538!important;outline-offset:3px!important;
++}
++#sx24[data-view=flexao] .v340-painted-map .v90-node:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important;z-index:3}
++#sx24[data-view=flexao] .v350-boji-poses button{min-height:44px}
++#sx24[data-view=flexao] .v160-toolbar{max-width:100%;min-width:0}
++#sx24[data-view=flexao] .v160-mode button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
++#sx24[data-view=flexao] .v160-toolbar small{min-width:0;overflow-wrap:anywhere}
++#sx24[data-view=flexstudy] .v270-tools article{min-width:0;overflow-wrap:anywhere}
++#sx24[data-view=flexstudy] .v270-tools article button{min-height:44px;max-width:100%;white-space:normal}
++@media(max-width:700px){
++ #sx24[data-view=resources] .v250-group>.sx58-resource-grid{grid-template-columns:minmax(0,1fr)}
++ #sx24[data-view=resources] .v250-resources .sx-tile{min-height:68px!important}
++ #sx24[data-view=flexao] .v270-chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
++ #sx24[data-view=flexao] .v340-map-footer{display:grid;grid-template-columns:minmax(0,1fr)}
++ #sx24[data-view=flexao] .v340-map-footer details{width:100%}
++}
++@media(max-width:420px){
++ #sx24[data-view=map] .v250-region-list{grid-template-columns:minmax(0,1fr)}
++ #sx24[data-view=flexao] .v270-regions{grid-template-columns:minmax(0,1fr)}
++ #sx24[data-view=flexao] .v160-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
++}
++@media(prefers-reduced-motion:reduce){
++ #sx24[data-view=resources] .v250-resources .sx-tile,#sx24[data-view=map] .v250-region-list>button{transition:none!important;transform:none!important}
++}
++#sx24.sx-move-off[data-view=resources] .v250-resources .sx-tile,#sx24[data-quality=low][data-view=resources] .v250-resources .sx-tile{transition:none!important;transform:none!important}
++</style>
+ <style id="strux-v25-realm-ambience">
