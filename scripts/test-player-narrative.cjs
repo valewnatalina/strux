@@ -20,12 +20,21 @@ for(const [id,name] of [['kiavi','Kiavi'],['rien','Rien']]){
  assert.equal(hero.reply(scene,0),'');assert.match(hero.reply(scene,1),/Boj/);assert.match(hero.reply(scene,1),new RegExp(name));
  assert.equal(hero.reply({id:'locked-or-unknown',lines:['x']},0),'');
  assert.match(hero.flex(),new RegExp(id+'\\.jpg'));assert.match(hero.fighter({}),new RegExp(name));
- assert.equal(hero.celebrate(false),'');assert.equal(hero.celebrate(null),'');assert.match(hero.celebrate(true),new RegExp(name));
+ assert.equal(hero.celebrate(null),'');assert.equal(hero.celebrate('true'),'');
+ assert.match(hero.celebrate(true),new RegExp(name));assert.match(hero.celebrate(true),/data-outcome="correct"/);
+ assert.match(hero.celebrate(false),/data-outcome="retry"/);
+ assert.match(hero.celebrate(true),id==='kiavi'?/v20-kick/:/v20-wave/);
+ assert.match(hero.celebrate(false),/v20-shield/);
+ assert.match(hero.celebrate(true),/aria-hidden="true" focusable="false"/);
+ assert.match(hero.celebrate(true),/data-motion="true"/);
+ context.state.settings={motion:false,quality:'high'};assert.match(hero.celebrate(true),/data-motion="false"/);
+ context.state.settings={motion:true,quality:'low'};assert.match(hero.celebrate(false),/data-motion="false"/);
+ delete context.state.settings;
  assert.equal(JSON.stringify(context.state),before);
  const image=fs.readFileSync('docs/assets/characters/'+id+'.jpg');
  assert.equal(image.subarray(0,3).toString('hex'),'ffd8ff');assert.equal(image.subarray(-2).toString('hex'),'ffd9');
 }
 context.state.identity.character='constructor';assert.equal(hero.name(),'Axel');
 for(const hook of ['PlayerNarrative18.reply(scene,storyPage)','PlayerNarrative18.home()','PlayerNarrative18.flex()+CinematicArt.arena(i,villain+guardian)','PlayerNarrative18.fighter(r)','PlayerNarrative18.celebrate(r.feedback)','PlayerNarrative18.celebrate(result)','BojiArt.src("attack")','Flexao.BojiArt.src("taunt")']) assert.ok(code.includes(hook),hook);
-assert.ok(html.includes('prefers-reduced-motion:reduce')&&html.includes('v18-hero-wave'));
+assert.ok(html.includes('prefers-reduced-motion:reduce')&&html.includes('v20-sound-wave')&&html.includes('v20-web-expand')&&html.includes('v20-shield-rise')&&html.includes('strux-v20-hero-effects'));
 console.log('PASS: expansion syntax, both identities, fallback, story, Flexão, victory feedback, art files and read-only state.');

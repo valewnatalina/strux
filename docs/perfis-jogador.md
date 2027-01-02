@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V19 (beta)  
+**Versão:** V20 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -59,3 +59,7 @@ A identidade selecionada aparece no início da jornada complementar, no lado do 
 ## V19 — Entrada e arquivo de personagens
 
 Na tela inicial da jornada complementar, sem partida ativa, perfis sem escolha ou dispensa anterior veem cartões de Kiavi e Rien. Não há bloqueio dos capítulos: a pessoa pode escolher depois. O campo booleano `identity.characterIntroSeen` é normalizado com valor falso para perfis antigos sem escolha; uma escolha existente implica verdadeiro. A opção de avatar pessoal também marca a apresentação como vista. O arquivo acessível pelo perfil e pela jornada exibe as artes existentes e biografias, sem introduzir poderes mecânicos. As mudanças de preferência usam uma operação com rollback da identidade em caso de falha de `save()`. Esta melhoria abrange a mesma falha tratada no rascunho PR #12, sem aplicar seu patch histórico. A persistência permanece local. Teste: `node scripts/test-hero-onboarding.cjs`. Validação de interface em navegador permanece pendente.
+
+## V20 — Efeitos de resposta dos personagens
+
+Os retratos oficiais permanecem inalterados. Em confrontos individuais da expansão e questões de campanha de Flexão que já usam o feedback de personagem, Kiavi ganha uma teia expansiva e um arco de chute no acerto; Rien ganha ondas sonoras. No erro, ambos recebem um motivo gráfico de defesa e uma frase de incentivo à revisão. São efeitos narrativos: não aplicam dano, escudo, ajuda, bônus ou alterações no cálculo de notas. Treinos, duelos e capítulos clássicos permanecem como antes. A apresentação é estática se movimento estiver desativado, qualidade estiver baixa ou o sistema indicar movimento reduzido. Não há novos arquivos de arte corporal. Testes de contrato em `scripts/test-player-narrative.cjs` verificam os dois resultados, os dois personagens, ausência de mutação e opções de movimento. O mapa e a padronização de Flexão são tratados na frente paralela PR #15; esta alteração não modifica seu layout.
