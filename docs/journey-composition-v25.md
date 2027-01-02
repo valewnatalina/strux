@@ -26,3 +26,6 @@ Workflow `strux-visual-v25.yml`, somente leitura, com três grupos de testes em 
 
 ## Limites
 Nenhuma mudança de banco, XP, desbloqueios, gabaritos, poderes, sons, progresso ou imagens. Não houve merge/deploy.
+
+## Resultado confirmado
+A execução inicial 53292349710 falhou porque o harness selecionava outra função `finish`; corrigido para `finish(win,msg)`. A [execução 53292461180](https://github.com/valewnatalina/strux/actions/runs/53292461180) passou nos três grupos: jornada 72/72, combate 52/52, biblioteca 56/56 (180/180 no mesmo candidato). 6 contratos da jornada isolada, 7 da biblioteca e 9 da combinação combate/jornada aprovados na fase Node. SHA-256 composto: `884fd597adde2b21ba6a80c6269a50fbba81e132026d0e5c81bf5d06b702c80c`. Não inclui o candidato integral da PR #31, nem E2E autenticado. Sem publicação.
