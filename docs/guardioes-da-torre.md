@@ -90,3 +90,12 @@ A montagem do mapa já bloqueava controles de perfil antigo, mas um diálogo abe
 - SHA-256 do HTML isolado: `f4e424ebfcb9029c2a0cfe5e274737fdf54808e14b4365bf3da0c8a9a9860d8b`.
 - Runner `scripts/verify-guardioes-browser.py --root <candidato> --expected-sha256 <sha>`: monta a função real, coleção, mapa e diálogo com dois perfis sintéticos e armazenamento temporário; verifica 13 critérios em 320, 360, 768 e 1200 px (52 previstos). Não usa serviço em rede nem dados reais; CSP desativa conexões e recursos externos.
 - `--prepare-only <diretório>` gera quatro fixtures locais descartáveis, sem declarar êxito em navegador. Sete testes do parser e sintaxe das fixtures aprovados; Chromium local indisponível. A execução em CI fica pendente. Não versionar HTML da fixture nem arquivos de respostas.
+
+### Rodada das 8h — proteção contra sobrescrita de leitura inválida
+
+A leitura inicial do perfil tratava uma exceção de acesso, JSON inválido ou versão desconhecida como ausência de dados; a sessão retinha o objeto vazio. Se a próxima tentativa de gravação funcionasse, poderia sobrescrever o valor original com esse objeto. Os pontos 49–53 mantêm a distinção entre uma chave realmente ausente e uma leitura inválida; bloqueiam gravações daquele perfil pelo restante da sessão quando a leitura inicial não é interpretável e exibem aviso na coleção. Não alteram a versão do formato, a chave, os IDs, a narrativa, os marcos ou os cálculos. Após recarregar com leitura válida, a gravação volta ao fluxo normal; outros perfis não ficam bloqueados. O valor não interpretável é conservado no armazenamento, sem tentativa automática de reparo destrutivo.
+
+- 53 pontos compatíveis na base 045ca8e; 10/13 contratos no candidato 07h (3 falhas esperadas de proteção) e 13/13 após a revisão 08h.
+- Testes verificam recuperação após erro transitório, preservação byte a byte de valores inválidos e de versão desconhecida, chave ausente, gravação de outro perfil, leitura válida após recarga e aviso da coleção. Sintaxe do script validada.
+- SHA-256 isolado após aplicar o manifesto à base: `f7cba304456fbf70b4e35a275be5707bfbcfa59e074c949732c9a90ef377508f`; candidato 07h com apenas esses cinco ajustes: `1ff9414b865b98db7514f7c48401865e15719fa29406ff7997638cc611da9605`.
+- As quatro fixtures de navegador foram preparadas nesse candidato local com o runner anterior; a execução real de Chromium da revisão 08h permanece sujeita ao CI. Sem dados reais, acesso ao banco ou publicação.
