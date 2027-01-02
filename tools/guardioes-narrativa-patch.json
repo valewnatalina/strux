@@ -326,6 +326,18 @@
         [
           " .cd-yard{margin:15px 0 0;",
           " .cd-memories{margin:10px 0 0;border:1px solid #655778;border-radius:12px;padding:10px;background:#282630}.cd-memories summary{cursor:pointer;font-weight:700;color:#e8dff2}.cd-memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:8px 0}.cd-memory-card{min-width:0;display:grid;gap:5px;padding:10px;border:1px solid #665976;border-radius:9px;background:#302d3b}.cd-memory-card button{justify-self:start}.cd-memory-final{border-top:1px solid #665976;padding-top:8px}.cd-memories summary:focus-visible{outline:2px solid #b9ef73;outline-offset:3px} .cd-yard{margin:15px 0 0;"
+        ],
+        [
+          "old?.__struxDispose?.();old?.remove();const sec=el(doc,'section','cd-collection');",
+          "const same=old?.__struxProfile===k,openYard=!!(same&&old.querySelector('.cd-yard')?.open),openMemories=!!(same&&old.querySelector('.cd-memories')?.open);old?.__struxDispose?.();old?.remove();const sec=el(doc,'section','cd-collection');sec.__struxProfile=k;"
+        ],
+        [
+          "encounter=guardianMission(doc,k,id,current,()=>{encounter=null;refresh()})",
+          "encounter=guardianMission(doc,k,id,current,()=>{encounter=null;if(!current())return;refresh();parent.querySelector('.cd-memories summary')?.focus()})"
+        ],
+        [
+          "sec.append(controls,guardianYard(doc,k,current),guardianMemories(doc,k,openMemory));",
+          "const yard=guardianYard(doc,k,current),memories=guardianMemories(doc,k,openMemory);yard.open=openYard;memories.open=openMemories;sec.append(controls,yard,memories);"
         ]
       ]
     }
