@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "start": "const StoryEngine=(()=>{",
+      "end": "let storySelection=null,storyPage=0;",
+      "pairs": [
+        [
+          "A torre guarda mais do que relíquias. Cada desafio revela uma nova forma de compreender as estruturas.",
+          "A Torre nasceu como ponto de encontro dos estudiosos. Quando as passagens entre os reinos se romperam, os quatro cães do campus ficaram separados. Axel procura restaurar os caminhos, um princípio de cada vez."
+        ],
+        [
+          "O conhecimento é sua arma. A primeira decisão é aprender a observar.",
+          "O conhecimento é sua arma. Kiavi ou Rien podem acompanhar sua jornada; recuperar os amigos da Torre é uma aventura paralela, nunca uma obrigação para estudar."
+        ],
+        [
+          "Cada equação de equilíbrio abre uma passagem. A forja é só o começo.",
+          "Lorde Elástico desafia Axel a reconhecer como as barras se alongam e comprimem. A forja é só o começo: cada equilíbrio recuperado aproxima os reinos."
+        ],
+        [
+          "Se compreendes o torque, sabes por que uma estrutura resiste — e quando ela cede.",
+          "Não basta girar mais forte. O eixo guarda a memória de cada torque. Quero ver se compreendes como a geometria e o material resistem à torção."
+        ],
+        [
+          "A Fúria não substitui a razão. Controle a intensidade e transforme persistência em conhecimento.",
+          "Sisi treina os aprendizes para ler o que os números escondem. A Fúria não substitui a razão: transforme persistência em conhecimento."
+        ],
+        [
+          "Boj é o antagonista da campanha de Flexão. Seu arco transforma cada flecha em uma força concentrada aplicada sobre as vigas.",
+          "Boj, arqueiro da ponte, desafia Axel a prever o efeito de cada disparo. Seu arco transforma flechas em forças concentradas aplicadas às vigas."
+        ],
+        [
+          "Entre as marcas das antigas batalhas, pequenas pegadas indicam que Axel não caminha sozinho.",
+          "Antes da ruptura, os quatro cães costumavam encontrar-se à sombra da Torre. As pegadas deixadas nas passagens são agora as pistas para reunir o grupo."
+        ],
+        [
+          "Cada amigo resgatado carrega uma lembrança da torre. Reúna o grupo sem abandonar ninguém.",
+          "Pipoca conhece os lugares tranquilos, Sorriso explora os atalhos, Júnior insiste até encontrar saída e Grandão protege os amigos. Cada reencontro recupera uma lembrança da Torre."
+        ],
+        [
+          "Pipoca: “Olhem com atenção. A torre sempre deixa pistas.”",
+          "Pipoca: “A sombra junto à entrada continua lá. Um dia vamos dormir todos juntos de novo.”"
+        ],
+        [
+          "Sorriso: “Eu conheço um atalho!”",
+          "Sorriso: “Encontrei um atalho. Dessa vez prometo não seguir a bola!”"
+        ],
+        [
+          "Júnior: “Vamos juntos? Depois a gente pode comer?”",
+          "Júnior: “Não importa quantas tentativas sejam necessárias. Vamos juntos? Depois a gente pode comer?”"
+        ],
+        [
+          "Grandão: “Ninguém fica para trás.”",
+          "Grandão: “A passagem está livre. Ninguém fica para trás.”"
+        ]
+      ]
+    },
+    {
+      "start": "<script id=\"strux-campus-dogs\">",
+      "end": "</script><!-- STRUX V28",
+      "pairs": [
+        [
+          "['carinho','conversa'].includes(v)",
+          "['carinho','conversa','petisco','brincar'].includes(v)"
+        ],
+        [
+          "A mais antiga do grupo conhece os caminhos da torre. Observa em silêncio e lembra Axel de rever cada passo.",
+          "A sábia do grupo costumava dormir à sombra da entrada. Quando as passagens se romperam, guardou a lembrança do antigo ponto de encontro. Sua calma ensina Axel a observar antes de agir."
+        ],
+        [
+          "Curioso e imprevisível, conhece passagens pouco exploradas. Seu sorriso esconde um talento para encontrar atalhos.",
+          "Curioso e imprevisível, Sorriso conhecia cada desvio do campus. Ao perseguir uma bola, encontrou uma passagem isolada. Agora sua criatividade ajuda o grupo a reencontrar o caminho."
+        ],
+        [
+          "O companheiro da coleira azul anima Axel a continuar, mesmo depois de uma tentativa difícil.",
+          "Júnior, o amigo da coleira azul, seguiu as pegadas dos outros até uma porta fechada. Mesmo sem encontrar a saída, nunca deixou de tentar. Sua perseverança mantém o grupo unido."
+        ],
+        [
+          "Robusto, sério e leal. Protege os amigos e prefere examinar os riscos antes de avançar.",
+          "Grandão permaneceu no corredor quando as passagens se separaram, protegendo as últimas pistas do grupo. Sua coragem vem do cuidado com os amigos, não da força por si só."
+        ],
+        [
+          "return Math.min(100,Math.max(regions.size/6*100,classic.size/250*100))",
+          "const flex=new Set((Array.isArray(p.flexao?.done)?p.flexao.done:[]).filter(id=>typeof id==='string'&&/^F(?:0[1-9]|[1-8][0-9]|90)$/.test(id)));return Math.min(100,Math.max(regions.size/6*100,classic.size/250*100,flex.size/90*100))"
+        ],
+        [
+          "if(!get(k).found[id])return false;const f=this.friend(k,id),a=kind==='questions'?f.questions:f.actions;if(a.includes(value)||a.length>= (kind==='questions'?63:8))return false;a.push(value);return save(k)",
+          "if(!get(k).found[id]||!['questions','actions'].includes(kind))return false;if(kind==='questions'&&(typeof value!=='string'||!(/^[a-z][a-z0-9]{0,15}$/i.test(value))))return false;if(kind==='actions'&&!['carinho','conversa','petisco','brincar'].includes(value))return false;const f=this.friend(k,id),a=kind==='questions'?f.questions:f.actions;if(a.includes(value)||a.length>=(kind==='questions'?63:4))return false;a.push(value);if(save(k))return true;a.pop();return false"
+        ],
+        [
+          "st.found[id]=new Date().toISOString();if(!st.active)st.active=id;GuardianRules.friend(k,id);const persisted=save(k);scene();if(!persisted)body.append(el(doc,'p','','Não foi possível salvar neste navegador.'))",
+          "const beforeActive=st.active,beforeFriend=st.friends[id];st.found[id]=new Date().toISOString();if(!st.active)st.active=id;GuardianRules.friend(k,id);if(!save(k)){delete st.found[id];st.active=beforeActive;if(beforeFriend)st.friends[id]=beforeFriend;else delete st.friends[id];status.textContent='Não foi possível salvar o resgate. Tente novamente.';return}scene()"
+        ],
+        [
+          "A torre separou os quatro amigos. Encontre suas pistas nas regiões ou inicie os resgates por aqui.",
+          "Os quatro amigos foram separados pela ruptura das passagens. Siga as pistas ou reencontre-os aqui. Os resgates são opcionais e não alteram as questões."
+        ],
+        [
+          "Jornada · '+Math.floor(GuardianRules.progress(k))+'%",
+          "Trilha mais avançada · '+Math.floor(GuardianRules.progress(k))+'%"
+        ],
+        [
+          "st.active=st.active===id?null:id;save(k);refresh()",
+          "const previous=st.active;st.active=st.active===id?null:id;if(!save(k)){st.active=previous;select.textContent='Não foi possível salvar · tentar novamente';return}refresh()"
+        ],
+        [
+          "if(d.poses.length>1)detail.append(btn(doc,'Ver outra pose'",
+          "detail.append(btn(doc,'Oferecer petisco',()=>{const added=GuardianRules.credit(k,id,'actions','petisco');updateBond();msg.textContent=added?'Petisco recebido! Vínculo fortalecido.':'Seu companheiro aprecia a visita.';if(st.settings.motion)stage.click()}),btn(doc,'Brincar',()=>{const added=GuardianRules.credit(k,id,'actions','brincar');updateBond();msg.textContent=added?'Um momento de diversão! Vínculo fortalecido.':'A brincadeira continua, sem XP adicional.';if(st.settings.motion)stage.click()}));if(d.poses.length>1)detail.append(btn(doc,'Ver outra pose'"
+        ],
+        [
+          "st.settings[id]=input.checked;save(k);refresh()",
+          "const previous=st.settings[id];st.settings[id]=input.checked;if(!save(k)){st.settings[id]=previous;input.checked=previous;input.setAttribute('aria-invalid','true');return}refresh()"
+        ],
+        [
+          "const k=key(online),d=dogs.find(d=>d.id==='grandao'&&get(k).found[d.id])||dogs.find(d=>get(k).found[d.id]);",
+          "const k=key(online),st=get(k),d=dogs.find(d=>d.id===st.active&&st.found[d.id])||dogs.find(d=>st.found[d.id]);"
+        ],
+        [
+          "n.append(img(doc,d,2),el(doc,'span','','Um amigo do campus comemora sua conquista.'));",
+          "n.append(img(doc,d,2),el(doc,'span','',d.name+' comemora sua conquista.'));if(!st.settings.motion)n.querySelector('img').style.animation='none';"
+        ],
+        [
+          "const st=get(k);st.seenEnding=true;save(k);const group=",
+          "const st=get(k),previous=st.seenEnding;st.seenEnding=true;if(!save(k)){st.seenEnding=previous;const warning=el(doc,'p','','Não foi possível salvar a conclusão. Tente novamente.');warning.setAttribute('role','status');body.append(warning)}const group="
+        ],
+        [
+          "const signature=()=>JSON.stringify([st,GuardianRules.progress(k)]);",
+          "const signature=()=>JSON.stringify([k,st,GuardianRules.progress(k)]);"
+        ],
+        [
+          "function mountMap(map,scene,online){if(!map||mounted.has(map)||!dogs.length)return;const doc=map.ownerDocument,k=key(online);",
+          "function mountMap(map,scene,online){if(!map||!dogs.length)return;const doc=map.ownerDocument,k=key(online),old=mounted.get(map);if(old?.k===k){old.update();return}old?.dispose();"
+        ],
+        [
+          "let encounter=null;const find=btn(doc,'Seguir pegadas',()=>reveal());",
+          "let encounter=null,active=true;const find=btn(doc,'Seguir pegadas',()=>reveal());"
+        ],
+        [
+          "function update(){const d=chosen(k),next=GuardianRules.order.find(id=>!get(k).found[id]);status.textContent=d?'Há uma pista de resgate nesta região.':next?'Próxima pista aos '+GuardiansConfig[next].mark+'% da jornada.':'Os quatro guardiões estão livres.';find.disabled=!d;position()}function reveal(){const d=chosen(k);if(!d||encounter?.open)return;encounter=rescue(doc,k,d.id,()=>{encounter=null;if(map.isConnected)update()})}",
+          "function update(){if(!active||key(online)!==k)return;const d=chosen(k),next=GuardianRules.order.find(id=>!get(k).found[id]);const text=d?'Há uma pista de resgate nesta região.':next?'Próxima pista aos '+GuardiansConfig[next].mark+'% da jornada.':'Os quatro guardiões estão livres.';if(status.textContent!==text)status.textContent=text;if(find.disabled!==!d)find.disabled=!d;position()}function reveal(){if(!active||key(online)!==k)return;const d=chosen(k);if(!d||encounter?.open)return;encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()})}"
+        ],
+        [
+          "function position(){if(!map.isConnected||!chosen(k)||map.dataset.zoomed==='true')",
+          "function position(){if(!active||key(online)!==k||!map.isConnected||!chosen(k)||map.dataset.zoomed==='true')"
+        ],
+        [
+          "const dispose=()=>{resize.disconnect();zoom.disconnect();disconnect.disconnect();doc.defaultView.removeEventListener('pagehide',dispose)};const disconnect=new doc.defaultView.MutationObserver(()=>{if(!map.isConnected){dispose();encounter?.close()}});",
+          "const dispose=()=>{if(!active)return;active=false;resize.disconnect();zoom.disconnect();disconnect.disconnect();doc.defaultView.removeEventListener('pagehide',dispose);if(mounted.get(map)?.dispose===dispose)mounted.delete(map);if(encounter?.open)encounter.close();zone.remove();mark.remove()};const disconnect=new doc.defaultView.MutationObserver(()=>{if(!map.isConnected)dispose()});"
+        ],
+        [
+          "mounted.set(map,{zone,mark});update();",
+          "mounted.set(map,{k,zone,mark,update,dispose});update();"
+        ],
+        [
+          "function rescue(doc,k,id,afterClose){const d=",
+          "function rescue(doc,k,id,afterClose,valid=()=>true){if(!valid())return;const d="
+        ],
+        [
+          "if(st.found[id])return;if(i!==p.answer)",
+          "if(!valid()){if(dlg.open)dlg.close();return}if(st.found[id])return;if(i!==p.answer)"
+        ],
+        [
+          "encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()})",
+          "encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()},()=>active&&map.isConnected&&key(online)===k)"
+        ],
+        [
+          "old?.remove();const sec=el(doc,'section','cd-collection');const refresh=()=>{sec.dataset.signature='';mountCollection(parent,online)};",
+          "old?.__struxDispose?.();old?.remove();const sec=el(doc,'section','cd-collection');let active=true,encounter=null;const current=()=>active&&sec.isConnected&&key(online)===k;const refresh=()=>{if(!current())return;sec.dataset.signature='';mountCollection(parent,online)};const openRescue=id=>{if(!current()||encounter?.open)return;encounter=rescue(doc,k,id,()=>{encounter=null;refresh()},current)};sec.__struxDispose=()=>{active=false;if(encounter?.open)encounter.close()};"
+        ],
+        [
+          "()=>{const previous=st.active;st.active=st.active===id?null:id;",
+          "()=>{if(!current())return;const previous=st.active;st.active=st.active===id?null:id;"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','carinho');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','carinho');"
+        ],
+        [
+          "()=>{GuardianRules.credit(k,id,'actions','conversa');",
+          "()=>{if(!current())return;GuardianRules.credit(k,id,'actions','conversa');"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','petisco');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','petisco');"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','brincar');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','brincar');"
+        ],
+        [
+          "btn(doc,'Rever resgate',()=>rescue(doc,k,id,refresh))",
+          "btn(doc,'Rever resgate',()=>openRescue(id))"
+        ],
+        [
+          "btn(doc,ready?'Investigar pista':'Aguardando progresso',()=>rescue(doc,k,id,refresh))",
+          "btn(doc,ready?'Investigar pista':'Aguardando progresso',()=>openRescue(id))"
+        ],
+        [
+          "input.onchange=()=>{const previous=st.settings[id];",
+          "input.onchange=()=>{if(!current())return;const previous=st.settings[id];"
+        ],
+        [
+          "()=>guardianEnding(doc,k)",
+          "()=>{if(current())guardianEnding(doc,k)}"
+        ],
+        [
+          "const sessions=new Map(), mounted=new WeakMap();",
+          "const sessions=new Map(), mounted=new WeakMap(), readBlocked=new Set();"
+        ],
+        [
+          "try{const x=JSON.parse(localStorage.getItem(k)||'null');if(x?.v===1){",
+          "try{const raw=localStorage.getItem(k),x=raw===null?null:JSON.parse(raw);if(raw!==null&&x?.v!==1)readBlocked.add(k);if(x?.v===1){"
+        ],
+        [
+          "}}catch{}sessions.set(k,data);return data}",
+          "}}catch{readBlocked.add(k)}sessions.set(k,data);return data}"
+        ],
+        [
+          "function save(k){try{localStorage.setItem(k,JSON.stringify(get(k)));return true}catch{return false}}",
+          "function save(k){const data=get(k);if(readBlocked.has(k))return false;try{localStorage.setItem(k,JSON.stringify(data));return true}catch{return false}}"
+        ],
+        [
+          "sec.append(el(doc,'div','cd-kicker','Os Guardiões da Torre'),el(doc,'h2','','Meus companheiros'));",
+          "sec.append(el(doc,'div','cd-kicker','Os Guardiões da Torre'),el(doc,'h2','','Meus companheiros'));if(readBlocked.has(k)){const warning=el(doc,'p','','Não foi possível ler os dados dos guardiões. Nenhuma alteração será salva nesta sessão; recarregue a página após verificar o armazenamento.');warning.setAttribute('role','status');sec.append(warning)}"
+        ],
+        [
+          "const CampusMotion=(()=>{const running=new Map();",
+          "const CampusMotion=(()=>{const profiles=Object.freeze({pipoca:[1.2,3,1,1,0],travesso:[.95,10,5,4,5],mel:[.85,12,3,3,2],grandao:[1.05,5,2,1,0],neutral:[.9,6,2,2,0]});const running=new Map();"
+        ],
+        [
+          "stage.closest('.sx-move-off')||stage.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches){reset(a.image)",
+          "!a.valid()||stage.closest('.sx-move-off,.cd71-no-motion')||stage.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches){reset(a.image)"
+        ],
+        [
+          "const t=a.elapsed/0.9;if(t>=1)",
+          "const [duration,height,tiltMax,wags,shift]=a.profile;const t=a.elapsed/duration;if(t>=1)"
+        ],
+        [
+          "const hop=Math.sin(Math.PI*t),wag=Math.sin(t*Math.PI*6)*hop;const dy=-9*hop,tilt=4*wag;a.image.style.transform=`translate3d(0,${dy}px,0) rotate(${tilt}deg) scale(${1+.025*hop},${1-.045*Math.sin(t*Math.PI*2)})`",
+          "const hop=Math.sin(Math.PI*t),wag=Math.sin(t*Math.PI*2*wags)*hop,dx=shift*wag,dy=-height*hop,tilt=tiltMax*wag;a.image.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(${tilt}deg) scale(${1+.025*hop},${1-.035*Math.sin(t*Math.PI*2)})`"
+        ],
+        [
+          "function play(stage,image){if(stage.closest('.sx-move-off')||stage.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches)return;running.set(stage,{image,elapsed:0});",
+          "function play(stage,image,profile,valid){if(!valid()||!stage.isConnected||stage.ownerDocument.hidden||stage.closest('.sx-move-off,.cd71-no-motion')||stage.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches)return;running.set(stage,{image,profile,valid,elapsed:0});"
+        ],
+        [
+          "attach(stage,image){stage.addEventListener('click',()=>play(stage,image));stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play(stage,image)})}",
+          "attach(stage,image,id,valid=()=>true){const profile=profiles[id]||profiles.neutral;stage.addEventListener('click',()=>play(stage,image,profile,valid));stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play(stage,image,profile,valid)})}"
+        ],
+        [
+          "if(st.settings.motion)CampusMotion.attach(stage,image);",
+          "if(st.settings.motion)CampusMotion.attach(stage,image,found?id:'neutral',current);"
+        ],
+        [
+          "msg.textContent=added?'Petisco recebido! Vínculo fortalecido.':'Seu companheiro aprecia a visita.';",
+          "msg.textContent=(added?'Vínculo fortalecido! ':'')+(st.settings.dialogue?({pipoca:'Pipoca aceita o petisco e volta a descansar.',travesso:'Sorriso tenta descobrir se existe mais um.',mel:'Júnior abana o rabo e espera ao seu lado.',grandao:'Grandão aceita o petisco com calma.'})[id]:'Petisco oferecido.');"
+        ],
+        [
+          "msg.textContent=added?'Um momento de diversão! Vínculo fortalecido.':'A brincadeira continua, sem XP adicional.';",
+          "msg.textContent=(added?'Vínculo fortalecido! ':'')+(st.settings.dialogue?({pipoca:'Pipoca prefere uma brincadeira tranquila à sombra.',travesso:'Sorriso dispara atrás da bola e retorna animado.',mel:'Júnior insiste até encontrar o brinquedo.',grandao:'Grandão se aproxima e brinca com cuidado.'})[id]:'Brincadeira concluída.');"
+        ],
+        [
+          "()=>{pose=(pose+1)%d.poses.length;image.src=d.poses[pose]}",
+          "()=>{if(!current())return;pose=(pose+1)%d.poses.length;image.src=d.poses[pose]}"
+        ],
+        [
+          "function guardianDialog(doc,title,render,afterClose){",
+          "const GuardianAudio=(()=>{const profiles=Object.freeze({pipoca:[330,392],travesso:[523,659,784],mel:[440,587,659],grandao:[196,247,294]});let running=null;function stop(){if(!running)return;const a=running;running=null;try{a.ctx.close()?.catch(()=>{})}catch{}}function play(doc,id,kind,enabled,valid=()=>true){if(!enabled||!valid()||doc.hidden||!Object.hasOwn(profiles,id))return false;const win=doc.defaultView,C=win?.AudioContext||win?.webkitAudioContext;if(!C)return false;stop();try{const ctx=new C(),a={ctx};running=a;const tones=profiles[id],notes=kind==='rescue'?[...tones,tones[tones.length-1]*1.25]:kind==='play'?tones:tones.slice(0,2);const start=ctx.currentTime+.015;notes.forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=start+i*.12;o.type=id==='grandao'?'triangle':'sine';o.frequency.setValueAtTime(hz,at);g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.025,at+.025);g.gain.exponentialRampToValueAtTime(.001,at+.13);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.15);if(i===notes.length-1)o.onended=()=>{if(running===a)stop()}});if(ctx.state==='suspended')ctx.resume()?.catch(()=>{if(running===a)stop()});return true}catch{stop();return false}}return Object.freeze({play,stop})})();\nfunction guardianYard(doc,k,current){const st=get(k),yard=el(doc,'details','cd-yard');yard.append(el(doc,'summary','','Pátio da Torre'));const available=GuardianRules.order.filter(id=>st.found[id]);if(!available.length){yard.append(el(doc,'p','','O pátio está silencioso. Resgate um guardião para reencontrá-lo aqui.'));return yard}yard.append(el(doc,'p','','Um lugar para descansar entre as jornadas. Visite os companheiros que já reencontrou.'));const scene=el(doc,'div','cd-yard-scene'),status=el(doc,'p','cd-yard-status','Escolha um amigo para passar um momento no pátio.');status.setAttribute('role','status');const moments={pipoca:'Pipoca encontra um canto de sombra. Nem toda aventura precisa ter pressa.',travesso:'Sorriso deixa a bola perto da entrada, como se convidasse o grupo para uma nova aventura.',mel:'Júnior espera junto ao caminho e abana o rabo quando reconhece os amigos.',grandao:'Grandão observa a entrada e depois se acomoda perto do grupo.'};for(const id of available){const d=byId[id],b=btn(doc,'Visitar '+d.name,()=>{if(!current())return;status.textContent=st.settings.dialogue?moments[id]:'Você passa um momento tranquilo com '+d.name+'.';GuardianAudio.play(doc,id,'visit',st.settings.sound,current)});b.className='cd-yard-dog';const portrait=img(doc,d);portrait.alt='';portrait.loading='lazy';b.append(portrait);scene.append(b);if(st.settings.motion)CampusMotion.attach(b,portrait,id,current)}yard.append(scene,status,el(doc,'small','','Visitas livres · sem XP ou recompensas acadêmicas.'));return yard}\nfunction guardianDialog(doc,title,render,afterClose){"
+        ],
+        [
+          "css+collectionCSS+guardianCSS+\" .cd59-encounter",
+          "css+collectionCSS+guardianCSS+\" .cd-yard{margin:15px 0 0;border:1px solid #50624d;border-radius:12px;padding:10px;background:#243129}.cd-yard summary{cursor:pointer;color:#dce9d6;font-weight:700}.cd-yard-scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:8px;align-items:end;padding:12px;border-radius:10px;background:linear-gradient(180deg,#293e46 0%,#425c53 46%,#67765b 47%,#354b38 100%)}.cd-collection .cd-yard button.cd-yard-dog{display:flex!important;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:5px;min-width:0!important;width:100%!important;white-space:normal!important;background:#23352ddd!important;color:#eef3e9!important;border:1px solid #87997d!important}.cd-yard-dog img{width:100%;height:90px;object-fit:contain;object-position:center bottom;transform-origin:center bottom}.cd-yard-status{min-height:2.8em}.cd-yard summary:focus-visible{outline:2px solid #b9ef73;outline-offset:3px}@media(max-width:400px){.cd-yard-scene{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-yard-dog img{height:70px}} .cd59-encounter"
+        ],
+        [
+          "if(st.settings.sound){try{const ctx=new (doc.defaultView.AudioContext||doc.defaultView.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(523,ctx.currentTime);o.frequency.setValueAtTime(659,ctx.currentTime+.14);g.gain.setValueAtTime(.035,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.36);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.38);o.onended=()=>ctx.close().catch(()=>{})}catch{}}",
+          "GuardianAudio.play(doc,id,'rescue',st.settings.sound,valid)"
+        ],
+        [
+          "sec.__struxDispose=()=>{active=false;if(encounter?.open)encounter.close()}",
+          "sec.__struxDispose=()=>{active=false;GuardianAudio.stop();if(encounter?.open)encounter.close()}"
+        ],
+        [
+          "updateBond();stage.click()}),btn(doc,'Conversar'",
+          "updateBond();stage.click();GuardianAudio.play(doc,id,'care',st.settings.sound,current)}),btn(doc,'Conversar'"
+        ],
+        [
+          "if(st.settings.motion)stage.click()}),btn(doc,'Brincar'",
+          "if(st.settings.motion)stage.click();GuardianAudio.play(doc,id,'care',st.settings.sound,current)}),btn(doc,'Brincar'"
+        ],
+        [
+          "if(st.settings.motion)stage.click()}));if(d.poses.length>1)",
+          "if(st.settings.motion)stage.click();GuardianAudio.play(doc,id,'play',st.settings.sound,current)}));if(d.poses.length>1)"
+        ],
+        [
+          "['sound','Som de resgate']",
+          "['sound','Sons dos guardiões']"
+        ],
+        [
+          "sec.append(controls);if(count(k)===dogs.length)",
+          "sec.append(controls,guardianYard(doc,k,current));if(count(k)===dogs.length)"
+        ],
+        [
+          "D.addEventListener('visibilitychange',()=>D.documentElement.classList.toggle('cd-paused',D.hidden));window.__struxCampus",
+          "D.addEventListener('visibilitychange',()=>{D.documentElement.classList.toggle('cd-paused',D.hidden);if(D.hidden)GuardianAudio.stop()});window.__struxCampus"
+        ],
+        [
+          "v:1,found:{},events:{},seenEnding:false,",
+          "v:1,found:{},events:{},memories:[],seenEnding:false,"
+        ],
+        [
+          "data.seenEnding=x.seenEnding===true;",
+          "data.memories=Array.isArray(x.memories)?[...new Set(x.memories.filter(id=>typeof id==='string'&&Object.hasOwn(byId,id)&&data.found[id]))]:[];data.seenEnding=x.seenEnding===true;"
+        ],
+        [
+          "function guardianYard(doc,k,current){",
+          "const GuardianMissions=Object.freeze({\"pipoca\":{\"title\":\"A memória esquecida da Torre\",\"place\":\"Jardim da entrada\",\"memory\":\"A sombra dos reencontros\",\"intro\":\"Sob a árvore onde descansava, Pipoca encontra o desenho de um antigo banco. Uma extremidade está marcada com A e a outra com B.\",\"steps\":[{\"prompt\":\"O banco idealizado é uma viga de 4 m, biapoiada, sem peso próprio. Uma carga de 80 N está exatamente no centro. Como se distribuem as reações verticais?\",\"options\":[\"A = 80 N; B = 0 N\",\"A = 40 N; B = 40 N\",\"A = 0 N; B = 80 N\"],\"answer\":1,\"hint\":\"A simetria da carga e dos apoios torna as reações iguais.\",\"reveal\":\"A simetria revela o primeiro fragmento: o antigo ponto de encontro.\"},{\"prompt\":\"A carga se aproxima de A, mantendo o mesmo peso. O que acontece?\",\"options\":[\"A reação em A aumenta; a de B diminui\",\"As duas aumentam\",\"As duas permanecem iguais\"],\"answer\":0,\"hint\":\"O momento da carga em torno de A diminui; a soma das reações permanece 80 N.\",\"reveal\":\"O segundo fragmento mostra o caminho para a sombra da entrada.\"}],\"ending\":\"Pipoca recupera a lembrança da sombra onde o grupo costumava descansar. O desenho volta ao arquivo do pátio.\"},\"travesso\":{\"title\":\"O mistério da bola desaparecida\",\"place\":\"Oficina dos mecanismos\",\"memory\":\"O caminho da bola\",\"intro\":\"Uma bola desapareceu atrás da antiga porta da oficina. Sorriso encontra um mecanismo com alavancas de tamanhos diferentes.\",\"steps\":[{\"prompt\":\"Uma força de 10 N é perpendicular a uma alavanca de 0,3 m, medida do eixo à aplicação. Qual é o módulo do momento?\",\"options\":[\"30 N·m\",\"0,3 N·m\",\"3 N·m\"],\"answer\":2,\"hint\":\"Para força perpendicular, M = Fd.\",\"reveal\":\"A primeira trava libera a passagem da bola.\"},{\"prompt\":\"Para produzir o mesmo momento com uma alavanca de 0,6 m e força perpendicular, qual força é necessária?\",\"options\":[\"5 N\",\"10 N\",\"20 N\"],\"answer\":0,\"hint\":\"Dobrar o braço de alavanca reduz à metade a força necessária para o mesmo momento.\",\"reveal\":\"A segunda trava abre; a bola está intacta no outro lado.\"}],\"ending\":\"Sorriso recupera a bola e deixa no pátio um desenho dos mecanismos que encontrou.\"},\"mel\":{\"title\":\"As pegadas interrompidas\",\"place\":\"Trilha do campus\",\"memory\":\"O mapa dos amigos\",\"intro\":\"Júnior percebe que as pegadas somem em um trecho da trilha. As marcas restantes sugerem uma sequência de posições.\",\"steps\":[{\"prompt\":\"As posições registradas são 2, 4, 6 e 8 m, em intervalos iguais de 1 s. Qual é a velocidade constante?\",\"options\":[\"4 m/s\",\"8 m/s\",\"2 m/s\"],\"answer\":2,\"hint\":\"Calcule a diferença de posição entre dois registros consecutivos e divida por 1 s.\",\"reveal\":\"A sequência revela a direção em que as pegadas continuaram.\"},{\"prompt\":\"Mantendo 2 m/s durante mais 3 s, qual distância adicional será percorrida?\",\"options\":[\"3 m\",\"6 m\",\"8 m\"],\"answer\":1,\"hint\":\"Para velocidade constante, a distância é o produto da velocidade pelo tempo.\",\"reveal\":\"A trilha termina junto ao ponto de encontro dos amigos.\"}],\"ending\":\"Júnior recupera o mapa da trilha. Cada trecho encontrado lembra que persistir também significa rever as pistas.\"},\"grandao\":{\"title\":\"O último corredor\",\"place\":\"Ponte da Torre\",\"memory\":\"O caminho seguro\",\"intro\":\"Grandão encontra uma pequena maquete de uma ponte e um registro da última passagem. Antes de avançar, observa os apoios.\",\"steps\":[{\"prompt\":\"Uma viga biapoiada de 4 m, sem peso próprio, recebe 120 N a 1 m de A. Qual reação vertical atua em B?\",\"options\":[\"30 N\",\"60 N\",\"90 N\"],\"answer\":0,\"hint\":\"Somando momentos em A: R_B × 4 = 120 × 1.\",\"reveal\":\"O registro confirma a distribuição das reações na maquete.\"},{\"prompt\":\"Qual informação adicional seria necessária para verificar a resistência à flexão de uma viga real?\",\"options\":[\"Somente a cor da viga\",\"A geometria da seção e a resistência do material\",\"Somente o comprimento da trilha\"],\"answer\":1,\"hint\":\"A resistência depende de propriedades geométricas da seção e das características do material, além dos esforços.\",\"reveal\":\"A maquete é identificada como modelo didático, não como autorização de travessia real.\"}],\"ending\":\"Grandão recupera o registro do corredor e o guarda no pátio. Proteger os amigos também significa reconhecer os limites de um modelo.\"}});\nconst MemoryRules=Object.freeze({done(k,id){return get(k).memories.includes(id)},finish(k,id){const st=get(k);if(!Object.hasOwn(GuardianMissions,id)||!st.found[id])return false;if(st.memories.includes(id))return true;st.memories.push(id);if(save(k))return true;st.memories.pop();return false}});\nfunction guardianMission(doc,k,id,valid,afterClose){const st=get(k),m=GuardianMissions[id];if(!valid()||!m||!st.found[id])return;return guardianDialog(doc,m.title,(body,dlg)=>{if(!st.settings.motion)dlg.classList.add('cd71-no-motion');let page=0,phase='question';const live=()=>valid()&&dlg.open;const draw=()=>{body.replaceChildren();const portrait=img(doc,byId[id]);portrait.className='cd71-portrait';body.append(portrait,el(doc,'span','cd71-tag',m.place));if(page===m.steps.length){phase='end';body.append(el(doc,'h2','',m.memory),el(doc,'p','',m.ending),el(doc,'p','','Memória registrada · sem recompensa acadêmica.'),btn(doc,'Voltar às memórias',()=>dlg.close()));return}const step=m.steps[page],expected=page;phase='question';body.append(el(doc,'p','',page===0?m.intro:m.steps[page-1].reveal),el(doc,'span','cd71-tag','Pista '+(page+1)+' de '+m.steps.length),el(doc,'h2','',step.prompt));const status=el(doc,'p','','Escolha uma alternativa. Sem limite de tentativas.');status.setAttribute('role','status');const choices=el(doc,'div','cd71-options');step.options.forEach((option,i)=>choices.append(btn(doc,option,()=>{if(!live()||expected!==page||phase!=='question')return;if(i!==step.answer){status.textContent=step.hint;return}if(page===m.steps.length-1&&!MemoryRules.finish(k,id)){status.textContent='Não foi possível salvar a memória. Tente novamente.';return}phase='reveal';status.textContent=step.reveal;body.append(btn(doc,page===m.steps.length-1?'Guardar lembrança':'Continuar investigação',()=>{if(!live()||expected!==page||phase!=='reveal')return;page++;draw()}));if(page===m.steps.length-1)GuardianAudio.play(doc,id,'rescue',st.settings.sound,live)})));body.append(choices,status);};if(MemoryRules.done(k,id)){page=m.steps.length}draw()},afterClose)}\nfunction guardianMemories(doc,k,open){const st=get(k),panel=el(doc,'details','cd-memories');panel.append(el(doc,'summary','','Memórias da Torre · '+st.memories.length+'/4'));const visible=GuardianRules.order.filter(id=>st.found[id]);if(!visible.length){panel.append(el(doc,'p','','Resgate um companheiro para descobrir a primeira memória.'));return panel}panel.append(el(doc,'p','','Quatro investigações opcionais. Descubra pistas e reúna lembranças sem alterar o progresso acadêmico.'));const cards=el(doc,'div','cd-memory-grid');for(const id of visible){const m=GuardianMissions[id],done=MemoryRules.done(k,id),card=el(doc,'article','cd-memory-card');card.append(el(doc,'span','cd71-tag',byId[id].name+' · '+m.place),el(doc,'h3','',m.title),el(doc,'p','',done?m.memory:'Duas pistas para investigar.'),btn(doc,done?'Rever memória':'Iniciar investigação',()=>open(id)));cards.append(card)}panel.append(cards);if(st.memories.length===4)panel.append(el(doc,'p','cd-memory-final','As quatro memórias voltaram ao pátio: a sombra, a bola, o mapa e o caminho seguro. Juntos, os amigos preservam a história da Torre.'));return panel}\nfunction guardianYard(doc,k,current){"
+        ],
+        [
+          "const openRescue=id=>{if(!current()||encounter?.open)return;encounter=rescue(doc,k,id,()=>{encounter=null;refresh()},current)};",
+          "const openRescue=id=>{if(!current()||encounter?.open)return;encounter=rescue(doc,k,id,()=>{encounter=null;refresh()},current)};const openMemory=id=>{if(!current()||encounter?.open)return;encounter=guardianMission(doc,k,id,current,()=>{encounter=null;refresh()})};"
+        ],
+        [
+          "sec.append(controls,guardianYard(doc,k,current));",
+          "sec.append(controls,guardianYard(doc,k,current),guardianMemories(doc,k,openMemory));"
+        ],
+        [
+          " .cd-yard{margin:15px 0 0;",
+          " .cd-memories{margin:10px 0 0;border:1px solid #655778;border-radius:12px;padding:10px;background:#282630}.cd-memories summary{cursor:pointer;font-weight:700;color:#e8dff2}.cd-memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:8px 0}.cd-memory-card{min-width:0;display:grid;gap:5px;padding:10px;border:1px solid #665976;border-radius:9px;background:#302d3b}.cd-memory-card button{justify-self:start}.cd-memory-final{border-top:1px solid #665976;padding-top:8px}.cd-memories summary:focus-visible{outline:2px solid #b9ef73;outline-offset:3px} .cd-yard{margin:15px 0 0;"
+        ],
+        [
+          "old?.__struxDispose?.();old?.remove();const sec=el(doc,'section','cd-collection');",
+          "const same=old?.__struxProfile===k,openYard=!!(same&&old.querySelector('.cd-yard')?.open),openMemories=!!(same&&old.querySelector('.cd-memories')?.open);old?.__struxDispose?.();old?.remove();const sec=el(doc,'section','cd-collection');sec.__struxProfile=k;"
+        ],
+        [
+          "encounter=guardianMission(doc,k,id,current,()=>{encounter=null;refresh()})",
+          "encounter=guardianMission(doc,k,id,current,()=>{encounter=null;if(!current())return;refresh();parent.querySelector('.cd-memories summary')?.focus()})"
+        ],
+        [
+          "sec.append(controls,guardianYard(doc,k,current),guardianMemories(doc,k,openMemory));",
+          "const yard=guardianYard(doc,k,current),memories=guardianMemories(doc,k,openMemory);yard.open=openYard;memories.open=openMemories;sec.append(controls,yard,memories);"
+        ],
+        [
+          "if(!valid()||!m||!st.found[id])return;return guardianDialog(doc,m.title,",
+          "if(!valid()||!m||!st.found[id])return;let closed=false;const onClose=()=>{if(closed)return;closed=true;afterClose?.()};return guardianDialog(doc,m.title,"
+        ],
+        [
+          "btn(doc,'Voltar às memórias',()=>dlg.close())",
+          "btn(doc,'Voltar às memórias',()=>{dlg.close();onClose()})"
+        ],
+        [
+          "if(MemoryRules.done(k,id)){page=m.steps.length}draw()},afterClose)}",
+          "if(MemoryRules.done(k,id)){page=m.steps.length}draw()},onClose)}"
+        ],
+        [
+          "function guardianMission(doc,k,id,valid,afterClose){",
+          "const GuardianLab=(()=>{const specs={\"pipoca\":[{\"type\":\"beam\",\"label\":\"Posição da carga (m)\",\"min\":0,\"max\":4,\"step\":0.5,\"initial\":0.5,\"P\":80,\"target\":2,\"task\":\"Desloque a carga até o centro e observe as duas reações.\"},{\"type\":\"beam\",\"label\":\"Posição da carga (m)\",\"min\":0,\"max\":4,\"step\":0.5,\"initial\":2,\"P\":80,\"target\":1,\"task\":\"Desloque a carga para qualquer posição à esquerda do centro.\",\"less\":2}],\"travesso\":[{\"type\":\"lever\",\"label\":\"Braço da alavanca (m)\",\"min\":0,\"max\":0.6,\"step\":0.1,\"initial\":0.1,\"F\":10,\"target\":0.3,\"task\":\"Ajuste o braço para 0,3 m e observe o momento.\"},{\"type\":\"lever\",\"label\":\"Força perpendicular (N)\",\"min\":0,\"max\":15,\"step\":1,\"initial\":10,\"d\":0.6,\"target\":5,\"task\":\"Ajuste a força até recuperar o momento de 3 N·m.\"}],\"mel\":[{\"type\":\"trail\",\"label\":\"Velocidade (m/s)\",\"min\":0,\"max\":4,\"step\":0.5,\"initial\":1,\"target\":2,\"task\":\"Ajuste a velocidade para que as marcas coincidam com 2, 4, 6 e 8 m.\"},{\"type\":\"trail\",\"label\":\"Tempo adicional (s)\",\"min\":0,\"max\":5,\"step\":1,\"initial\":1,\"v\":2,\"target\":3,\"task\":\"Avance três segundos e observe a distância percorrida.\"}],\"grandao\":[{\"type\":\"beam\",\"label\":\"Posição da carga (m)\",\"min\":0,\"max\":4,\"step\":0.5,\"initial\":2,\"P\":120,\"target\":1,\"task\":\"Posicione a carga a 1 m de A e observe a reação em B.\"},null]};function spec(id,page){return specs[id]?.[page]||null}function read(id,page,raw){const q=spec(id,page);if(!q||!Number.isFinite(raw)||raw<q.min||raw>q.max)return null;const v=Math.round((raw-q.min)/q.step)*q.step+q.min;if(Math.abs(v-raw)>1e-7)return null;const pass=q.less!==undefined?v<q.less:Math.abs(v-q.target)<1e-7;if(q.type==='beam')return {v,pass,type:q.type,P:q.P,A:q.P*(4-v)/4,B:q.P*v/4};if(q.type==='lever'){const d=q.d??v,F=q.F??v;return {v,pass,type:q.type,d,F,M:F*d}}const speed=q.v??v,time=q.v===undefined?3:v,origin=q.v===undefined?2:0;return {v,pass,type:q.type,speed,time,origin,distance:speed*time,position:origin+speed*time}}return Object.freeze({spec,read})})();\nfunction guardianLabSvg(q,r){const f=n=>Number(n.toFixed(2)).toLocaleString('pt-BR'),head='<svg viewBox=\"0 0 320 150\" role=\"img\" aria-label=\"Modelo didático da investigação\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"320\" height=\"150\" rx=\"9\" fill=\"#1b2629\"/><g font-family=\"system-ui\" font-size=\"11\" fill=\"#e8f1e5\">',end='</g></svg>';if(r.type==='beam'){const x=35+250*r.v/4,hA=32*r.A/r.P,hB=32*r.B/r.P;return head+'<path d=\"M35 76H285\" stroke=\"#d6e1d0\" stroke-width=\"6\"/><path d=\"M35 79l-12 17h24z M285 79l-12 17h24z\" fill=\"#93b3a5\"/><circle cx=\"280\" cy=\"100\" r=\"3\" fill=\"#93b3a5\"/><circle cx=\"290\" cy=\"100\" r=\"3\" fill=\"#93b3a5\"/><path d=\"M'+x+' 23V68m-5 -6 5 6 5 -6\" stroke=\"#f3ad79\" fill=\"none\" stroke-width=\"2.5\"/><text x=\"'+Math.max(34,Math.min(286,x))+'\" y=\"17\" text-anchor=\"middle\">'+r.P+' N</text><path d=\"M35 133V'+(133-hA)+'m-4 5 4 -5 4 5 M285 133V'+(133-hB)+'m-4 5 4 -5 4 5\" stroke=\"#b9ef73\" fill=\"none\" stroke-width=\"2\" opacity=\"'+(r.P>0?1:0)+'\"/><text x=\"8\" y=\"115\">A</text><text x=\"304\" y=\"115\">B</text><text x=\"160\" y=\"100\" text-anchor=\"middle\">4 m</text></g></svg>'}if(r.type==='lever'){const x=48+225*r.d/.6;return head+'<path d=\"M48 75H'+Math.max(49,x)+'\" stroke=\"#d6e1d0\" stroke-width=\"6\"/><circle cx=\"48\" cy=\"75\" r=\"9\" fill=\"#93b3a5\"/><path d=\"M'+x+' 24V67m-5 -6 5 6 5 -6\" stroke=\"#f3ad79\" fill=\"none\" stroke-width=\"2.5\"/><text x=\"'+Math.max(38,Math.min(282,x))+'\" y=\"18\" text-anchor=\"middle\">'+f(r.F)+' N</text><path d=\"M48 103H'+x+'\" stroke=\"#b9ef73\" stroke-dasharray=\"4 3\"/><text x=\"160\" y=\"122\" text-anchor=\"middle\">Braço: '+f(r.d)+' m</text></g></svg>'}const x=n=>25+270*n/14;let marks='';for(let i=0;i<=14;i+=2)marks+='<path d=\"M'+x(i)+' 93v7\" stroke=\"#b5c3c0\"/><text x=\"'+x(i)+'\" y=\"115\" text-anchor=\"middle\">'+i+'</text>';if(q.v===undefined)for(const pos of [2,4,6,8])marks+='<circle cx=\"'+x(pos)+'\" cy=\"52\" r=\"5\" fill=\"none\" stroke=\"#f3ad79\" stroke-width=\"2\"/>';for(let i=0;i<=r.time;i++)marks+='<circle cx=\"'+x(r.origin+i*r.speed)+'\" cy=\"76\" r=\"4\" fill=\"#b9ef73\"/>';return head+'<path d=\"M25 96H295\" stroke=\"#d6e1d0\" stroke-width=\"2\"/>'+marks+'<text x=\"160\" y=\"18\" text-anchor=\"middle\">'+(q.v===undefined?'Círculos: marcas registradas · pontos: modelo':'Deslocamento a partir de zero')+'</text><text x=\"160\" y=\"135\" text-anchor=\"middle\">Posição (m)</text>'+end}\nfunction guardianLabView(doc,id,page,live,accept){const q=GuardianLab.spec(id,page);if(!q)return null;const box=el(doc,'section','cd-lab-mini'),diagram=el(doc,'div','cd-lab-mini-diagram'),label=el(doc,'label','',''+q.label),value=el(doc,'output','cd-lab-value'),range=el(doc,'input'),result=el(doc,'p','cd-lab-result'),status=el(doc,'p','cd-lab-feedback');range.type='range';range.min=String(q.min);range.max=String(q.max);range.step=String(q.step);range.value=String(q.initial);range.setAttribute('aria-label',q.label);label.append(range,value);status.setAttribute('role','status');const f=n=>Number(n.toFixed(2)).toLocaleString('pt-BR');const draw=()=>{const r=GuardianLab.read(id,page,Number(range.value));if(!r)return;value.textContent=f(r.v);diagram.innerHTML=guardianLabSvg(q,r);result.textContent=r.type==='beam'?'Rₐ = '+f(r.A)+' N · Rᵦ = '+f(r.B)+' N · Soma = '+f(r.A+r.B)+' N':r.type==='lever'?'M = '+f(r.F)+' × '+f(r.d)+' = '+f(r.M)+' N·m':'Δs = '+f(r.speed)+' × '+f(r.time)+' = '+f(r.distance)+' m';status.textContent=''};range.oninput=()=>{if(live())draw()};box.append(el(doc,'span','cd71-tag','Modelo interativo'),el(doc,'p','',q.task),diagram,label,result,status,btn(doc,'Verificar modelo',()=>{if(!live())return;const r=GuardianLab.read(id,page,Number(range.value));if(!r?.pass){status.textContent='Ajuste o modelo conforme a pista e tente novamente.';return}accept()}));draw();return box}\nfunction guardianMission(doc,k,id,valid,afterClose){"
+        ],
+        [
+          "const choices=el(doc,'div','cd71-options');step.options.forEach((option,i)=>choices.append(btn(doc,option,()=>{if(!live()||expected!==page||phase!=='question')return;if(i!==step.answer){status.textContent=step.hint;return}",
+          "const choices=el(doc,'div','cd71-options');const answer=i=>{if(!live()||expected!==page||phase!=='question')return;if(i!==step.answer){status.textContent=step.hint;return}"
+        ],
+        [
+          "GuardianAudio.play(doc,id,'rescue',st.settings.sound,live)})));body.append(choices,status);",
+          "GuardianAudio.play(doc,id,'rescue',st.settings.sound,live)};step.options.forEach((option,i)=>choices.append(btn(doc,option,()=>answer(i))));const lab=guardianLabView(doc,id,page,()=>live()&&expected===page&&phase==='question',()=>answer(step.answer));if(lab){const alternatives=el(doc,'details','cd-lab-alternatives');alternatives.append(el(doc,'summary','','Responder por alternativas'),choices);body.append(lab,alternatives,status)}else body.append(choices,status);"
+        ],
+        [
+          " .cd-memories{margin:10px 0 0;",
+          " .cd-lab-mini{display:grid;gap:8px;margin:10px 0;padding:10px;border:1px solid #60745b;border-radius:12px;background:#202e29}.cd-lab-mini p{margin:0!important}.cd-lab-mini-diagram svg{display:block;width:100%;height:auto;max-height:170px}.cd-lab-mini label{display:grid;gap:4px;font-weight:650}.cd-lab-mini input[type=range]{width:100%;accent-color:#b9ef73;min-height:30px}.cd-lab-mini input:focus-visible,.cd-lab-alternatives summary:focus-visible{outline:2px solid #b9ef73;outline-offset:3px}.cd-lab-value{color:#b9ef73;font-variant-numeric:tabular-nums}.cd-lab-result{font-size:13px;font-weight:650;overflow-wrap:anywhere}.cd-lab-feedback{color:#f2cc97;min-height:1em}.cd-lab-alternatives{margin:8px 0}.cd-lab-alternatives summary{cursor:pointer;color:#d5e0d2}.cd-lab-alternatives .cd71-options{margin-top:8px} .cd-memories{margin:10px 0 0;"
+        ],
+        [
+          "function guardianLabSvg(q,r){const f=n=>Number(n.toFixed(2)).toLocaleString('pt-BR'),head='<svg viewBox=\"0 0 320 150\" role=\"img\" aria-label=\"Modelo didático da investigação\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"320\" height=\"150\" rx=\"9\" fill=\"#1b2629\"/><g font-family=\"system-ui\" font-size=\"11\" fill=\"#e8f1e5\">',end='</g></svg>';if(r.type==='beam'){const x=35+250*r.v/4,hA=32*r.A/r.P,hB=32*r.B/r.P;return head+'<path d=\"M35 76H285\" stroke=\"#d6e1d0\" stroke-width=\"6\"/><path d=\"M35 79l-12 17h24z M285 79l-12 17h24z\" fill=\"#93b3a5\"/><circle cx=\"280\" cy=\"100\" r=\"3\" fill=\"#93b3a5\"/><circle cx=\"290\" cy=\"100\" r=\"3\" fill=\"#93b3a5\"/><path d=\"M'+x+' 23V68m-5 -6 5 6 5 -6\" stroke=\"#f3ad79\" fill=\"none\" stroke-width=\"2.5\"/><text x=\"'+Math.max(34,Math.min(286,x))+'\" y=\"17\" text-anchor=\"middle\">'+r.P+' N</text><path d=\"M35 133V'+(133-hA)+'m-4 5 4 -5 4 5 M285 133V'+(133-hB)+'m-4 5 4 -5 4 5\" stroke=\"#b9ef73\" fill=\"none\" stroke-width=\"2\" opacity=\"'+(r.P>0?1:0)+'\"/><text x=\"8\" y=\"115\">A</text><text x=\"304\" y=\"115\">B</text><text x=\"160\" y=\"100\" text-anchor=\"middle\">4 m</text></g></svg>'}if(r.type==='lever'){const x=48+225*r.d/.6;return head+'<path d=\"M48 75H'+Math.max(49,x)+'\" stroke=\"#d6e1d0\" stroke-width=\"6\"/><circle cx=\"48\" cy=\"75\" r=\"9\" fill=\"#93b3a5\"/><path d=\"M'+x+' 24V67m-5 -6 5 6 5 -6\" stroke=\"#f3ad79\" fill=\"none\" stroke-width=\"2.5\"/><text x=\"'+Math.max(38,Math.min(282,x))+'\" y=\"18\" text-anchor=\"middle\">'+f(r.F)+' N</text><path d=\"M48 103H'+x+'\" stroke=\"#b9ef73\" stroke-dasharray=\"4 3\"/><text x=\"160\" y=\"122\" text-anchor=\"middle\">Braço: '+f(r.d)+' m</text></g></svg>'}const x=n=>25+270*n/14;let marks='';for(let i=0;i<=14;i+=2)marks+='<path d=\"M'+x(i)+' 93v7\" stroke=\"#b5c3c0\"/><text x=\"'+x(i)+'\" y=\"115\" text-anchor=\"middle\">'+i+'</text>';if(q.v===undefined)for(const pos of [2,4,6,8])marks+='<circle cx=\"'+x(pos)+'\" cy=\"52\" r=\"5\" fill=\"none\" stroke=\"#f3ad79\" stroke-width=\"2\"/>';for(let i=0;i<=r.time;i++)marks+='<circle cx=\"'+x(r.origin+i*r.speed)+'\" cy=\"76\" r=\"4\" fill=\"#b9ef73\"/>';return head+'<path d=\"M25 96H295\" stroke=\"#d6e1d0\" stroke-width=\"2\"/>'+marks+'<text x=\"160\" y=\"18\" text-anchor=\"middle\">'+(q.v===undefined?'Círculos: marcas registradas · pontos: modelo':'Deslocamento a partir de zero')+'</text><text x=\"160\" y=\"135\" text-anchor=\"middle\">Posição (m)</text>'+end}",
+          "function guardianLabSvg(q,r){const f=n=>Number(n.toFixed(2)).toLocaleString('pt-BR'),head='<svg viewBox=\"0 0 320 150\" role=\"img\" aria-label=\"Modelo didático da investigação\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"320\" height=\"150\" rx=\"9\" fill=\"#1b2629\"/><g font-family=\"system-ui\" font-size=\"11\" fill=\"#e8f1e5\">',end='</g></svg>';if(r.type==='beam'){const x=35+250*r.v/4,hA=32*r.A/r.P,hB=32*r.B/r.P,arrow=(at,h)=>h===0?'':'<path d=\"M'+at+' 138V'+(138-h)+'m-4 5 4 -5 4 5\" stroke=\"#b9ef73\" fill=\"none\" stroke-width=\"2\"/>';return head+'<path d=\"M35 76H285\" stroke=\"#d6e1d0\" stroke-width=\"6\"/><path d=\"M35 79l-12 17h24z M285 79l-12 17h24z\" fill=\"#93b3a5\"/><circle cx=\"280\" cy=\"100\" r=\"3\" fill=\"#93b3a5\"/><circle cx=\"290\" cy=\"100\" r=\"3\" fill=\"#93b3a5\"/><path d=\"M'+x+' 23V68m-5 -6 5 6 5 -6\" stroke=\"#f3ad79\" fill=\"none\" stroke-width=\"2.5\"/><text x=\"'+Math.max(34,Math.min(286,x))+'\" y=\"17\" text-anchor=\"middle\">'+r.P+' N</text>'+arrow(35,hA)+arrow(285,hB)+'<text x=\"8\" y=\"115\">A</text><text x=\"304\" y=\"115\">B</text><text x=\"160\" y=\"100\" text-anchor=\"middle\">4 m</text></g></svg>'}if(r.type==='lever'){const x=48+225*r.d/.6;return head+'<path d=\"M48 75H'+Math.max(49,x)+'\" stroke=\"#d6e1d0\" stroke-width=\"6\"/><circle cx=\"48\" cy=\"75\" r=\"9\" fill=\"#93b3a5\"/><path d=\"M'+x+' 24V67m-5 -6 5 6 5 -6\" stroke=\"#f3ad79\" fill=\"none\" stroke-width=\"2.5\" opacity=\"'+(r.F===0?0:1)+'\"/><text x=\"'+Math.max(38,Math.min(282,x))+'\" y=\"18\" text-anchor=\"middle\">'+f(r.F)+' N</text><path d=\"M48 103H'+x+'\" stroke=\"#b9ef73\" stroke-dasharray=\"4 3\"/><text x=\"160\" y=\"122\" text-anchor=\"middle\">Braço: '+f(r.d)+' m</text></g></svg>'}const x=n=>25+270*n/14;let marks='';for(let i=0;i<=14;i+=2)marks+='<path d=\"M'+x(i)+' 93v7\" stroke=\"#b5c3c0\"/><text x=\"'+x(i)+'\" y=\"115\" text-anchor=\"middle\">'+i+'</text>';if(q.v===undefined)for(const pos of [2,4,6,8])marks+='<circle cx=\"'+x(pos)+'\" cy=\"52\" r=\"5\" fill=\"none\" stroke=\"#f3ad79\" stroke-width=\"2\"/>';for(let i=0;i<=r.time;i++)marks+='<circle cx=\"'+x(r.origin+i*r.speed)+'\" cy=\"76\" r=\"4\" fill=\"#b9ef73\"/>';return head+'<path d=\"M25 96H295\" stroke=\"#d6e1d0\" stroke-width=\"2\"/>'+marks+'<text x=\"160\" y=\"18\" text-anchor=\"middle\">'+(q.v===undefined?'Círculos: marcas registradas · pontos: modelo':'Deslocamento a partir de zero')+'</text><text x=\"160\" y=\"135\" text-anchor=\"middle\">Posição (m)</text>'+end}"
+        ],
+        [
+          "function guardianMission(doc,k,id,valid,afterClose){",
+          "const GuardianComic=Object.freeze({\"pipoca\":{\"place\":\"Jardim da entrada\",\"opening\":\"O vento passa pela árvore. Pipoca reconhece a sombra do antigo banco.\",\"discovery\":\"As duas extremidades do banco guardavam uma pista de equilíbrio.\",\"ending\":\"A sombra volta a ser um ponto de encontro.\",\"line\":\"O caminho fica mais claro quando observamos com calma.\"},\"travesso\":{\"place\":\"Oficina dos mecanismos\",\"opening\":\"A bola atravessa a porta antes que Sorriso consiga alcançá-la.\",\"discovery\":\"A alavanca revela o segredo da trava.\",\"ending\":\"A bola retorna ao pátio, pronta para novas aventuras.\",\"line\":\"Dessa vez, o atalho era a alavanca!\"},\"mel\":{\"place\":\"Trilha do campus\",\"opening\":\"Júnior encontra marcas espaçadas ao longo do caminho.\",\"discovery\":\"As pegadas voltam a formar uma sequência.\",\"ending\":\"O mapa recuperado aponta para os amigos.\",\"line\":\"Uma pista de cada vez. A gente consegue.\"},\"grandao\":{\"place\":\"Ponte da Torre\",\"opening\":\"Grandão para diante da maquete e observa seus apoios.\",\"discovery\":\"O registro explica como a carga se distribui.\",\"ending\":\"O caminho seguro começa com uma análise cuidadosa.\",\"line\":\"Ninguém precisa avançar sem compreender o caminho.\"}});\nfunction guardianBackdrop(id){const base='<svg viewBox=\"0 0 340 140\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"340\" height=\"140\" fill=\"#222b35\"/>';const ground='<path d=\"M0 102Q85 90 170 101T340 101V140H0Z\" fill=\"#40564a\"/>';const scene={pipoca:'<circle cx=\"275\" cy=\"29\" r=\"17\" fill=\"#d3c5a1\"/><path d=\"M0 88L75 41 138 84 213 48 340 92V140H0Z\" fill=\"#3d4e55\"/>'+ground+'<path d=\"M42 113L54 34 68 34 73 112\" fill=\"#52473b\"/><path d=\"M5 46Q12 2 49 14Q76 -7 100 31Q122 63 76 73H23Z\" fill=\"#385e51\"/><path d=\"M135 100H215M143 101V119M207 101V119\" stroke=\"#b8a88a\" stroke-width=\"5\"/>',travesso:'<rect x=\"15\" y=\"13\" width=\"310\" height=\"115\" rx=\"3\" fill=\"#393747\"/><path d=\"M15 41H325M15 79H325M73 13V128M260 13V128\" stroke=\"#515566\"/><rect x=\"136\" y=\"29\" width=\"70\" height=\"99\" fill=\"#242c37\" stroke=\"#9d9a9d\"/><path d=\"M29 109L119 75\" stroke=\"#d8c18f\" stroke-width=\"6\"/><path d=\"M65 101l-14 20h28z\" fill=\"#929f9c\"/><circle cx=\"231\" cy=\"110\" r=\"12\" fill=\"#d6ab6d\" stroke=\"#f0d8a1\"/>',mel:'<path d=\"M0 82L72 28 132 79 201 40 340 89V140H0Z\" fill=\"#415967\"/>'+ground+'<path d=\"M148 91H191L275 140H53Z\" fill=\"#b0a68c\"/><g fill=\"#5b6e58\"><circle cx=\"42\" cy=\"76\" r=\"21\"/><circle cx=\"302\" cy=\"75\" r=\"26\"/></g><g fill=\"#4a4b46\"><ellipse cx=\"153\" cy=\"110\" rx=\"4\" ry=\"7\" transform=\"rotate(-15 153 110)\"/><ellipse cx=\"176\" cy=\"120\" rx=\"4\" ry=\"7\"/><ellipse cx=\"195\" cy=\"133\" rx=\"4\" ry=\"7\"/></g>',grandao:'<path d=\"M0 85L78 43 153 86 250 31 340 73V140H0Z\" fill=\"#3c5059\"/><path d=\"M0 116Q120 103 340 116V140H0Z\" fill=\"#3b5960\"/><path d=\"M28 75H312V84H28Z\" fill=\"#b4b3a4\"/><path d=\"M65 85L49 117H81Z M275 85L259 117H291Z\" fill=\"#7e9794\"/><path d=\"M28 73V58M90 73V58M152 73V58M214 73V58M276 73V58M312 73V58M28 58H312\" stroke=\"#849a98\" fill=\"none\"/>',yard:'<circle cx=\"266\" cy=\"25\" r=\"16\" fill=\"#d3c5a1\"/><path d=\"M0 88L77 40 143 82 231 48 340 89V140H0Z\" fill=\"#425564\"/><path d=\"M140 95V20H150V12H160V20H178V12H188V20H198V95Z\" fill=\"#505666\"/><path d=\"M161 95V64Q169 51 177 64V95\" fill=\"#272f39\"/>'+ground+'<path d=\"M158 95H181L233 140H106Z\" fill=\"#9a9e85\"/><path d=\"M30 115L42 40H52L62 115\" fill=\"#52473b\"/><path d=\"M0 49Q15 12 37 23Q69 3 89 48Q75 77 21 73Z\" fill=\"#35584b\"/>'};return base+(scene[id]||scene.yard)+'</svg>'}\nfunction guardianComicPanel(doc,id,phase,dialogue){const c=GuardianComic[id],box=el(doc,'figure','cd-comic');const art=el(doc,'div','cd-comic-art');art.innerHTML=guardianBackdrop(id);const portrait=img(doc,byId[id],phase==='ending'?2:0);portrait.className='cd-comic-dog';portrait.alt='';art.append(portrait);const text=el(doc,'figcaption');text.append(el(doc,'span','cd71-tag',c.place),el(doc,'p','',c[phase]||c.opening));if(dialogue&&phase==='ending')text.append(el(doc,'p','cd-comic-quote','“'+c.line+'”'));box.append(art,text);return box}\nfunction guardianReunion(doc,st){const strip=el(doc,'div','cd-reunion');const captions={pipoca:'A memória do ponto de encontro.',travesso:'A alegria de descobrir novos caminhos.',mel:'A persistência diante de cada pista.',grandao:'O cuidado com quem caminha ao lado.'};for(const id of GuardianRules.order){const frame=el(doc,'figure','cd-reunion-frame'),art=el(doc,'div','cd-comic-art');art.innerHTML=guardianBackdrop(id);const portrait=img(doc,byId[id],2);portrait.alt='';portrait.className='cd-comic-dog';art.append(portrait);frame.append(art,el(doc,'figcaption','',byId[id].name+' · '+captions[id]));strip.append(frame)}return strip}\nfunction guardianMission(doc,k,id,valid,afterClose){"
+        ],
+        [
+          "const draw=()=>{body.replaceChildren();const portrait=img(doc,byId[id]);portrait.className='cd71-portrait';body.append(portrait,el(doc,'span','cd71-tag',m.place));",
+          "const draw=()=>{body.replaceChildren();body.append(guardianComicPanel(doc,id,page===m.steps.length?'ending':page===0?'opening':'discovery',st.settings.dialogue));"
+        ],
+        [
+          "const group=el(doc,'div','cd-lineup');GuardianRules.order.forEach(id=>group.append(img(doc,byId[id])));body.append(group,el(doc,'h2','','Ninguém fica para trás')",
+          "const group=guardianReunion(doc,st);body.append(group,el(doc,'h2','','Ninguém fica para trás')"
+        ],
+        [
+          "if(st.settings.dialogue)body.append(el(doc,'p','','Sorriso: “Eu conheço um atalho!” · Pipoca: “Dessa vez, vamos juntos.”'));",
+          "if(st.settings.dialogue)body.append(el(doc,'p','','Sorriso: “Eu conheço um atalho!” · Pipoca: “Dessa vez, vamos juntos.”'));if(st.memories.length===4)body.append(el(doc,'p','','A sombra, a bola, o mapa e o registro do corredor voltaram ao pátio. As quatro lembranças agora fazem parte da história da Torre.'));"
+        ],
+        [
+          "const scene=el(doc,'div','cd-yard-scene'),status=",
+          "const scene=el(doc,'div','cd-yard-scene'),backdrop=el(doc,'div','cd-yard-backdrop');backdrop.innerHTML=guardianBackdrop('yard');scene.append(backdrop);const status="
+        ],
+        [
+          " .cd-lab-mini{display:grid;",
+          " .cd-comic{margin:8px 0 12px;border:1px solid #827592;border-radius:10px;overflow:hidden;background:#282630}.cd-comic-art{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:17/7}.cd-comic-art>svg{display:block;width:100%;height:100%;object-fit:cover}.cd-comic-art>.cd-comic-dog{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);width:48%;height:84%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 3px #101a19aa)}.cd-comic figcaption,.cd-reunion-frame figcaption{padding:8px 10px;line-height:1.4;overflow-wrap:anywhere}.cd-comic figcaption p{margin:4px 0!important}.cd-comic-quote{border-left:2px solid #b9ef73;padding-left:8px}.cd-reunion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.cd-reunion-frame{min-width:0;margin:0;border:1px solid #827592;border-radius:8px;overflow:hidden;background:#282630}.cd-reunion-frame figcaption{font-size:12px}.cd-yard-scene{position:relative;isolation:isolate;overflow:hidden}.cd-yard-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none}.cd-yard-backdrop svg{width:100%;height:100%;display:block;object-fit:cover}.cd-lab-mini{display:grid;"
+        ],
+        [
+          "const draw=()=>{body.replaceChildren();body.append(guardianComicPanel(doc,id,page===m.steps.length?'ending':page===0?'opening':'discovery',st.settings.dialogue));",
+          "const draw=()=>{body.replaceChildren();const comic=guardianComicPanel(doc,id,page===m.steps.length?'ending':page===0?'opening':'discovery',st.settings.dialogue);if(st.settings.motion)comic.classList.add('cd-comic-enter');body.append(comic);"
+        ],
+        [
+          "const status=el(doc,'p','','Escolha uma alternativa. Sem limite de tentativas.');",
+          "const status=el(doc,'p','',GuardianLab.spec(id,page)?'Explore o modelo ou responda por alternativas. Sem limite de tentativas.':'Escolha uma alternativa. Sem limite de tentativas.');"
+        ],
+        [
+          ".cd-comic-quote{border-left:2px solid #b9ef73;padding-left:8px}",
+          " .cd-comic-quote{border-left:2px solid #b9ef73;padding-left:8px}.cd-comic-enter .cd-comic-art>svg{animation:cdComicReveal .35s ease-out both}@keyframes cdComicReveal{from{opacity:.35;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}.cd71-no-motion .cd-comic-enter .cd-comic-art>svg,.sx-move-off .cd-comic-enter .cd-comic-art>svg,.cd-paused .cd-comic-enter .cd-comic-art>svg{animation:none!important}@media(prefers-reduced-motion:reduce){.cd-comic-enter .cd-comic-art>svg{animation:none!important}}"
+        ],
+        [
+          ".cd-yard-backdrop svg{width:100%;height:100%;display:block;object-fit:cover}",
+          " .cd-yard-backdrop svg{width:100%;height:100%;display:block;object-fit:cover}.cd-yard-scene>.cd-yard-dog{position:relative;z-index:1}.cd-yard-scene>.cd-yard-backdrop{z-index:0;opacity:.9}"
+        ]
+      ]
+    }
+  ]
+}
