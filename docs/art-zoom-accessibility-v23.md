@@ -14,11 +14,17 @@ O patch local `patches/art-zoom-accessibility-v23.patch`:
 
 Nenhuma alteração nas ilustrações, conteúdo acadêmico, IDs de questões, pontuação, progressão, dados ou navegação externa. Nenhuma operação em produção. Sem acesso ao banco.
 
+## Revisão após a primeira CI
+
+A execução [53287942176](https://github.com/valewnatalina/strux/actions/runs/53287942176) sobre a primeira composição 08h (`292df49b`) falhou no critério `focusStyle` a 320px (os outros nove critérios dessa largura passaram). A anterior verificação por substring da forma abreviada de `outline` pode depender da ordem de serialização CSSOM, hipótese não comprovável sem registrar os valores computados. Além disso, a regra `:focus-visible` dependia da modalidade de foco inferida pelo navegador. Para tornar a garantia explícita, a revisão usa `:focus` na região rolável e longhands de cor/estilo/largura/deslocamento; a fixture exige tanto a regra CSSOM por longhands como o contorno realmente computado (solid, 3px, RGB 185/239/115 e offset -3px) ao receber foco, sem condicionar a aprovação à heurística do navegador. A mudança de estilo é restrita à região rolável; o botão continua usando o foco existente.
+
+O contrato revisado detecta a versão anterior (4/5) e passa na nova (5/5). A cópia da composição 08h corrigida pela reversão/aplicação exatas dos patches resultou no SHA-256 `89ee0efa9d6173bcdfebad7e748439118d9c55c17b9d797a4dc52d02e78f8072`; 5/5 contratos e preparação das fixtures. A nova CI é necessária para confirmar todos os critérios em Chromium.
+
 ## Evidência
 
-O patch aplica-se separadamente à base e ao candidato 07h (sem fuzz). SHA-256 isolado da base corrigida: `a5e3cdeae9e5c0a9264d596dae1485e9dfaddca5c7fa57a9255fde592e4d510b`; SHA-256 do candidato 07h mais este patch: `719c4d533ce14b0d27cba70d9119c300691ffc4ad09004aaec21a2d9a1cf95ea`.
+O patch aplica-se separadamente à base e ao candidato 07h (sem fuzz). SHA-256 isolado da base corrigida: `fc764da8ddc217e1046601ae68d85d47239df2361fe4f42b1a6aa322e9ce5b0e`; SHA-256 do candidato 07h mais este patch: `66bbb8b9bb4011b7876f47b9200ea819abadcaec855b68f28d5efc5df245d67a`.
 
-`tests/test-art-zoom-accessibility.cjs` executa os handlers reais da ampliação em DOM simulado: 1/5 na base, 5/5 na base corrigida e 5/5 na composição. Cobre semântica/hint, foco/CSS, reset, retorno de foco e clique fora do acionador. Runner potencial de Chromium gera quatro wrappers independentes (320/360/768/1200 px) com geometria sintética, código/CSS real extraído, CSP sem rede e 10 critérios por largura (40 previstos). A preparação foi verificada localmente; navegador real indisponível no ambiente local. A aprovação de Chromium requer execução real em CI. O teste em browser verifica semântica, foco programático, regra de foco visível, geometria, capacidade de rolagem e retorno/reset; não simula pressionamento físico de teclas nem substitui validação por leitor de tela.
+`tests/test-art-zoom-accessibility.cjs` executa os handlers reais da ampliação em DOM simulado: 1/5 na base, 5/5 na base corrigida e 5/5 na composição. Cobre semântica/hint, foco/CSS, reset, retorno de foco e clique fora do acionador. Runner potencial de Chromium gera quatro wrappers independentes (320/360/768/1200 px) com geometria sintética, código/CSS real extraído, CSP sem rede e 10 critérios por largura (40 previstos). A preparação foi verificada localmente; navegador real indisponível no ambiente local. A aprovação de Chromium requer execução real em CI. O teste em browser verifica semântica, foco programático, contorno efetivamente computado, geometria, capacidade de rolagem e retorno/reset; não simula pressionamento físico de teclas nem substitui validação por leitor de tela.
 
 ```sh
 git apply --check patches/art-zoom-accessibility-v23.patch
