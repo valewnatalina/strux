@@ -26,7 +26,7 @@ Base inspecionada: commit 49953f8a9f85373eea3910a720cc6ad07715a5e8. Trabalho iso
 - Teste funcional pendente: desktop, celular, teclado, interação com Boj e preservação de progresso. Não modificar regras de pontuação, login ou banco nesta frente.
 
 ## Integração
-O conector não conseguiu enviar o index.html completo (~26 MB). A integração foi realizada em uma branch isolada via GitHub Actions (run 53239394935, conclusão success), executando a validação antes e depois do patch. O index.html da branch foi conferido. A versão main/publicada não foi alterada por esta frente. A homologação em navegador continua pendente. Os testes reproduzíveis estão em scripts/test-lab-qa.cjs. 
+O conector não conseguiu enviar o index.html completo (~26 MB). A integração foi realizada em uma branch isolada via GitHub Actions (run 53239394935, conclusão success), executando a validação antes e depois do patch. O index.html da branch foi conferido. A versão main/publicada não foi alterada por esta frente. A homologação em navegador continua pendente. Os testes reproduzíveis estão em scripts/test-lab-qa.cjs.
 
 ## Torção — triagem numérica adicional
 - 90 IDs únicos e 90 referências preenchidas nos registros de resolução.
