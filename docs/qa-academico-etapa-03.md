@@ -33,3 +33,8 @@ São notas sobre equivalência estática, material linear elástico, geometria c
 - Ajuste relativo da posição em passos de 0,1%; preset L/3 preserva a fração em ponto flutuante.
 - Testes matemáticos existentes: 59 verificações e contrato determinístico de 1.134 configurações/22.302 verificações. Novo teste de browser é uma fixture isolada do laboratório, sem login ou acesso à produção.
 - Integração na main depende de compatibilidade com outras frentes e revisão do resultado; nenhuma alteração de banco, login, pontuação ou progresso.
+
+## Inspeção visual adicional e execução
+- 9 imagens examinadas diretamente nesta etapa: F04, F19, F25, F27, F40, F47, F61, F72, F88. As cargas, apoios e dados visíveis correspondem aos enunciados. Total acumulado de Flexão: 21/90 imagens distintas inspecionadas.
+- Melhorias de arte registradas: F04/F19 centralizar seção e afastar rótulo de eixo y do título; F27 indicar que I2 é a soma das faces; F40 cotar a posição móvel simbolicamente; F47 evitar sobreposição das pontas das primeiras setas; F61 adicionar indicação gráfica do raio do eixo neutro e altura; F88 distinguir corte em A do engaste e da seta distribuída. Não substituir artes sem validar os novos esquemas.
+- GitHub Actions run 53290809904 concluído com sucesso: contratos científicos, fixture Chromium com entrada exata, comparação, cursor, exemplos e viewport de celular, e commit do HTML na branch. Não houve teste de autenticação, produção ou inspeção visual por screenshots do laboratório.
