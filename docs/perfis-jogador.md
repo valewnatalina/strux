@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V21 (beta)  
+**Versão:** V22 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -67,3 +67,7 @@ Os retratos oficiais permanecem inalterados. Em confrontos individuais da expans
 ## V21 — Direção audiovisual
 
 O módulo `HeroAV21` usa o contexto Web Audio já existente, sem áudio externo. Kiavi: teia, impacto grave e brilho; Rien: camadas de ondas tonais; Boj: tensão, voo e impacto aproximadamente 490 ms após o disparo. A animação de impacto da viga acompanha esse intervalo; o cálculo continua imediato. Os efeitos dos heróis são disparados apenas após confirmação válida, não no render de feedback salvo. Transições ocorrem em questões novas; conquistas de Flexão são detectadas apenas no primeiro preenchimento da região e a conclusão de arena usa o resultado já calculado. O som permanece opt-in no controle existente da expansão; fechar, navegar, silenciar ou ocultar a página cancela a sequência. Movimento reduzido, baixa qualidade e configuração de animações desativada mantêm o conteúdo estático. Sem mudanças em XP, energia, regras, banco ou desbloqueios. Não introduz animação corporal quadro a quadro: retratos e poses existentes são animados com transformações e SVG. PRs paralelos #15, #17 e #9 devem reconciliar seus pontos de integração antes do merge; nenhum rascunho foi incorporado automaticamente. Teste `node scripts/test-hero-av.cjs` com contexto simulado; teste audível e visual em navegador ainda necessário.
+
+## V22 — Identidade e poderes desbloqueáveis
+
+O avatar oficial escolhido passa a aparecer também no botão Perfil da expansão e no atalho Perfil e museu dos capítulos clássicos quando disponível. O avatar pessoal original permanece guardado. A preferência continua local por conta/dispositivo; não altera o cadastro remoto. Kiavi: Chute de impacto (nível 3) e Teia de proteção (nível 5); Rien: Pulso sonoro (nível 3) e Barreira de ressonância (nível 5). Desbloqueio manual sem custo adicional; lista persistida em `identity.heroPowers`, normalizada por nível e identificadores. Cada partida permite somente uma ativação do personagem selecionado, válida para a próxima resposta, mesmo após pausa/reabertura. Ataque: +3 dano apenas em acerto e guardião regional vivo; defesa: reduz 5 da perda normal de 15 em erro. Não acumula com bônus de dano ou escudo integral existentes. Defesa também em Sobrevivência/Torre. Excluídos treinos, eventos, duelos, Contra o Tempo, Pesadelo, Supremo e capítulo secreto; Flexão e capítulos clássicos não têm alterações de regras. Nenhum benefício em XP, notas, respostas, moedas ou desbloqueios acadêmicos diretos. Trocar personagem não repõe a ativação. Entradas de Boj e guardiões com efeito e som breve; brilho ambiental no mapa de Flexão respeita movimento reduzido. Não há novas artes corporais, trilha contínua ou sincronização remota. Testes automatizados: `node scripts/test-hero-powers.cjs`; inspeção visual e sonora em navegador pendente.
