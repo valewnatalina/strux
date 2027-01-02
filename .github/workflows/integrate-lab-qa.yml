@@ -1,0 +1,34 @@
+name: Integrar laboratório QA (branch isolada)
+on:
+  push:
+    branches:
+      - qa/laboratorio-simbolico-20270101
+    paths:
+      - .github/workflows/integrate-lab-qa.yml
+permissions:
+  contents: write
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/qa/laboratorio-simbolico-20270101'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/laboratorio-simbolico-20270101
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar e aplicar patch isolado
+        run: |
+          node scripts/patch-lab-qa.cjs index.html --check
+          node scripts/test-lab-qa.cjs index.html
+          node scripts/patch-lab-qa.cjs index.html
+          node scripts/test-lab-qa.cjs index.html
+      - name: Registrar somente o HTML na branch de QA
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git diff --cached --quiet && exit 0
+          git commit -m 'qa: aplicar laboratório simbólico validado'
+          git push origin HEAD:refs/heads/qa/laboratorio-simbolico-20270101
