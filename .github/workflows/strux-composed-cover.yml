@@ -1,0 +1,30 @@
+name: STRUX composed cover regression
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify_candidate_set_20270102_05h.py'
+      - 'scripts/verify-composed-cover.py'
+      - 'scripts/verify_release.py'
+      - 'scripts/verify_transformed.py'
+      - 'scripts/transform_game.cjs'
+      - 'tests/test_verify_composed_cover.py'
+      - '.github/workflows/strux-composed-cover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout proposal and all branch histories
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check synthetic UX composition contracts
+        run: python3 -m unittest discover -s tests -p test_verify_composed_cover.py -v
+      - name: Compose immutable inputs and test isolated cover and UX in Chromium
+        run: python3 scripts/verify_candidate_set_20270102_05h.py --repository "$GITHUB_WORKSPACE" --cover-browser
