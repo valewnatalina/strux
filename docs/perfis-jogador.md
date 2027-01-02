@@ -38,6 +38,8 @@ A escolha usa o estado de identidade já existente no perfil:
 
 ## Critérios de validação
 
+A validação automatizada verifica a sintaxe do script principal com `node --check` e confirma a integridade dos dois arquivos JPEG.
+
 1. Perfil antigo abre sem erro e sem perda de progresso.
 2. Selecionar Kiavi atualiza o cartão e o retrato do perfil.
 3. Selecionar Rien substitui a escolha anterior e atualiza o retrato.
