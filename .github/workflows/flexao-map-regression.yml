@@ -4,6 +4,7 @@ on:
     paths:
       - 'index.html'
       - 'tests/flexao-map-navigation.cjs'
+      - 'tests/flexao-classic-layout.cjs'
       - '.github/workflows/flexao-map-regression.yml'
   workflow_dispatch:
 permissions:
@@ -17,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Test Flexao map and navigation renderers
-        run: STRUX_UI_FIXTURE=/tmp/strux-flex-map.html node --test tests/flexao-map-navigation.cjs
+        run: STRUX_UI_FIXTURE=/tmp/strux-flex-map.html node --test tests/flexao-map-navigation.cjs tests/flexao-classic-layout.cjs
       - name: Chromium layout smoke on actual map art and CSS
         run: |
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
