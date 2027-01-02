@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V23 (beta)  
+**Versão:** V24 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -75,3 +75,7 @@ O avatar oficial escolhido passa a aparecer também no botão Perfil da expansã
 ## V23 — Apresentação e transparência dos poderes
 
 A árvore apresenta retrato, nível, quantidade de poderes desbloqueados, progresso de XP e estados bloqueado/pronto/desbloqueado. A confirmação de desbloqueio tem som próprio e animação única, com foco no estado atualizado. O confronto registra o benefício incremental efetivo da habilidade, limitado à vida restante do inimigo, à energia do jogador e à não acumulação com bônus comum ou escudo. Se não houver efeito, a ativação ainda é consumida. O campo opcional `run.heroPower.applied` é apenas informativo, limitado a 0–3 (ataque) ou 0–5 (defesa) na resposta confirmada; partidas antigas não recebem comprovantes retroativos. O rascunho da questão é capturado antes de persistir a ativação. Não altera o balanceamento V22, XP, notas ou capítulos clássicos/Flexão. Testes de contrato ampliados em `scripts/test-hero-powers.cjs`. Verificação de aparência e som em navegador real permanece pendente. PRs paralelos de questões e mapas não foram mesclados nesta atualização.
+
+## V24 — Cinemática de combate e conclusão
+
+A preparação de um poder mostra seu símbolo, nome, efeito limitado e indicação de próxima resposta. Não há tempo de carregamento nem alteração de consumo. Chute, teia, pulso e barreira usam sinais sonoros de preparação distintos. Nas missões regionais com guardião, a animação pós-resposta passa a incluir um efeito visual entre os combatentes e reação do retrato, sem alterar dano ou resposta. A tela final regional apresenta uma frase de Kiavi/Rien a partir do resultado `pass` já calculado, sem alegar derrota do guardião quando a missão não foi concluída. Nenhum novo efeito de confronto ou tela final foi acrescentado ao Supremo, duelos, treino, arenas ou capítulos clássicos. O movimento é disparado pelos eventos existentes e respeita as preferências de acessibilidade. Não altera os recibos, regras ou persistência corrigidos nas frentes paralelas #27/#29; não mescla esses PRs. Teste novo `scripts/test-hero-cinematics.cjs`, além da suíte de áudio ampliada. Inspeção visual e audível real desta versão pendente.
