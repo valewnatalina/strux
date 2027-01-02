@@ -11,9 +11,9 @@ def replace_once(old, new, label):
 
 if "v340-character-picker" in html:
     start = html.index("function profile(){")
-    end = html.index("\n", start)
+    end = html.index("\nfunction ", start + 1)
     profile_source = html[start:end]
-    corrected = profile_source.replace(r"\`", chr(96))
+    corrected = profile_source.replace(r"\`", chr(96)).replace(r"\${", "${")
     if corrected != profile_source:
         html = html[:start] + corrected + html[end:]
         path.write_text(html, encoding="utf-8")
