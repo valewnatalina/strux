@@ -1,0 +1,44 @@
+name: QA acadêmico etapa 04 (V24)
+on:
+  push:
+    branches:
+      - qa/academico-etapa-04-v24
+    paths:
+      - .github/workflows/integrate-academic-stage04.yml
+permissions:
+  contents: write
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/qa/academico-etapa-04-v24'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/academico-etapa-04-v24
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Aplicar patches e validar contratos científicos
+        run: |
+          node scripts/patch-lab-qa.cjs index.html
+          node scripts/patch-academic-stage03.cjs index.html
+          node scripts/patch-academic-stage04.cjs index.html
+          node scripts/test-lab-qa.cjs index.html
+          node scripts/test-lab-precision-contract.cjs index.html
+          node scripts/test-academic-flex-bank.cjs index.html
+      - name: Instalar Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Validar laboratórios e ilustrações isolados
+        run: |
+          node scripts/test-lab-browser-fixture.cjs index.html
+          node scripts/test-material-and-art-stage04.cjs index.html
+      - name: Registrar HTML na branch QA
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git diff --cached --quiet && exit 0
+          git commit -m 'qa: integrar laboratórios, hipóteses e ilustrações na V24'
+          git push origin HEAD:refs/heads/qa/academico-etapa-04-v24
