@@ -1,0 +1,27 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8'),tag='<script id="strux-v24-expansion">';
+const start=html.indexOf(tag)+tag.length,code=html.slice(start,html.indexOf('</script>',start));
+new vm.Script(code);
+const a=code.indexOf('const HeroAV21='),b=code.indexOf('// END V21 audiovisual feedback',a);assert.ok(a>=0&&b>a);
+let made=[],marks=[],disconnected=0;
+const param=()=>({setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}});
+class Audio {constructor(){this.state='running';this.currentTime=10;this.destination={}}createOscillator(){const n={frequency:param(),connect(){},disconnect(){disconnected++},start(t){this.started=t},stop(t){this.stopped=t??true}};made.push(n);return n}createGain(){return {gain:param(),connect(){},disconnect(){}}}resume(){return Promise.resolve()}}
+const state={settings:{sound:true,motion:true,quality:'high'},identity:{character:'kiavi'},xp:91,flexao:{done:['F01']}};
+const c={state,sessionOpen:true,D:{hidden:false},window:{AudioContext:Audio,matchMedia:()=>({matches:false})},ctx:null,view:{querySelectorAll(selector){const el={dataset:{}};marks.push({selector,el});return [el]}},PlayerNarrative18:{get:()=>state.identity.character?{id:state.identity.character}:null}};
+vm.createContext(c);vm.runInContext(code.slice(a,b)+'\nthis.av=HeroAV21;',c);
+const av=c.av,original=JSON.stringify(state);
+av.response(true,true);assert.equal(made.length,3);assert.equal(marks[0].el.dataset.v21,'attack');
+av.stop();assert.ok(disconnected>=3);
+state.identity.character='rien';made=[];marks=[];av.response(false,true);assert.equal(made.length,2);assert.equal(marks[0].el.dataset.v21,'defend');
+made=[];av.play('boji');assert.equal(made.length,4);assert.ok(made[2].started-made[0].started>.48);
+made=[];marks=[];av.response(true,true,true);assert.equal(made.length,4);assert.ok(marks.some(m=>m.el.dataset.v21==='victory'));
+made=[];marks=[];state.settings.sound=false;av.response(true,true);assert.equal(made.length,0);assert.ok(marks.length>0);
+state.settings.sound=true;state.settings.motion=false;marks=[];av.response(false,true);assert.equal(marks.length,0);
+state.settings.motion=true;state.settings.quality='low';assert.equal(av.motion(),false);
+state.settings.quality='high';c.window.matchMedia=()=>({matches:true});assert.equal(av.motion(),false);
+c.window.matchMedia=()=>({matches:false});c.D.hidden=true;made=[];av.play('victory');assert.equal(made.length,0);
+c.D.hidden=false;c.sessionOpen=false;av.play('boji');assert.equal(made.length,0);
+c.sessionOpen=true;state.identity.character='kiavi';assert.equal(JSON.stringify(state),original);
+for(const hook of ["HeroAV21.response(ok,!duel&&r.mode!=='train')","HeroAV21.response(feedback,!practice,newVictory)","HeroAV21.play('boji')","HeroAV21.finish(Boolean(trialPassed||pass)","function go(name){HeroAV21.stop()","HeroAV21.transition()"])assert.ok(code.includes(hook),hook);
+assert.ok(html.includes('strux-v21-audiovisual')&&html.includes('prefers-reduced-motion:reduce'));
+console.log('PASS: cue timing, stop, mute, motion, visibility, result hooks and state invariance.');

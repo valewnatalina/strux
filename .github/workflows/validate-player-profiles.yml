@@ -10,6 +10,7 @@ on:
       - docs/perfis-jogador.md
       - scripts/test-player-narrative.cjs
       - scripts/test-hero-onboarding.cjs
+      - scripts/test-hero-av.cjs
 permissions:
   contents: read
 jobs:
@@ -39,3 +40,4 @@ jobs:
         run: |
           node scripts/test-player-narrative.cjs
           node scripts/test-hero-onboarding.cjs
+          node scripts/test-hero-av.cjs
