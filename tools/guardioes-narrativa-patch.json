@@ -126,6 +126,30 @@
         [
           "const signature=()=>JSON.stringify([st,GuardianRules.progress(k)]);",
           "const signature=()=>JSON.stringify([k,st,GuardianRules.progress(k)]);"
+        ],
+        [
+          "function mountMap(map,scene,online){if(!map||mounted.has(map)||!dogs.length)return;const doc=map.ownerDocument,k=key(online);",
+          "function mountMap(map,scene,online){if(!map||!dogs.length)return;const doc=map.ownerDocument,k=key(online),old=mounted.get(map);if(old?.k===k){old.update();return}old?.dispose();"
+        ],
+        [
+          "let encounter=null;const find=btn(doc,'Seguir pegadas',()=>reveal());",
+          "let encounter=null,active=true;const find=btn(doc,'Seguir pegadas',()=>reveal());"
+        ],
+        [
+          "function update(){const d=chosen(k),next=GuardianRules.order.find(id=>!get(k).found[id]);status.textContent=d?'Há uma pista de resgate nesta região.':next?'Próxima pista aos '+GuardiansConfig[next].mark+'% da jornada.':'Os quatro guardiões estão livres.';find.disabled=!d;position()}function reveal(){const d=chosen(k);if(!d||encounter?.open)return;encounter=rescue(doc,k,d.id,()=>{encounter=null;if(map.isConnected)update()})}",
+          "function update(){if(!active||key(online)!==k)return;const d=chosen(k),next=GuardianRules.order.find(id=>!get(k).found[id]);const text=d?'Há uma pista de resgate nesta região.':next?'Próxima pista aos '+GuardiansConfig[next].mark+'% da jornada.':'Os quatro guardiões estão livres.';if(status.textContent!==text)status.textContent=text;if(find.disabled!==!d)find.disabled=!d;position()}function reveal(){if(!active||key(online)!==k)return;const d=chosen(k);if(!d||encounter?.open)return;encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()})}"
+        ],
+        [
+          "function position(){if(!map.isConnected||!chosen(k)||map.dataset.zoomed==='true')",
+          "function position(){if(!active||key(online)!==k||!map.isConnected||!chosen(k)||map.dataset.zoomed==='true')"
+        ],
+        [
+          "const dispose=()=>{resize.disconnect();zoom.disconnect();disconnect.disconnect();doc.defaultView.removeEventListener('pagehide',dispose)};const disconnect=new doc.defaultView.MutationObserver(()=>{if(!map.isConnected){dispose();encounter?.close()}});",
+          "const dispose=()=>{if(!active)return;active=false;resize.disconnect();zoom.disconnect();disconnect.disconnect();doc.defaultView.removeEventListener('pagehide',dispose);if(mounted.get(map)?.dispose===dispose)mounted.delete(map);if(encounter?.open)encounter.close();zone.remove();mark.remove()};const disconnect=new doc.defaultView.MutationObserver(()=>{if(!map.isConnected)dispose()});"
+        ],
+        [
+          "mounted.set(map,{zone,mark});update();",
+          "mounted.set(map,{k,zone,mark,update,dispose});update();"
         ]
       ]
     }
