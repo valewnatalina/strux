@@ -38,3 +38,61 @@ test('collection remounts when equal-state profiles switch and binds actions to 
  select.click();assert.equal(writes.at(-1),other);assert.equal(JSON.parse(storage.get(other)).active,null);assert.equal(JSON.parse(storage.get(K)).active,'mel');
  context.activePlayer={id:'fixture'};a.mountCollection(parent,true);assert.notEqual(parent.children[0],second);
 });
+
+function mapFixture(data={}){
+ const storage=new Map(Object.entries(data)),rescues=[],observers=[],listeners=new Map();
+ const document={};
+ const el=(doc,tag,cls='',txt='')=>({
+   tag,cls,ownerDocument:doc,dataset:{},style:{},children:[],changed:0,attrs:{},
+   get textContent(){return this.value||''},set textContent(x){this.changed++;this.value=x},
+   get isConnected(){return this===doc.body||!!this.parent?.isConnected},
+   append(...xs){for(const x of xs){x.parent=this;this.children.push(x)}},
+   after(x){x.parent=this.parent;this.parent.children.splice(this.parent.children.indexOf(this)+1,0,x)},
+   remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null},
+   setAttribute(k,v){this.attrs[k]=v},querySelectorAll(){return []},getBoundingClientRect(){return {left:0,top:0,right:500,bottom:400,width:500,height:400}},
+   value:txt
+ });
+ document.body=el(document,'body');
+ const map=el(document,'div','map');document.body.append(map);
+ class Observer{constructor(fn){this.fn=fn;this.disconnected=false;observers.push(this)}observe(){}disconnect(){this.disconnected=true}}
+ document.defaultView={ResizeObserver:Observer,MutationObserver:Observer,addEventListener:(type,cb)=>listeners.set(type,cb),removeEventListener:(type,cb)=>{if(listeners.get(type)===cb)listeners.delete(type)},requestAnimationFrame:cb=>cb()};
+ const c=vm.createContext({document,activePlayer:{id:'fixture'},style(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},el,btn:(doc,txt,fn)=>Object.assign(el(doc,'button','',txt),{onclick:fn}),rescue:(doc,k,id,cb)=>{const result={k,id,open:true,close(){this.open=false;cb()}};rescues.push(result);return result}});
+ const mapStart=s.findIndex(l=>l.startsWith('function mountMap(')),mapEnd=s.findIndex((l,i)=>i>mapStart&&l.startsWith('// V58 Renderer:'));assert.ok(mapStart>=0&&mapEnd>mapStart);
+ vm.runInContext([one('const D=document,'),one('const paw='),one('const sessions='),one('function key('),one('function get('),one('function save('),...s.slice(cfg,stop+1),one('const GuardianRules='),one('function chosen('),...s.slice(mapStart,mapEnd),'globalThis.api={mountMap};'].join('\n'),c,{timeout:2000});
+ const zone=()=>document.body.children.find(n=>n.cls==='cd-zone');
+ const status=()=>zone().children.find(n=>n.cls==='cd-copy').children[0];
+ const find=()=>zone().children.find(n=>n.tag==='button');
+ return {a:c.api,c,storage,map,document,rescues,observers,listeners,zone,status,find};
+}
+
+test('map resynchronizes progress and avoids unnecessary status mutations',()=>{
+ const f=mapFixture();f.a.mountMap(f.map,'classic',true);const original=f.zone(),status=f.status(),before=status.changed;
+ assert.equal(f.find().disabled,true);
+ f.a.mountMap(f.map,'classic',true);assert.equal(f.zone(),original);assert.equal(status.changed,before);
+ f.storage.set(E,JSON.stringify({flexao:{done:flex(9)}}));f.a.mountMap(f.map,'classic',true);
+ assert.equal(f.zone(),original);assert.equal(f.find().disabled,false);assert.equal(status.changed,before+1);
+ assert.match(status.textContent,/pista de resgate/);
+});
+
+test('map prevents stale profile actions and tears down previous mount on profile switch',()=>{
+ const f=mapFixture({[E]:JSON.stringify({flexao:{done:flex(9)}})});f.a.mountMap(f.map,'classic',true);
+ const oldZone=f.zone(),oldButton=f.find(),oldMarker=f.map.children[0],oldObservers=f.observers.slice();
+ // The previous event handler must become inert as soon as the active profile changes.
+ f.c.activePlayer={id:'other'};oldButton.onclick();assert.equal(f.rescues.length,0);
+ f.c.activePlayer={id:'fixture'};f.find().onclick();assert.equal(f.rescues[0].k,K);
+ f.c.activePlayer={id:'other'};
+ f.a.mountMap(f.map,'classic',true);
+ assert.notEqual(f.zone(),oldZone);assert.equal(oldZone.isConnected,false);assert.equal(oldMarker.isConnected,false);
+ assert.equal(f.rescues[0].open,false);assert.ok(oldObservers.every(o=>o.disconnected));
+ oldButton.onclick();assert.equal(f.rescues.length,1,'detached handler cannot activate an old profile');
+ assert.equal(f.find().disabled,true);assert.equal(f.map.children.length,1);
+ f.storage.set('strux_expansion_v1:other',JSON.stringify({flexao:{done:flex(9)}}));f.a.mountMap(f.map,'classic',true);
+ f.find().onclick();assert.equal(f.rescues.at(-1).k,other);
+ const before=f.zone();f.listeners.get('pagehide')();assert.equal(before.isConnected,false);assert.equal(f.rescues.at(-1).open,false);
+ f.a.mountMap(f.map,'classic',true);assert.notEqual(f.zone(),before);
+ assert.equal(f.document.body.children.filter(n=>n.cls==='cd-zone').length,1);
+ const disconnected=f.zone();f.map.remove();f.observers.at(-1).fn();
+ assert.equal(disconnected.isConnected,false);assert.ok(f.observers.slice(-3).every(o=>o.disconnected));
+ f.document.body.append(f.map);f.a.mountMap(f.map,'classic',true);
+ assert.equal(f.document.body.children.filter(n=>n.cls==='cd-zone').length,1);
+});
