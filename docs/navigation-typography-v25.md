@@ -1,0 +1,31 @@
+# STRUX — Navegação, tipografia e reconciliação visual sobre V25 acadêmica
+
+Base fixada: `6edffb9a5a2b3953458481f36d186df7672a7346`, blob HTML `092fc04372a0fb786d71d5fb19e1bdaa28f5a22c`. Inclui os laboratórios interativos e a revisão acadêmica já presentes na main.
+
+## Alterações desta rodada
+- Recursos: linhas compactas com ícone e texto, em vez de cartões altos com bordas independentes. Mantém os dez destinos e os três grupos expansíveis.
+- Hierarquia tipográfica: títulos e textos de introdução dimensionados por largura nas telas de jornada, recursos, mapa e estudo de Flexão, sem alterar questões.
+- Mapa antigo: lista de regiões legível, inclusive quando bloqueadas, alvos de toque e foco explícito.
+- Flexão: preservação do enquadramento 1648:928 da imagem original e centralização; supressão da varredura decorativa contínua; foco visível, navegação 2×2 em telas estreitas, roteiro e investigação acessíveis por lista.
+- Não se alteram as posições, dimensões, ações ou bloqueios dos marcadores do mapa; essas decisões pertencem à frente #15.
+- Arquivo de Boj: alvos de toque e foco das poses; sem alteração da arte ou do laboratório.
+- Transições decorativas dos recursos respeitam qualidade baixa e movimento reduzido.
+
+## Candidato reconciliado
+`patches/visual-suite-academic-v25.patch` é uma alternativa única aos quatro patches:
+- visual-composition-v25 (combate + jornada)
+- library-ux-v23 (biblioteca)
+- collection-exploration-v25 (acervo, personagens e exploração)
+- navigation-typography-v25 (nova rodada)
+
+Usar apenas o pacote consolidado sobre a base fixada. A reconciliação encontrou contextos exatos para os renderizadores e concentrou os quatro blocos CSS de nível de documento após os estilos acadêmicos, mantendo os escopos. Não aplicar os patches isolados novamente. O pacote não inclui todas as alterações históricas de #24 nem o restante de #31.
+
+## Testes
+Workflow `strux-visual-suite-academic.yml` aplica e reverte o patch, compara HTML byte a byte, confirma a preservação da imagem original WebP, executa os contratos dos cinco módulos e testa 328 critérios Chromium previstos (72 novos e 256 anteriores) em 320/360/768/1200 px. O cenário do mapa usa a arte original, mas marcadores/contêineres de fixture. Inspeção artística integral, E2E autenticado e verificação acadêmica completa não fazem parte dessa execução.
+
+## Aplicação
+```sh
+git apply --check patches/visual-suite-academic-v25.patch
+git apply patches/visual-suite-academic-v25.patch
+```
+Reconciliar as demais PRs sobre a versão atual da main, executar todos os testes e revisar antes de publicar.
