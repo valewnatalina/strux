@@ -1,0 +1,35 @@
+name: Validate Kiavi and Rien player profiles
+on:
+  push:
+    branches:
+      - main
+      - feature/kiavi-rien-player-profiles
+    paths:
+      - index.html
+      - docs/assets/characters/**
+      - docs/perfis-jogador.md
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the integrated game script and profile assets
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', html, flags=re.I | re.S)
+          matches = [script for script in scripts if "function profile(){" in script]
+          assert len(matches) == 1, f"Expected one main profile script, found {len(matches)}"
+          assert "identity:{name:'',picture:'',character:''}" in html
+          assert "state.identity.character=id==='custom'?'':id" in html
+          pathlib.Path("/tmp/strux-profile-check.js").write_text(matches[0], encoding="utf-8")
+          for name in ("kiavi.jpg", "rien.jpg"):
+              data = pathlib.Path("docs/assets/characters", name).read_bytes()
+              assert data.startswith(bytes.fromhex("ffd8ff")) and data.endswith(bytes.fromhex("ffd9")), f"Invalid JPEG: {name}"
+              assert len(data) > 3000, f"Portrait unexpectedly small: {name}"
+          print("Profile state, actions and both portrait assets validated.")
+          PY
+          node --check /tmp/strux-profile-check.js
