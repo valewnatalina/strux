@@ -26,7 +26,10 @@ TESTS = ["tests/expansion-resume-v340.cjs", "tests/auth-regression.cjs", "tests/
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument("--repository", type=pathlib.Path, required=True, help="Local repository or mirror with all pinned commits available")
+ parser.add_argument("--cover-browser", action="store_true", help="Execute composed cover and scoped UX fixture in Chromium")
+ parser.add_argument("--prepare-browser-fixtures",type=pathlib.Path,help="Prepare the augmented fixture without running Chromium")
  args=parser.parse_args()
+ if args.cover_browser and args.prepare_browser_fixtures: parser.error("Choose browser execution or fixture preparation")
  repo=args.repository.resolve()
  git=["git","-C",str(repo)]
  scripts=pathlib.Path(__file__).resolve().parent
@@ -66,7 +69,12 @@ def main():
   run(sys.executable,"scripts/verify_portal_release.py")
   run(sys.executable,"-m","unittest","discover","-s","tests","-p","test_verify_portal_release.py","-v")
   run("node","--test",*TESTS)
-  run(sys.executable,"scripts/verify-cover-browser.py","--root",str(root),"--expected-sha256",EXPECTED,"--prepare-only",str(root/"cover-fixtures"))
+  if args.cover_browser or args.prepare_browser_fixtures:
+   command=[sys.executable,str(scripts/"verify-composed-cover.py"),"--root",str(root),"--expected-sha256",EXPECTED]
+   if args.prepare_browser_fixtures: command += ["--prepare-only",str(args.prepare_browser_fixtures.resolve())]
+   run(*command)
+  else:
+   run(sys.executable,"scripts/verify-cover-browser.py","--root",str(root),"--expected-sha256",EXPECTED,"--prepare-only",str(root/"cover-fixtures"))
   run("node","scripts/test-lab-qa.cjs","index.html")
   run("node","scripts/test-lab-precision-contract.cjs","index.html")
   run(sys.executable,"-m","unittest","discover","-s","design","-p","test_integrate_ux.py","-v")
