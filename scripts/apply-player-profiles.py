@@ -13,7 +13,7 @@ if "v340-character-picker" in html:
     start = html.index("function profile(){")
     end = html.index("\n", start)
     profile_source = html[start:end]
-    corrected = profile_source.replace(r"\`", "\`")
+    corrected = profile_source.replace(r"\`", chr(96))
     if corrected != profile_source:
         html = html[:start] + corrected + html[end:]
         path.write_text(html, encoding="utf-8")
