@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V20 (beta)  
+**Versão:** V21 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -63,3 +63,7 @@ Na tela inicial da jornada complementar, sem partida ativa, perfis sem escolha o
 ## V20 — Efeitos de resposta dos personagens
 
 Os retratos oficiais permanecem inalterados. Em confrontos individuais da expansão e questões de campanha de Flexão que já usam o feedback de personagem, Kiavi ganha uma teia expansiva e um arco de chute no acerto; Rien ganha ondas sonoras. No erro, ambos recebem um motivo gráfico de defesa e uma frase de incentivo à revisão. São efeitos narrativos: não aplicam dano, escudo, ajuda, bônus ou alterações no cálculo de notas. Treinos, duelos e capítulos clássicos permanecem como antes. A apresentação é estática se movimento estiver desativado, qualidade estiver baixa ou o sistema indicar movimento reduzido. Não há novos arquivos de arte corporal. Testes de contrato em `scripts/test-player-narrative.cjs` verificam os dois resultados, os dois personagens, ausência de mutação e opções de movimento. O mapa e a padronização de Flexão são tratados na frente paralela PR #15; esta alteração não modifica seu layout.
+
+## V21 — Direção audiovisual
+
+O módulo `HeroAV21` usa o contexto Web Audio já existente, sem áudio externo. Kiavi: teia, impacto grave e brilho; Rien: camadas de ondas tonais; Boj: tensão, voo e impacto aproximadamente 490 ms após o disparo. A animação de impacto da viga acompanha esse intervalo; o cálculo continua imediato. Os efeitos dos heróis são disparados apenas após confirmação válida, não no render de feedback salvo. Transições ocorrem em questões novas; conquistas de Flexão são detectadas apenas no primeiro preenchimento da região e a conclusão de arena usa o resultado já calculado. O som permanece opt-in no controle existente da expansão; fechar, navegar, silenciar ou ocultar a página cancela a sequência. Movimento reduzido, baixa qualidade e configuração de animações desativada mantêm o conteúdo estático. Sem mudanças em XP, energia, regras, banco ou desbloqueios. Não introduz animação corporal quadro a quadro: retratos e poses existentes são animados com transformações e SVG. PRs paralelos #15, #17 e #9 devem reconciliar seus pontos de integração antes do merge; nenhum rascunho foi incorporado automaticamente. Teste `node scripts/test-hero-av.cjs` com contexto simulado; teste audível e visual em navegador ainda necessário.
