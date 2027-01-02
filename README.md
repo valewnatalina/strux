@@ -9,7 +9,7 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V21%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V22%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
 
 **250 questões no catálogo do banco · 90 questões de Flexão no cliente · 4 campanhas · 59 itens catalogados**
 
@@ -247,6 +247,7 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Registro de atualização
 
+- **2027-01-01 — V22:** retrato no acesso ao perfil, poderes próprios desbloqueáveis e limitados a uma ativação por partida, entradas animadas de guardiões e ambientação visual no mapa de Flexão.
 - **2027-01-01 — V21:** sonorização sintetizada de personagens e disparo de Boj, feedback animado apenas em ações novas, transições e celebração de conquistas, respeitando som e movimento.
 - **2027-01-01 — V20:** efeitos visuais de acerto e incentivo à revisão para Kiavi e Rien, com respeito às preferências de movimento e sem mudanças nas regras acadêmicas.
 - **2027-01-01 — V19:** seleção visual na primeira abertura da jornada complementar, arquivo de Kiavi e Rien, opção de escolher depois e restauração da preferência anterior em caso de falha de gravação local.
@@ -257,7 +258,7 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Estado do projeto
 
-**Versão documentada: V21 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão documentada: V22 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
 
 | Área | Situação |
 |---|---|

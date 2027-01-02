@@ -1,0 +1,26 @@
+name: Apply and verify V22 hero powers
+on:
+  push:
+    branches: [feature/realm-cinematics-v22]
+    paths:
+      - scripts/apply-hero-powers.py
+      - .github/workflows/apply-hero-powers.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/apply-hero-powers.py
+      - run: node scripts/test-player-narrative.cjs
+      - run: node scripts/test-hero-onboarding.cjs
+      - run: node scripts/test-hero-av.cjs
+      - run: node scripts/test-hero-powers.cjs
+      - name: Commit verified integration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Integrate selected hero avatar and limited unlockable powers"
+          git push origin HEAD:feature/realm-cinematics-v22
