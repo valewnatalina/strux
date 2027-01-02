@@ -118,6 +118,10 @@
         [
           "n.append(img(doc,d,2),el(doc,'span','','Um amigo do campus comemora sua conquista.'));",
           "n.append(img(doc,d,2),el(doc,'span','',d.name+' comemora sua conquista.'));if(!st.settings.motion)n.querySelector('img').style.animation='none';"
+        ],
+        [
+          "const st=get(k);st.seenEnding=true;save(k);const group=",
+          "const st=get(k),previous=st.seenEnding;st.seenEnding=true;if(!save(k)){st.seenEnding=previous;const warning=el(doc,'p','','Não foi possível salvar a conclusão. Tente novamente.');warning.setAttribute('role','status');body.append(warning)}const group="
         ]
       ]
     }
