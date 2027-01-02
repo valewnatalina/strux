@@ -1,0 +1,84 @@
+name: STRUX reconcile V24 and calculus quality
+on:
+  push:
+    branches: [integration/strux-v23-ux-quality-20270102]
+    paths: ['.github/workflows/reconcile-v24-calculus.yml']
+permissions:
+  contents: read
+env:
+  UPSTREAM: 8d95c1e3adfdae7873cada8b9fa51223b8c0eb94
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Combine V24 with exact integrated baseline and calculus methods
+        run: |
+          echo '89ee0efa9d6173bcdfebad7e748439118d9c55c17b9d797a4dc52d02e78f8072  index.html' | sha256sum -c -
+          git apply --unidiff-zero --check patches/v24-cinematics-on-integrated-v23.patch
+          git apply --unidiff-zero patches/v24-cinematics-on-integrated-v23.patch
+          git apply --unidiff-zero --check patches/calculus-focused-guidance-integrated.patch
+          git apply --unidiff-zero patches/calculus-focused-guidance-integrated.patch
+          git diff --check
+          cp index.html /tmp/combined.html
+          git restore index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-ff --no-commit "$UPSTREAM" || test "$(git diff --name-only --diff-filter=U)" = index.html
+          test "$(git rev-parse MERGE_HEAD)" = "$UPSTREAM"
+          cp /tmp/combined.html index.html
+          git add index.html
+          test -z "$(git diff --name-only --diff-filter=U)"
+          git diff --cached --check
+          git diff --cached --exit-code "$UPSTREAM" -- README.md docs/perfis-jogador.md .github/workflows/validate-player-profiles.yml scripts/test-hero-av.cjs scripts/test-hero-cinematics.cjs 'jogo-*.bin'
+          sha256sum index.html
+          node --test tests/expansion-resume-v340.cjs tests/auth-regression.cjs tests/cover-navigation-layout.cjs tests/guardioes-contract.cjs scripts/test-hero-feedback-contract.cjs scripts/test-hero-av.cjs scripts/test-hero-onboarding.cjs scripts/test-hero-powers.cjs scripts/test-player-narrative.cjs scripts/test-common-skill-persistence.cjs tests/flexao-map-navigation.cjs tests/flexao-classic-layout.cjs tests/flexao-map-v23-hooks.cjs tests/flexao-focused-figures-v23.cjs tests/classic-focused-guidance-v23.cjs scripts/test-supreme-idempotent-reopen.cjs tests/flexao-contract.cjs tests/boj-lab-composed-v23.cjs scripts/test-supreme-collection-confirmation.cjs tests/test-region-rewards.cjs scripts/test-profile-identity-confirmation.cjs tests/test-art-zoom-accessibility.cjs tests/auth-signedout-race.cjs tests/calculus-focused-guidance.cjs scripts/test-hero-cinematics.cjs
+          node scripts/test-lab-qa.cjs index.html
+          node scripts/test-lab-precision-contract.cjs index.html
+          python3 scripts/verify_release.py --root .
+          python3 scripts/verify_transformed.py --root .
+      - name: Browser regression on the exact combined HTML
+        run: |
+          DIGEST="$(sha256sum index.html | cut -d' ' -f1)"
+          for script in verify-composed-cover verify-flexao-browser verify-guardioes-browser verify-auth-browser verify-region-rewards-browser verify-art-zoom-browser verify-lab-browser; do
+            python3 "scripts/$script.py" --root "$GITHUB_WORKSPACE" --expected-sha256 "$DIGEST"
+          done
+  apply:
+    needs: validate
+    if: github.ref == 'refs/heads/integration/strux-v23-ux-quality-20270102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Materialize validated reconciliation only on integration branch
+        run: |
+          echo '89ee0efa9d6173bcdfebad7e748439118d9c55c17b9d797a4dc52d02e78f8072  index.html' | sha256sum -c -
+          git apply --unidiff-zero --check patches/v24-cinematics-on-integrated-v23.patch
+          git apply --unidiff-zero patches/v24-cinematics-on-integrated-v23.patch
+          git apply --unidiff-zero --check patches/calculus-focused-guidance-integrated.patch
+          git apply --unidiff-zero patches/calculus-focused-guidance-integrated.patch
+          git diff --check
+          cp index.html /tmp/combined.html
+          git restore index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-ff --no-commit "$UPSTREAM" || test "$(git diff --name-only --diff-filter=U)" = index.html
+          test "$(git rev-parse MERGE_HEAD)" = "$UPSTREAM"
+          cp /tmp/combined.html index.html
+          git add index.html
+          test -z "$(git diff --name-only --diff-filter=U)"
+          git diff --cached --check
+          git diff --cached --exit-code "$UPSTREAM" -- README.md docs/perfis-jogador.md .github/workflows/validate-player-profiles.yml scripts/test-hero-av.cjs scripts/test-hero-cinematics.cjs 'jogo-*.bin'
+          sha256sum index.html
+          node --test tests/expansion-resume-v340.cjs tests/auth-regression.cjs tests/cover-navigation-layout.cjs tests/guardioes-contract.cjs scripts/test-hero-feedback-contract.cjs scripts/test-hero-av.cjs scripts/test-hero-onboarding.cjs scripts/test-hero-powers.cjs scripts/test-player-narrative.cjs scripts/test-common-skill-persistence.cjs tests/flexao-map-navigation.cjs tests/flexao-classic-layout.cjs tests/flexao-map-v23-hooks.cjs tests/flexao-focused-figures-v23.cjs tests/classic-focused-guidance-v23.cjs scripts/test-supreme-idempotent-reopen.cjs tests/flexao-contract.cjs tests/boj-lab-composed-v23.cjs scripts/test-supreme-collection-confirmation.cjs tests/test-region-rewards.cjs scripts/test-profile-identity-confirmation.cjs tests/test-art-zoom-accessibility.cjs tests/auth-signedout-race.cjs tests/calculus-focused-guidance.cjs scripts/test-hero-cinematics.cjs
+          git commit -m 'merge: reconcile V24 cinematics and targeted calculus guidance'
+          git push origin HEAD:refs/heads/integration/strux-v23-ux-quality-20270102
