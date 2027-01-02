@@ -1,4 +1,4 @@
-name: STRUX classic chapter quality apply
+name: STRUX classic chapter quality apply v2
 on:
   push:
     branches: [fix/classic-chapter-question-quality]
