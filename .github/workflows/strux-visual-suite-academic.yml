@@ -1,0 +1,49 @@
+name: STRUX visual suite on academic V25
+on:
+  push:
+    branches: [design/ux-foundation-20270101]
+    paths:
+      - 'patches/visual-suite-academic-v25.patch'
+      - 'tests/test-navigation-typography.cjs'
+      - 'scripts/verify-navigation-browser.py'
+      - '.github/workflows/strux-visual-suite-academic.yml'
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6edffb9a5a2b3953458481f36d186df7672a7346
+          path: candidate
+          persist-credentials: false
+      - name: Reconcile and confirm reversal
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp candidate/index.html "$RUNNER_TEMP/base.html"
+          git -C candidate apply --check "$GITHUB_WORKSPACE/patches/visual-suite-academic-v25.patch"
+          git -C candidate apply "$GITHUB_WORKSPACE/patches/visual-suite-academic-v25.patch"
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" STRUX_BASE_HTML="$RUNNER_TEMP/base.html" node --test tests/test-navigation-typography.cjs
+          git -C candidate apply -R "$GITHUB_WORKSPACE/patches/visual-suite-academic-v25.patch"
+          cmp "$RUNNER_TEMP/base.html" candidate/index.html
+          git -C candidate apply "$GITHUB_WORKSPACE/patches/visual-suite-academic-v25.patch"
+      - name: Contract checks on the complete visual suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" node --test tests/test-navigation-typography.cjs tests/test-collection-exploration.cjs tests/test-journey-composition.cjs tests/test-combat-composition.cjs tests/test-library-ux.cjs
+          sha256sum candidate/index.html
+      - name: Chromium fixtures on one reconciled academic candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(sha256sum candidate/index.html | cut -d ' ' -f 1)"
+          for runner in navigation collection journey combat library; do
+            python3 "scripts/verify-${runner}-browser.py" --root candidate --expected-sha256 "$sha"
+          done
