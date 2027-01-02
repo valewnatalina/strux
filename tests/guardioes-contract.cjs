@@ -8,14 +8,15 @@ const one=p=>{const l=s.find(l=>l.startsWith(p));assert.ok(l,p);return l};
 const cfg=s.findIndex(l=>l.startsWith('const GuardiansConfig=')),stop=s.findIndex((l,i)=>i>cfg&&l==='});');assert.ok(cfg>=0&&stop>cfg);
 const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
 const K='strux_campus_v1:fixture',E='strux_expansion_v1:fixture',other='strux_campus_v1:other',IDS=['pipoca','travesso','mel','grandao'];
-function fixture(data={},fail=false){
+function fixture(data={},fail=false,unreadable=[]){
+ const readFailures=new Set(unreadable);
  const storage=new Map(Object.entries(data)),writes=[];
  const messages=[],dialogs=[];
  const el=(d,t,c,text)=>({tag:t,cls:c,textContent:text,ownerDocument:d,dataset:{},children:[],get isConnected(){return this.tag==='main'||!!this.parent?.isConnected},classList:{toggle(){},add(){}},setAttribute(){},click(){this.onclick?.()},append(...xs){for(const x of xs){if(x?.textContent)messages.push(x.textContent);if(x&&typeof x==='object'){x.parent=this;this.children.push(x)}}},remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null},replaceChildren(){for(const x of this.children)x.parent=null;this.children=[]},querySelector(q){return q===':scope > .cd-collection'?this.children.find(x=>x.cls==='cd-collection')??null:null}});
  const document={createTextNode:text=>({textContent:text})};
- const context=vm.createContext({document,activePlayer:{id:'fixture'},style(){},CampusMotion:{attach(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){if(fail)throw Error('quota');writes.push(k);storage.set(k,v)}},el,img:d=>el(d,'img'),btn:(d,t,fn)=>Object.assign(el(d,'button','',t),{onclick:fn}),guardianDialog:(d,t,render,afterClose)=>{const body=el(document,'div'),dialog={open:true,body,classList:{add(){}},close(){if(!this.open)return;this.open=false;afterClose?.()}};dialogs.push(dialog);render(body,dialog);return dialog}});
+ const context=vm.createContext({document,activePlayer:{id:'fixture'},style(){},CampusMotion:{attach(){}},localStorage:{getItem:k=>{if(readFailures.has(k))throw Error('read unavailable');return storage.get(k)??null},setItem(k,v){if(fail)throw Error('quota');writes.push(k);storage.set(k,v)}},el,img:d=>el(d,'img'),btn:(d,t,fn)=>Object.assign(el(d,'button','',t),{onclick:fn}),guardianDialog:(d,t,render,afterClose)=>{const body=el(document,'div'),dialog={open:true,body,classList:{add(){}},close(){if(!this.open)return;this.open=false;afterClose?.()}};dialogs.push(dialog);render(body,dialog);return dialog}});
  vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster};',context,{timeout:2000});
- return {a:context.api,storage,writes,messages,dialogs,context,parent:el(document,'main')};
+ return {a:context.api,storage,writes,messages,dialogs,context,readFailures,parent:el(document,'main')};
 }
 const found=()=>Object.fromEntries(IDS.map(id=>[id,'2027-01-01T00:00:00Z']));
 const state=(extra={})=>JSON.stringify({v:1,found:found(),active:'mel',friends:{mel:{actions:['carinho','conversa'],questions:['a0'],last:0}},...extra});
@@ -122,4 +123,37 @@ test('switch closes a collection dialog even when no stale answer was clicked',(
  const dlg=f.dialogs[0];assert.ok(dlg.open);
  f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);
  assert.equal(dlg.open,false);assert.equal(f.writes.length,0);
+});
+
+test('failed initial read cannot overwrite a stored guardian profile after access returns',()=>{
+ const original=state({settings:{dialogue:false,motion:false,sound:true}});
+ const f=fixture({[K]:original},false,[K]);const cached=f.a.get(K);
+ assert.equal(cached.active,null);
+ f.readFailures.delete(K);cached.active='pipoca';
+ assert.equal(f.a.save(K),false,'unreadable initial snapshot must remain write-protected this session');
+ assert.equal(f.storage.get(K),original);assert.deepEqual(f.writes,[]);
+ assert.equal(f.a.save(other),true,'write protection must be per profile');
+ const reload=fixture(Object.fromEntries(f.storage));assert.equal(reload.a.get(K).active,'mel');
+ assert.equal(reload.a.get(K).settings.sound,true);
+ assert.equal(reload.a.save(K),true,'valid reload restores normal writes');
+});
+test('invalid JSON, empty saved string and unknown versions are preserved without blocking absent profiles',()=>{
+ for(const original of ['{broken','', 'null',JSON.stringify({v:2,found:{future:'preserve'}})]){
+  const f=fixture({[K]:original});f.a.get(K).active='pipoca';
+  assert.equal(f.a.save(K),false);
+  assert.equal(f.storage.get(K),original);assert.deepEqual(f.writes,[]);
+  assert.equal(f.a.save(other),true);
+ }
+ const f=fixture();assert.equal(f.a.save(K),true,'missing key represents an ordinary new profile');
+ const valid=fixture({[K]:state()});assert.equal(valid.a.save(K),true);
+});
+test('initial read failure shows a collection warning without replacing raw data',()=>{
+ const f=fixture({[K]:state()},false,[K]);
+ assert.equal(f.a.save(K),false,'save before an explicit read still detects the blocked snapshot');
+ f.a.mountCollection(f.parent,true);
+ assert.ok(f.messages.some(m=>m.includes('Nenhuma alteração será salva nesta sessão')));
+ assert.equal(f.storage.get(K),state());assert.deepEqual(f.writes,[]);
+ f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);
+ const walk=n=>[n,...n.children.flatMap(x=>x.children?walk(x):[])];
+ assert.ok(!walk(f.parent).some(n=>n.textContent?.includes('Nenhuma alteração será salva nesta sessão')));
 });
