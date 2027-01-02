@@ -1,0 +1,74 @@
+--- a/index.html
++++ b/index.html
+@@ -3391,3 +3391,70 @@
+ @media(prefers-reduced-motion:reduce){#sx24 [data-v25-realm] .v320-brief,#sx24 [data-v25-realm] .v340-painted-map,#sx24 [data-v25-realm] .v18-hero-portrait{animation:none!important}}
+ </style>
++<style id="strux-v24-combat-composition">
++/* UI only: one shared arena, no new state, powers, audio, or scoring. */
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy) {
++ --combat-gap:clamp(8px,2vw,18px);--combat-portrait:clamp(48px,9vw,82px);
++ position:relative;isolation:isolate;gap:var(--combat-gap)!important;
++ padding:clamp(8px,2vw,16px);min-width:0;
++ border:1px solid #52685b;border-radius:16px;
++ background:radial-gradient(ellipse at 15% 20%,#334d3b 0%,transparent 55%),linear-gradient(115deg,#172720,#1b242a);
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter {
++ grid-template-columns:var(--combat-portrait) minmax(0,1fr)!important;
++ grid-template-rows:auto auto auto auto;align-content:center;
++ background:#111c1999!important;border:0!important;box-shadow:none!important;
++ overflow-wrap:anywhere;min-width:0;
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>.v18-hero-portrait {
++ grid-column:1;grid-row:1/3;width:var(--combat-portrait);height:var(--combat-portrait);margin:0;
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>svg {
++ grid-column:1;grid-row:1/3;width:var(--combat-portrait)!important;height:var(--combat-portrait)!important;max-width:100%;
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>b {
++ grid-column:2;font-size:clamp(13px,2vw,19px);line-height:1.2;min-width:0;
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>small {
++ grid-column:2;line-height:1.3;min-width:0;
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>p {
++ color:#e0ebe0;font-variant-numeric:tabular-nums;
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>progress {
++ min-width:0;height:8px!important;
++}
++#sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.v24-combat-effect {
++ inset:4px 8% auto;height:var(--combat-portrait);pointer-events:none;
++}
++#sx24[data-view=play] :is(.v24-charge,.v24-outcome) {
++ min-width:0;overflow-wrap:anywhere;
++}
++#sx24[data-view=play] :is(.v24-charge,.v24-outcome)>div {min-width:0}
++#sx24[data-view=play] .v22-power-controls>summary {min-height:44px;align-content:center;cursor:pointer}
++#sx24[data-view^=flex] .v110-scene:has(.v350-boji-boss) .v110-scene-content {
++ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;
++}
++#sx24[data-view^=flex] .v110-scene:has(.v350-boji-boss) .v350-boji-boss {
++ margin:0;min-width:0;box-shadow:none;background:#351d27d9;border-color:#b96c75;
++}
++#sx24[data-view^=flex] .v110-scene:has(.v350-boji-boss) .v350-boji-boss>img {
++ width:clamp(76px,12vw,124px);height:clamp(104px,15vw,154px);max-width:42%;object-fit:contain;
++}
++#sx24[data-view^=flex] .v110-scene:has(.v350-boji-boss) .v350-boji-boss :is(p,small) {color:#f5dce0!important}
++#sx24[data-view^=flex] .v110-scene:has(.v350-boji-boss) .v350-boji-boss strong {color:#fff!important}
++#sx24[data-view^=flex] .v110-scene:has(.v350-boji-boss) .v90-boss {grid-template-columns:clamp(58px,8vw,100px) minmax(0,1fr);gap:10px}
++@media(max-width:700px){
++ #sx24[data-view^=flex] .v110-scene:has(.v350-boji-boss) .v110-scene-content {grid-template-columns:minmax(0,1fr);gap:8px}
++}
++@media(max-width:480px){
++ #sx24[data-view=play] .sx-battle:has(>.sx-enemy){--combat-portrait:48px;padding:6px;gap:6px!important}
++ #sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto auto;gap:4px!important;text-align:center;padding:6px!important}
++ #sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>:is(.v18-hero-portrait,svg){grid-column:1;grid-row:auto;justify-self:center}
++ #sx24[data-view=play] .sx-battle:has(>.sx-enemy)>.sx-fighter>:is(b,small){grid-column:1}
++}
++@media(prefers-reduced-motion:reduce){
++ #sx24 .sx-battle .v24-combat-effect{animation:none!important;opacity:0!important}
++}
++#sx24.sx-move-off .sx-battle .v24-combat-effect,#sx24[data-quality=low] .sx-battle .v24-combat-effect{animation:none!important;opacity:0!important}
++</style>
+ </body></html>
+\ No newline at end of file
