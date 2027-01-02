@@ -262,6 +262,46 @@
         [
           "()=>{pose=(pose+1)%d.poses.length;image.src=d.poses[pose]}",
           "()=>{if(!current())return;pose=(pose+1)%d.poses.length;image.src=d.poses[pose]}"
+        ],
+        [
+          "function guardianDialog(doc,title,render,afterClose){",
+          "const GuardianAudio=(()=>{const profiles=Object.freeze({pipoca:[330,392],travesso:[523,659,784],mel:[440,587,659],grandao:[196,247,294]});let running=null;function stop(){if(!running)return;const a=running;running=null;try{a.ctx.close()?.catch(()=>{})}catch{}}function play(doc,id,kind,enabled,valid=()=>true){if(!enabled||!valid()||doc.hidden||!Object.hasOwn(profiles,id))return false;const win=doc.defaultView,C=win?.AudioContext||win?.webkitAudioContext;if(!C)return false;stop();try{const ctx=new C(),a={ctx};running=a;const tones=profiles[id],notes=kind==='rescue'?[...tones,tones[tones.length-1]*1.25]:kind==='play'?tones:tones.slice(0,2);const start=ctx.currentTime+.015;notes.forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),at=start+i*.12;o.type=id==='grandao'?'triangle':'sine';o.frequency.setValueAtTime(hz,at);g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.025,at+.025);g.gain.exponentialRampToValueAtTime(.001,at+.13);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.15);if(i===notes.length-1)o.onended=()=>{if(running===a)stop()}});if(ctx.state==='suspended')ctx.resume()?.catch(()=>{if(running===a)stop()});return true}catch{stop();return false}}return Object.freeze({play,stop})})();\nfunction guardianYard(doc,k,current){const st=get(k),yard=el(doc,'details','cd-yard');yard.append(el(doc,'summary','','Pátio da Torre'));const available=GuardianRules.order.filter(id=>st.found[id]);if(!available.length){yard.append(el(doc,'p','','O pátio está silencioso. Resgate um guardião para reencontrá-lo aqui.'));return yard}yard.append(el(doc,'p','','Um lugar para descansar entre as jornadas. Visite os companheiros que já reencontrou.'));const scene=el(doc,'div','cd-yard-scene'),status=el(doc,'p','cd-yard-status','Escolha um amigo para passar um momento no pátio.');status.setAttribute('role','status');const moments={pipoca:'Pipoca encontra um canto de sombra. Nem toda aventura precisa ter pressa.',travesso:'Sorriso deixa a bola perto da entrada, como se convidasse o grupo para uma nova aventura.',mel:'Júnior espera junto ao caminho e abana o rabo quando reconhece os amigos.',grandao:'Grandão observa a entrada e depois se acomoda perto do grupo.'};for(const id of available){const d=byId[id],b=btn(doc,'Visitar '+d.name,()=>{if(!current())return;status.textContent=st.settings.dialogue?moments[id]:'Você passa um momento tranquilo com '+d.name+'.';GuardianAudio.play(doc,id,'visit',st.settings.sound,current)});b.className='cd-yard-dog';const portrait=img(doc,d);portrait.alt='';portrait.loading='lazy';b.append(portrait);scene.append(b);if(st.settings.motion)CampusMotion.attach(b,portrait,id,current)}yard.append(scene,status,el(doc,'small','','Visitas livres · sem XP ou recompensas acadêmicas.'));return yard}\nfunction guardianDialog(doc,title,render,afterClose){"
+        ],
+        [
+          "css+collectionCSS+guardianCSS+\" .cd59-encounter",
+          "css+collectionCSS+guardianCSS+\" .cd-yard{margin:15px 0 0;border:1px solid #50624d;border-radius:12px;padding:10px;background:#243129}.cd-yard summary{cursor:pointer;color:#dce9d6;font-weight:700}.cd-yard-scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:8px;align-items:end;padding:12px;border-radius:10px;background:linear-gradient(180deg,#293e46 0%,#425c53 46%,#67765b 47%,#354b38 100%)}.cd-collection .cd-yard button.cd-yard-dog{display:flex!important;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:5px;min-width:0!important;width:100%!important;white-space:normal!important;background:#23352ddd!important;color:#eef3e9!important;border:1px solid #87997d!important}.cd-yard-dog img{width:100%;height:90px;object-fit:contain;object-position:center bottom;transform-origin:center bottom}.cd-yard-status{min-height:2.8em}.cd-yard summary:focus-visible{outline:2px solid #b9ef73;outline-offset:3px}@media(max-width:400px){.cd-yard-scene{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-yard-dog img{height:70px}} .cd59-encounter"
+        ],
+        [
+          "if(st.settings.sound){try{const ctx=new (doc.defaultView.AudioContext||doc.defaultView.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(523,ctx.currentTime);o.frequency.setValueAtTime(659,ctx.currentTime+.14);g.gain.setValueAtTime(.035,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.36);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.38);o.onended=()=>ctx.close().catch(()=>{})}catch{}}",
+          "GuardianAudio.play(doc,id,'rescue',st.settings.sound,valid)"
+        ],
+        [
+          "sec.__struxDispose=()=>{active=false;if(encounter?.open)encounter.close()}",
+          "sec.__struxDispose=()=>{active=false;GuardianAudio.stop();if(encounter?.open)encounter.close()}"
+        ],
+        [
+          "updateBond();stage.click()}),btn(doc,'Conversar'",
+          "updateBond();stage.click();GuardianAudio.play(doc,id,'care',st.settings.sound,current)}),btn(doc,'Conversar'"
+        ],
+        [
+          "if(st.settings.motion)stage.click()}),btn(doc,'Brincar'",
+          "if(st.settings.motion)stage.click();GuardianAudio.play(doc,id,'care',st.settings.sound,current)}),btn(doc,'Brincar'"
+        ],
+        [
+          "if(st.settings.motion)stage.click()}));if(d.poses.length>1)",
+          "if(st.settings.motion)stage.click();GuardianAudio.play(doc,id,'play',st.settings.sound,current)}));if(d.poses.length>1)"
+        ],
+        [
+          "['sound','Som de resgate']",
+          "['sound','Sons dos guardiões']"
+        ],
+        [
+          "sec.append(controls);if(count(k)===dogs.length)",
+          "sec.append(controls,guardianYard(doc,k,current));if(count(k)===dogs.length)"
+        ],
+        [
+          "D.addEventListener('visibilitychange',()=>D.documentElement.classList.toggle('cd-paused',D.hidden));window.__struxCampus",
+          "D.addEventListener('visibilitychange',()=>{D.documentElement.classList.toggle('cd-paused',D.hidden);if(D.hidden)GuardianAudio.stop()});window.__struxCampus"
         ]
       ]
     }
