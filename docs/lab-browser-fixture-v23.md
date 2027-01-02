@@ -34,3 +34,7 @@ python3 scripts/verify-lab-browser.py --root /caminho/candidato --expected-sha25
 ```
 
 Manter `lab-browser-harness.js` e `lab-browser-scenarios.js` junto do script Python. Fixtures derivadas não são artefatos de publicação. Registros aprovados e falhas observadas devem ser reproduzidos em cópia descartável antes de ajustes no código.
+
+### Retificação do cenário de preset
+
+A primeira execução em Chromium (CI 53288190161) verificou 20/21 critérios do viewport de 320 px do laboratório: somente `preset` falhou. O renderer real de `qaLabParams` usa `['q',num(w)+' kN/m']`, pois a intensidade de carga distribuída possui unidade kN/m. O manipulador do preset uniforme define modelo biapoiado, força concentrada nula e intensidade 4 kN/m; o estado e os resultados de equilíbrio estavam corretos. O cenário exigia equivocadamente a cadeia `4 kN`. Retificada apenas a expectativa dimensional para `4 kN/m`, mantendo as demais condições de modelo, estado e controle numérico; nenhum código do jogo alterado e nenhum critério dispensado. As quatro fixtures foram regeneradas e os 7/7 testes Python seguiram aprovados. A retentativa em CI é necessária para confirmar o resultado completo.
