@@ -6,16 +6,16 @@ assert.ok(start>=0&&end>start);
 const s=src.slice(start,end).split('\n');
 const one=p=>{const l=s.find(l=>l.startsWith(p));assert.ok(l,p);return l};
 const cfg=s.findIndex(l=>l.startsWith('const GuardiansConfig=')),stop=s.findIndex((l,i)=>i>cfg&&l==='});');assert.ok(cfg>=0&&stop>cfg);
-const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('function guardianEnding('),one('function mountCollection(')].join('\n');
+const source=[one('const D=document,'),one('const sessions='),one('function key('),one('function get('),one('function save('),one('const count='),...s.slice(cfg,stop+1),one('const GuardianRules='),one('function guardianEnding('),one('function rescue('),one('function mountCollection(')].join('\n');
 const K='strux_campus_v1:fixture',E='strux_expansion_v1:fixture',other='strux_campus_v1:other',IDS=['pipoca','travesso','mel','grandao'];
 function fixture(data={},fail=false){
  const storage=new Map(Object.entries(data)),writes=[];
- const messages=[];
- const el=(d,t,c,text)=>({tag:t,cls:c,textContent:text,ownerDocument:d,dataset:{},children:[],classList:{toggle(){}},setAttribute(){},click(){this.onclick?.()},append(...xs){for(const x of xs){if(x?.textContent)messages.push(x.textContent);if(x&&typeof x==='object'){x.parent=this;this.children.push(x)}}},remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)},querySelector(q){return q===':scope > .cd-collection'?this.children.find(x=>x.cls==='cd-collection')??null:null}});
+ const messages=[],dialogs=[];
+ const el=(d,t,c,text)=>({tag:t,cls:c,textContent:text,ownerDocument:d,dataset:{},children:[],get isConnected(){return this.tag==='main'||!!this.parent?.isConnected},classList:{toggle(){},add(){}},setAttribute(){},click(){this.onclick?.()},append(...xs){for(const x of xs){if(x?.textContent)messages.push(x.textContent);if(x&&typeof x==='object'){x.parent=this;this.children.push(x)}}},remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null},replaceChildren(){for(const x of this.children)x.parent=null;this.children=[]},querySelector(q){return q===':scope > .cd-collection'?this.children.find(x=>x.cls==='cd-collection')??null:null}});
  const document={createTextNode:text=>({textContent:text})};
- const context=vm.createContext({document,activePlayer:{id:'fixture'},style(){},CampusMotion:{attach(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){if(fail)throw Error('quota');writes.push(k);storage.set(k,v)}},el,img:d=>el(d,'img'),btn:(d,t,fn)=>Object.assign(el(d,'button','',t),{onclick:fn}),guardianDialog:(d,t,render)=>render(el(),{close(){}})});
+ const context=vm.createContext({document,activePlayer:{id:'fixture'},style(){},CampusMotion:{attach(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){if(fail)throw Error('quota');writes.push(k);storage.set(k,v)}},el,img:d=>el(d,'img'),btn:(d,t,fn)=>Object.assign(el(d,'button','',t),{onclick:fn}),guardianDialog:(d,t,render,afterClose)=>{const body=el(document,'div'),dialog={open:true,body,classList:{add(){}},close(){if(!this.open)return;this.open=false;afterClose?.()}};dialogs.push(dialog);render(body,dialog);return dialog}});
  vm.runInContext(source+'\nglobalThis.api={get,save,key,GuardianRules,guardianEnding,mountCollection,roster};',context,{timeout:2000});
- return {a:context.api,storage,writes,messages,context,parent:el(document,'main')};
+ return {a:context.api,storage,writes,messages,dialogs,context,parent:el(document,'main')};
 }
 const found=()=>Object.fromEntries(IDS.map(id=>[id,'2027-01-01T00:00:00Z']));
 const state=(extra={})=>JSON.stringify({v:1,found:found(),active:'mel',friends:{mel:{actions:['carinho','conversa'],questions:['a0'],last:0}},...extra});
@@ -95,4 +95,31 @@ test('map prevents stale profile actions and tears down previous mount on profil
  assert.equal(disconnected.isConnected,false);assert.ok(f.observers.slice(-3).every(o=>o.disconnected));
  f.document.body.append(f.map);f.a.mountMap(f.map,'classic',true);
  assert.equal(f.document.body.children.filter(n=>n.cls==='cd-zone').length,1);
+});
+
+test('detached collection controls are inert and old rescue closes on profile remount',()=>{
+ const starting=JSON.stringify({v:1,found:{pipoca:'2027-01-01T00:00:00Z'},active:'pipoca'});
+ const f=fixture({[K]:starting,[E]:JSON.stringify({flexao:{done:flex(27)}})});
+ const walk=n=>[n,...n.children.flatMap(x=>x.children?walk(x):[])];
+ f.a.mountCollection(f.parent,true);
+ const old=f.parent.children[0],all=walk(old),select=all.find(x=>x.tag==='button'&&x.textContent==='Retirar da equipe'),rescue=all.find(x=>x.tag==='button'&&x.textContent==='Investigar pista'),pet=all.find(x=>x.tag==='button'&&x.textContent==='Fazer carinho');
+ assert.ok(select&&rescue&&pet);
+ rescue.click();const dlg=f.dialogs.at(-1);assert.ok(dlg?.open);
+ f.context.activePlayer={id:'other'};
+ // Even before the actual remount no previous profile may be mutated.
+ for(const opt of walk(dlg.body).filter(n=>n.tag==='button'))opt.click();
+ assert.equal(f.storage.get(K),starting);
+ f.a.mountCollection(f.parent,true);
+ assert.equal(dlg.open,false);assert.notEqual(f.parent.children[0],old);
+ select.click();pet.click();rescue.click();
+ assert.equal(f.storage.get(K),starting);assert.equal(f.writes.length,0);assert.equal(f.dialogs.length,1);
+});
+test('switch closes a collection dialog even when no stale answer was clicked',()=>{
+ const f=fixture({[E]:JSON.stringify({flexao:{done:flex(9)}})});
+ const walk=n=>[n,...n.children.flatMap(x=>x.children?walk(x):[])];
+ f.a.mountCollection(f.parent,true);
+ walk(f.parent).find(n=>n.tag==='button'&&n.textContent==='Investigar pista').click();
+ const dlg=f.dialogs[0];assert.ok(dlg.open);
+ f.context.activePlayer={id:'other'};f.a.mountCollection(f.parent,true);
+ assert.equal(dlg.open,false);assert.equal(f.writes.length,0);
 });
