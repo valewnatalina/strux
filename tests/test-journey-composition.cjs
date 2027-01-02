@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),{test}=require('node:test');
 const html=fs.readFileSync(process.env.STRUX_HTML||'index.html','utf8');
-const source=(h,name)=>{const l=h.split('\n').find(l=>l.trimStart().startsWith('function '+name+'('));assert.ok(l,name);return l.trim()};
+const source=(h,name)=>{const l=h.split('\n').find(l=>l.trimStart().startsWith(name==='finish'?'function finish(win,msg)':'function '+name+'('));assert.ok(l,name);return l.trim()};
 const style=(id)=>{const t='<style id="'+id+'">',i=html.lastIndexOf(t);assert.ok(i>=0,id);return html.slice(i+t.length,html.indexOf('</style>',i))};
 const css=style('strux-v25-journey-composition'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const button=(label,action,cls='')=>'<button type="button" class="'+cls+'" data-action="'+action+'">'+esc(label)+'</button>';
