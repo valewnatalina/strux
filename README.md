@@ -9,7 +9,7 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V17%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V18%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
 
 **250 questões no catálogo do banco · 90 questões de Flexão no cliente · 4 campanhas · 59 itens catalogados**
 
@@ -247,13 +247,14 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Registro de atualização
 
+- **2027-01-01 — Presença narrativa do jogador:** Kiavi e Rien acompanham Axel na jornada complementar, respondem a cenas selecionadas das Crônicas, aparecem nos confrontos e celebram acertos sem modificar as regras acadêmicas.
 - **2027-01-01 — Perfis de jogador:** Kiavi e Rien adicionados como personagens selecionáveis, com retratos oficiais otimizados, poderes e descrições; escolha persistida no perfil local e reversível sem alterar o progresso acadêmico.
 - **2027-01-01 — Integração visual de Boj:** quatro poses oficiais, ficha de personagem e cenas de Flexão; o disparo no laboratório altera a carga concentrada e atualiza a resposta da viga. A animação da flecha e o feedback de impacto foram refinados nesta atualização.
 - **2027-01-01 — Capítulo complementar de Flexão:** documentação de 12 regiões, 90 questões e laboratório didático com modelo de Euler–Bernoulli.
 
 ## Estado do projeto
 
-**Versão documentada: V17 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão documentada: V18 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
 
 | Área | Situação |
 |---|---|

@@ -1,0 +1,31 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const tag='<script id="strux-v24-expansion">';
+const start=html.indexOf(tag)+tag.length, end=html.indexOf('</script>',start);
+assert.ok(start>=tag.length&&end>start);
+const code=html.slice(start,end);
+new vm.Script(code,{filename:'strux-v24-expansion.js'});
+const a=code.indexOf('const PlayerNarrative18='),b=code.indexOf('// END STRUX V18 player presentation',a);
+assert.ok(a>=0&&b>a);
+const context={state:{identity:{character:''},xp:73,coins:8,flexao:{done:['F01']}},esc:s=>String(s),button:(label,action)=>'<button data-action="'+action+'">'+label+'</button>',ico:()=>'<svg></svg>'};
+vm.createContext(context);
+vm.runInContext(code.slice(a,b)+'\nthis.hero=PlayerNarrative18;',context);
+const hero=context.hero, scene={id:'boji',lines:['first','last']};
+const original=JSON.stringify(context.state);
+assert.equal(hero.name(),'Axel');assert.equal(hero.reply(scene,1),'');assert.equal(hero.flex(),'');assert.equal(hero.celebrate(true),'');assert.match(hero.home(),/Escolher personagem/);assert.match(hero.fighter({}),/Axel/);
+assert.equal(JSON.stringify(context.state),original);
+for(const [id,name] of [['kiavi','Kiavi'],['rien','Rien']]){
+ context.state.identity.character=id;const before=JSON.stringify(context.state);
+ assert.equal(hero.name(),name);assert.match(hero.home(),new RegExp(name));assert.match(hero.home(),/data-action="profile"/);assert.match(hero.home(),/data-action="story"/);
+ assert.equal(hero.reply(scene,0),'');assert.match(hero.reply(scene,1),/Boj/);assert.match(hero.reply(scene,1),new RegExp(name));
+ assert.equal(hero.reply({id:'locked-or-unknown',lines:['x']},0),'');
+ assert.match(hero.flex(),new RegExp(id+'\\.jpg'));assert.match(hero.fighter({}),new RegExp(name));
+ assert.equal(hero.celebrate(false),'');assert.equal(hero.celebrate(null),'');assert.match(hero.celebrate(true),new RegExp(name));
+ assert.equal(JSON.stringify(context.state),before);
+ const image=fs.readFileSync('docs/assets/characters/'+id+'.jpg');
+ assert.equal(image.subarray(0,3).toString('hex'),'ffd8ff');assert.equal(image.subarray(-2).toString('hex'),'ffd9');
+}
+context.state.identity.character='constructor';assert.equal(hero.name(),'Axel');
+for(const hook of ['PlayerNarrative18.reply(scene,storyPage)','PlayerNarrative18.home()','PlayerNarrative18.flex()+CinematicArt.arena(i,villain+guardian)','PlayerNarrative18.fighter(r)','PlayerNarrative18.celebrate(r.feedback)','PlayerNarrative18.celebrate(result)','BojiArt.src("attack")','Flexao.BojiArt.src("taunt")']) assert.ok(code.includes(hook),hook);
+assert.ok(html.includes('prefers-reduced-motion:reduce')&&html.includes('v18-hero-wave'));
+console.log('PASS: expansion syntax, both identities, fallback, story, Flexão, victory feedback, art files and read-only state.');

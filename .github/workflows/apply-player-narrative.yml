@@ -1,0 +1,28 @@
+name: Apply and verify player narrative
+on:
+  push:
+    branches:
+      - feature/player-narrative-v18
+    paths:
+      - scripts/apply-player-narrative.py
+      - .github/workflows/apply-player-narrative.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/player-narrative-v18
+      - name: Apply scoped integration
+        run: python3 scripts/apply-player-narrative.py
+      - name: Run narrative and syntax regression tests
+        run: node scripts/test-player-narrative.cjs
+      - name: Commit validated game
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Integrate Kiavi and Rien into expansion narrative"
+          git push origin HEAD:feature/player-narrative-v18
