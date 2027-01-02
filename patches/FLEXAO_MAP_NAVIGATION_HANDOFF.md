@@ -22,3 +22,15 @@ O workflow temporário de escrita foi removido. O blob modificado foi conferido.
 
 ## Continuidade
 Durante a execução, a main avançou para V19 (cce50bf351c714334d6c2903f5b8468299cc8b4f), com onboarding e fichas de personagens. Antes de integrar, revisar o diff da PR contra a main atual, preservar V19, avaliar possíveis conflitos com PRs #9 e #12 e executar novamente os testes sobre a combinação. Validar visualmente o mapa em sessão real, navegação de investigação, foco por teclado, dispositivos móveis e transições dos confrontos. Sem merge ou publicação realizados nesta etapa. Próxima frente proposta: integração das melhorias pendentes e auditoria dos layouts de Axial e Torção, usando o padrão de Flexão sem impor sua paleta a outros capítulos.
+
+## Rodada de paridade visual com Axial e Torção — 2027-01-01 (BRT)
+Decisão explícita da responsável pelo produto: manter mapa próprio de Flexão e aplicar às telas internas o padrão dos capítulos clássicos. Trabalhar em paralelo como equipe, consultando a main e PRs antes de editar.
+
+Referência concreta: o adaptador clássico struxV18Patch/organizeHome e question() organiza cabeçalho, ações primárias antecipadas, detalhes opcionais de missão, cartão central de questão (940 px), ferramentas recolhíveis e resolução fechada no acerto/aberta no erro. A implementação de Flexão reproduz essa hierarquia com tema vermelho, sem reutilizar código de armazenamento ou misturar motores de questões. Preserva mapa, Boj, narrativa, perguntas, figuras, validação e progressão. O confronto completo fica disponível em painel recolhível; a barra de progresso permanece visível. A ação “Rever desde o início” abre a primeira questão, sem reiniciar o progresso nem criar uma fila nova.
+
+- Commit HTML: e7bb86679c1ad40ae9d4f9ebb1f9c6be8bb52968; blob ce3a5a3f8aabe3df0fe46731af5dc1fe575f23c8.
+- Execução [53234948119](https://github.com/valewnatalina/strux/actions/runs/53234948119): 22/22 testes de contrato aprovados (13 anteriores + 9 novos), git diff --check e aplicação confirmados. Os 27 checks Chromium da rodada de mapa continuam como evidência histórica, não como teste das novas telas. A nova rodada não executou navegador nem sessão autenticada.
+- CI de mapa agora inclui tests/flexao-classic-layout.cjs; workflow de escrita temporário removido.
+
+### Coordenação de equipe
+Frente desta PR #15: interface de Flexão (mapa, missão, questões e revisão). Frente dos personagens: V19 na main (cce50bf351c714334d6c2903f5b8468299cc8b4f), preservar onboarding e fichas. PR #9: laboratório de Boj. PR #12: persistência de personagem, verificar redundância com V19 antes de integrar. PRs #6 e #10: memória e README, não editar concorrencialmente. Não há comunicação direta entre chats; o repositório é o ponto comum, com commits, PRs, testes e handoff. A PR #15 ainda apresenta conflito com a main atual segundo o GitHub; não publicar ou mesclar sem resolução e testes conjuntos. Próxima ação: reconciliar a branch com a main sem sobrescrever V19, validar a combinação e revisar as telas internas em navegador real antes de publicar.
