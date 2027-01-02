@@ -13,7 +13,7 @@ O patch corrige esses pontos sem alterar a física, a progressão, as poses ofic
 - Commit de aplicação: `20694139fac6337d79e07a98a0d1a3f17e96adc4`.
 - Blob corrigido: `dc983758707b8d9df7a79f7adaf9148fbdbc9c75`.
 - O envio direto do HTML de 26 MB falhou via API de conteúdo e de blob; o GitHub Actions aplicou o patch e fez commit somente do index.html na branch isolada, sem push forçado e sem tocar na main.
-- O workflow temporário de escrita foi removido após a aplicação. O patch permanece como referência histórica; não deve ser reaplicado ao HTML já corrigido.
+- O workflow temporário de escrita foi removido após a aplicação. O workflow permanente `.github/workflows/boj-lab-contract.yml` é exclusivamente de leitura e executa a suíte em PRs relevantes. O patch permanece como referência histórica; não deve ser reaplicado ao HTML já corrigido.
 
 ## Validação efetivamente realizada
 - Leitura do index.html e identificação de seis âncoras únicas.
