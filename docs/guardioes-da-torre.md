@@ -134,3 +134,14 @@ Validação: 82 âncoras conferidas e sintaxe JavaScript do módulo válida cont
 **Correção após CI ampliado.** As execuções 53292761777 e 53292871237 aprovaram os 17 contratos e os nove testes de movimento/áudio, mas falharam no navegador ao procurar o botão Rever memória após fechar a investigação. O manifesto passou a 85 pontos: o botão de retorno sincroniza a coleção imediatamente; a notificação nativa de fechamento continua funcionando, com proteção para não executar o callback duas vezes. As 85 substituições e a sintaxe do módulo foram verificadas sobre o blob `092fc04372a0fb786d71d5fb19e1bdaa28f5a22c`. O aceite do navegador depende da execução da nova revisão; o erro anterior não é considerado aprovado.
 
 **Resultado final desta rodada:** execução 53292970695 concluída com sucesso, incluindo os contratos e a fixture ampliada em Chromium nas quatro larguras. A correção do retorno das memórias passou. Candidato isolado, ainda sem merge ou deploy.
+
+### Continuidade — laboratórios das memórias
+
+90 pontos de integração no manifesto. Sete das oito pistas ganharam uma rota de conclusão por manipulação visual (controle deslizante acessível, SVG responsivo e valores atualizados em tempo real). As alternativas originais permanecem recolhidas, mas disponíveis; a questão conceitual sobre resistência real continua por alternativas.
+
+- Pipoca: carga de 80 N sobre viga biapoiada de 4 m, R_A=80(4-x)/4, R_B=80x/4; centro e deslocamento para a esquerda.
+- Sorriso: momento de força perpendicular M=Fd; braço de 0,3 m com 10 N e força de 5 N com braço de 0,6 m.
+- Júnior: movimento uniforme, marcas em 2, 4, 6 e 8 m com intervalos de 1 s; deslocamento de 6 m em 3 s a 2 m/s.
+- Grandão: carga de 120 N a 1 m do apoio A, vão de 4 m, reação em B de 30 N; reflexão sobre propriedades da seção e material.
+
+A verificação visual passa pela mesma máquina de estados e gravação das investigações: nenhuma nova recompensa, requisito de resgate, gabarito da campanha, tabela ou migração. O diagrama é esquemático, não certifica uma estrutura. Vetores nulos são omitidos. Testes novos abrangem limites, equilíbrio, valores de referência, verificação visual, rota alternativa e responsividade. O patch permanece em branch isolada; confirmar a execução do CI antes de declarar aprovação. Sem novos desenhos de personagens ou publicação nesta rodada.
