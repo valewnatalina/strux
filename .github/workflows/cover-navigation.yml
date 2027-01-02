@@ -3,7 +3,9 @@ on:
   pull_request:
     paths:
       - index.html
+      - patches/cover-navigation-v23.patch
       - tests/cover-navigation-layout.cjs
+      - scripts/verify-cover-browser.py
       - .github/workflows/cover-navigation.yml
   workflow_dispatch:
 permissions:
@@ -15,18 +17,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - run: STRUX_COVER_FIXTURE=/tmp/cover-navigation.html node --test tests/cover-navigation-layout.cjs
+      - name: Compose V23 from immutable base and proposal
+        run: |
+          BASE=045ca8ee1a688cdd1ca921edddb334554e51eb68
+          candidate="$(mktemp -d)"
+          git show "$BASE:index.html" > "$candidate/index.html"
+          (
+            cd "$candidate"
+            git apply --check "$GITHUB_WORKSPACE/patches/cover-navigation-v23.patch"
+            git apply "$GITHUB_WORKSPACE/patches/cover-navigation-v23.patch"
+          )
+          echo "CANDIDATE=$candidate" >> "$GITHUB_ENV"
       - name: Chromium checks at exact viewport widths
         run: |
-          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
-          test -n "$CHROME"
-          python3 - <<'PY'
-          from pathlib import Path
-          for w in (320,360,768,1200):
-              Path(f"/tmp/cover-wrapper-{w}.html").write_text(f'''<!doctype html><iframe id="frame" src="cover-navigation.html" width="{w}" height="1500" style="border:0"></iframe><pre id="result">PENDING</pre><script>const f=document.getElementById("frame");f.addEventListener("load",()=>{{const check=()=>{{const n=f.contentDocument.getElementById("result");if(n.textContent==="PENDING")setTimeout(check,70);else document.getElementById("result").textContent=n.textContent}};check()}})</script>''')
-          PY
-          for WIDTH in 320 360 768 1200; do
-            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --window-size=1400,1700 --force-device-scale-factor=1 --virtual-time-budget=4000 --dump-dom "file:///tmp/cover-wrapper-$WIDTH.html" > "/tmp/cover-$WIDTH.html" 2> "/tmp/cover-$WIDTH.log"
-            python3 -c 'import re,sys,json; m=re.search(r"<pre id=\"result\">(.*?)</pre>",open(sys.argv[1]).read(),re.S); print(m.group(1) if m else "Missing result"); assert m and m.group(1).startswith("COVER_PASS"); assert json.loads(m.group(1).split(" ",1)[1])["width"]==int(sys.argv[2])' "/tmp/cover-$WIDTH.html" "$WIDTH"
-          done
+          python3 scripts/verify-cover-browser.py --root "$CANDIDATE" \
+            --expected-sha256 4a1b3b639943adaaea77e29c5c9b43178d7bd556df11084e64b7264481753c82
