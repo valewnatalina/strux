@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),{test}=require('node:test');
+const h=fs.readFileSync(process.env.STRUX_INDEX||'index.html','utf8');
+const a=h.indexOf('const HeroPowers22='),b=h.indexOf('// END V22 hero powers',a);assert.ok(a>=0&&b>a);
+const c=vm.createContext({esc:String});vm.runInContext(h.slice(a,b)+'\nthis.powers=HeroPowers22;',c);const p=c.powers;
+const run=(mode,ok,id,amount,boss=0)=>({mode,feedback:ok,i:0,boss,maxBoss:mode==='region'?65:0,heroPower:{id,at:0,applied:amount}});
+const cases=[['kick','pulse'].map(id=>[id,'region',true,3]),['web','resonance'].map(id=>[id,'tower',false,5])].flat();
+test('valid receipts survive final blow or depleted energy',()=>{for(const [id,mode,ok,n] of cases){const r=run(mode,ok,id,n);assert.equal(p.normalizeRun(r.heroPower,r).applied,n);assert.ok(p.result(r).includes(String(n)))}});
+test('wrong-outcome receipts never display invented benefits',()=>{for(const [id,mode,ok,n] of cases){const r=run(mode,!ok,id,n);assert.equal(p.normalizeRun(r.heroPower,r).applied,undefined);assert.equal(p.result(r),'')}});
+test('attack receipts cannot claim damage in tower or survival',()=>{for(const id of ['kick','pulse'])for(const mode of ['tower','survive']){const r=run(mode,true,id,3);assert.equal(p.normalizeRun(r.heroPower,r).applied,undefined);assert.equal(p.result(r),'')}});
+test('positive receipt with no maximum boss is invalid',()=>{const r=run('region',true,'kick',3);r.maxBoss=0;assert.equal(p.normalizeRun(r.heroPower,r).applied,undefined);assert.equal(p.result(r),'')});
+test('zero receipt remains honest and consumes activation',()=>{for(const [id,mode,ok] of cases){const r=run(mode,!ok,id,0);assert.equal(p.normalizeRun(r.heroPower,r).applied,0);assert.match(p.result(r),/Consumido sem benefício/)}});
+test('stale, pending, and out-of-range receipts stay hidden',()=>{for(const [id,mode,ok,n] of cases){for(const invalid of [-1,n+1,1.5]){const r=run(mode,ok,id,invalid);assert.equal(p.normalizeRun(r.heroPower,r).applied,undefined);assert.equal(p.result(r),'')}const pending=run(mode,null,id,n);assert.equal(p.result(pending),'');const stale=run(mode,ok,id,n);stale.i++;assert.equal(p.normalizeRun(stale.heroPower,stale).applied,undefined);assert.equal(p.result(stale),'')}});

@@ -1,0 +1,91 @@
+/* STRUX — Shared UX foundation, 2027-01-01.
+   Presentation only; preserve themes, art, state, physics and game rules. */
+#sx24 {
+  --strux-ui-gap: clamp(8px, 1.5vw, 16px);
+  --strux-ui-target: 44px;
+  --strux-ui-focus: #b9ef73;
+  --strux-ui-focus-halo: #15251a;
+}
+#sx24[data-view^="flex"] {
+  --strux-ui-focus: #842538;
+  --strux-ui-focus-halo: #fff9f8;
+}
+#sx24#sx24 :is(button, a[href], summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--strux-ui-focus) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 2px var(--strux-ui-focus-halo) !important;
+}
+#sx24 :is(.sx58-tabs, .v270-chapter-nav, .v60-lab-nav, .v270-filters, .v350-boji-poses) {
+  gap: var(--strux-ui-gap);
+  min-width: 0;
+}
+#sx24 :is(.sx58-tabs, .v270-chapter-nav, .v60-lab-nav, .v270-filters, .v350-boji-poses, .v240-combat-foot, .v340-map-footer) button {
+  min-height: var(--strux-ui-target);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#sx24 :is(.sx-q, .v80-question, .v80-card, .v80-lab, .v80-charts, .v69-graph, .v240-combat-head, .v240-combat-foot) {
+  min-width: 0;
+  max-width: 100%;
+}
+#sx24 :is(.sx-options, .v80-grid, .v80-charts, .v270-regions, .v250-region-list) > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#sx24 :is(.v80-art, .v100-figure, .v69-graph) {
+  min-width: 0;
+  max-width: 100%;
+}
+#sx24 :is(.v80-art, .v100-figure) img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+#sx24 :is(.v80-art, .v100-figure, .v80-charts, .v69-graph) svg {
+  max-width: 100%;
+}
+#sx24 :is(.v270-progress, .v69-metrics, .v270-stat-grid) strong {
+  font-variant-numeric: tabular-nums;
+}
+#sx24 :is(.v240-fold, .v270-about, .v340-theory, .v250-group) > summary {
+  min-height: 44px;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+#sx24 :is(.v240-fold, .v270-about, .v340-theory):not([open]) {
+  box-shadow: none;
+}
+/* The painted map remains unchanged; remove only the perpetual decorative sweep. */
+#sx24#sx24 :is(.sx-map, .v340-painted-map):after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+#sx24 :is(.v270-chapter-nav, .v250-region-list, .v270-regions, .v60-lab-nav) {
+  scroll-margin-block: 12px;
+}
+@media (max-width: 560px) {
+  #sx24 .v270-chapter-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #sx24 .v270-chapter-nav button { font-size: 12px !important; }
+  #sx24 .v270-regions, #sx24[data-view=map] .v250-region-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #sx24 :is(.v270-regions, .v250-region-list) > button { min-height: 48px; }
+  #sx24 .v340-map-footer { grid-template-columns: minmax(0, 1fr); }
+  #sx24 :is(.v80-question, .sx-q) :is(.v80-opt, .sx-options button) {
+    min-height: 44px;
+    white-space: normal;
+  }
+  #sx24 :is(#sxLabControls, #sxLabOutput, .v80-lab, .v80-charts) { min-width: 0; }
+  #sx24 .v240-combat-foot > button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sx24 :is(.sx58-tabs, .v270-chapter-nav, .v60-lab-nav, .v270-regions, .v250-region-list) button {
+    transition: none !important;
+  }
+  #sx24 :is(.sx-wrap, .v80-question, .sx-q) { scroll-behavior: auto !important; }
+}
+#sx24.sx-move-off :is(.sx-wrap, .v80-question, .sx-q) { scroll-behavior: auto !important; }

@@ -1,0 +1,28 @@
+--- a/index.html
++++ b/index.html
+@@ -1708,7 +1708,25 @@
+  const Renderer=(()=>{
+   // V180: only visual data. No answers, scoring, or material model dependencies.
+   const C={ink:'#eef6ef',muted:'#bed2c6',line:'#92b3a2',force:'#f3b18b',top:'#c5dfce',side:'#416556',gold:'#e1c18b'};
++  // Technical drawings for two conceptual questions; show only the supplied geometry.
++  function focusedFlexDiagram(id){
++   if(id!=='F05'&&id!=='F26')return '';
++   const ink='#30252a',accent='#a52c3c',muted='#694b53',steel='#e8ddd9',face='#c78e79';
++   const rect=(x,y,w,h,fill=steel)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${ink}" stroke-width="2"/>`;
++   const line=(x,y,X,Y)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${muted}" stroke-width="2" fill="none"/>`;
++   const text=(x,y,t,color=ink,size=20)=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle" font-weight="600">${t}</text>`;
++   let g='',alt='';
++   if(id==='F05'){
++    alt='Viga retilínea antes da deformação, com as seções transversais iniciais indicadas.';
++    g=rect(82,78,476,46)+[1,2,3,4,5].map(i=>line(82+i*476/6,78,82+i*476/6,124)).join('')+text(320,51,'Antes da deformação')+text(320,158,'Seções transversais iniciais',muted,18);
++   }else{
++    alt='Seção sanduíche com faces idênticas e núcleo centrado, sem indicação de outras grandezas.';
++    g=rect(160,42,108,140)+rect(160,42,108,22,face)+rect(160,160,108,22,face)+line(268,53,330,53)+line(268,171,330,171)+line(330,53,330,171)+text(414,60,'Faces idênticas',accent)+line(268,112,340,112)+text(435,119,'Núcleo centrado');
++   }
++   return `<svg class="v180-flex-figure v380-focused-figure" viewBox="0 0 640 252" role="img" aria-label="${alt}"><rect width="640" height="252" rx="12" fill="#fffaf7"/>${g}${text(320,233,'Sem escala',muted,17)}</svg>`;
++  }
+   const figure=(a,id)=>{
++   const focused=focusedFlexDiagram(id);if(focused)return focused;
+    const image=window.__struxV200Art(id);if(image)return image;
+    const uid='v180-'+id,metal=`url(#${uid}-metal)`,arrow=`url(#${uid}-arrow)`,axis=`url(#${uid}-axis)`;
+    const tx=(x,y,t,anchor='middle',size=18,color=C.ink)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="600">${esc(t)}</text>`;

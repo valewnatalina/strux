@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "start": "const StoryEngine=(()=>{",
+      "end": "let storySelection=null,storyPage=0;",
+      "pairs": [
+        [
+          "A torre guarda mais do que relíquias. Cada desafio revela uma nova forma de compreender as estruturas.",
+          "A Torre nasceu como ponto de encontro dos estudiosos. Quando as passagens entre os reinos se romperam, os quatro cães do campus ficaram separados. Axel procura restaurar os caminhos, um princípio de cada vez."
+        ],
+        [
+          "O conhecimento é sua arma. A primeira decisão é aprender a observar.",
+          "O conhecimento é sua arma. Kiavi ou Rien podem acompanhar sua jornada; recuperar os amigos da Torre é uma aventura paralela, nunca uma obrigação para estudar."
+        ],
+        [
+          "Cada equação de equilíbrio abre uma passagem. A forja é só o começo.",
+          "Lorde Elástico desafia Axel a reconhecer como as barras se alongam e comprimem. A forja é só o começo: cada equilíbrio recuperado aproxima os reinos."
+        ],
+        [
+          "Se compreendes o torque, sabes por que uma estrutura resiste — e quando ela cede.",
+          "Não basta girar mais forte. O eixo guarda a memória de cada torque. Quero ver se compreendes como a geometria e o material resistem à torção."
+        ],
+        [
+          "A Fúria não substitui a razão. Controle a intensidade e transforme persistência em conhecimento.",
+          "Sisi treina os aprendizes para ler o que os números escondem. A Fúria não substitui a razão: transforme persistência em conhecimento."
+        ],
+        [
+          "Boj é o antagonista da campanha de Flexão. Seu arco transforma cada flecha em uma força concentrada aplicada sobre as vigas.",
+          "Boj, arqueiro da ponte, desafia Axel a prever o efeito de cada disparo. Seu arco transforma flechas em forças concentradas aplicadas às vigas."
+        ],
+        [
+          "Entre as marcas das antigas batalhas, pequenas pegadas indicam que Axel não caminha sozinho.",
+          "Antes da ruptura, os quatro cães costumavam encontrar-se à sombra da Torre. As pegadas deixadas nas passagens são agora as pistas para reunir o grupo."
+        ],
+        [
+          "Cada amigo resgatado carrega uma lembrança da torre. Reúna o grupo sem abandonar ninguém.",
+          "Pipoca conhece os lugares tranquilos, Sorriso explora os atalhos, Júnior insiste até encontrar saída e Grandão protege os amigos. Cada reencontro recupera uma lembrança da Torre."
+        ],
+        [
+          "Pipoca: “Olhem com atenção. A torre sempre deixa pistas.”",
+          "Pipoca: “A sombra junto à entrada continua lá. Um dia vamos dormir todos juntos de novo.”"
+        ],
+        [
+          "Sorriso: “Eu conheço um atalho!”",
+          "Sorriso: “Encontrei um atalho. Dessa vez prometo não seguir a bola!”"
+        ],
+        [
+          "Júnior: “Vamos juntos? Depois a gente pode comer?”",
+          "Júnior: “Não importa quantas tentativas sejam necessárias. Vamos juntos? Depois a gente pode comer?”"
+        ],
+        [
+          "Grandão: “Ninguém fica para trás.”",
+          "Grandão: “A passagem está livre. Ninguém fica para trás.”"
+        ]
+      ]
+    },
+    {
+      "start": "<script id=\"strux-campus-dogs\">",
+      "end": "</script><!-- STRUX V28",
+      "pairs": [
+        [
+          "['carinho','conversa'].includes(v)",
+          "['carinho','conversa','petisco','brincar'].includes(v)"
+        ],
+        [
+          "A mais antiga do grupo conhece os caminhos da torre. Observa em silêncio e lembra Axel de rever cada passo.",
+          "A sábia do grupo costumava dormir à sombra da entrada. Quando as passagens se romperam, guardou a lembrança do antigo ponto de encontro. Sua calma ensina Axel a observar antes de agir."
+        ],
+        [
+          "Curioso e imprevisível, conhece passagens pouco exploradas. Seu sorriso esconde um talento para encontrar atalhos.",
+          "Curioso e imprevisível, Sorriso conhecia cada desvio do campus. Ao perseguir uma bola, encontrou uma passagem isolada. Agora sua criatividade ajuda o grupo a reencontrar o caminho."
+        ],
+        [
+          "O companheiro da coleira azul anima Axel a continuar, mesmo depois de uma tentativa difícil.",
+          "Júnior, o amigo da coleira azul, seguiu as pegadas dos outros até uma porta fechada. Mesmo sem encontrar a saída, nunca deixou de tentar. Sua perseverança mantém o grupo unido."
+        ],
+        [
+          "Robusto, sério e leal. Protege os amigos e prefere examinar os riscos antes de avançar.",
+          "Grandão permaneceu no corredor quando as passagens se separaram, protegendo as últimas pistas do grupo. Sua coragem vem do cuidado com os amigos, não da força por si só."
+        ],
+        [
+          "return Math.min(100,Math.max(regions.size/6*100,classic.size/250*100))",
+          "const flex=new Set((Array.isArray(p.flexao?.done)?p.flexao.done:[]).filter(id=>typeof id==='string'&&/^F(?:0[1-9]|[1-8][0-9]|90)$/.test(id)));return Math.min(100,Math.max(regions.size/6*100,classic.size/250*100,flex.size/90*100))"
+        ],
+        [
+          "if(!get(k).found[id])return false;const f=this.friend(k,id),a=kind==='questions'?f.questions:f.actions;if(a.includes(value)||a.length>= (kind==='questions'?63:8))return false;a.push(value);return save(k)",
+          "if(!get(k).found[id]||!['questions','actions'].includes(kind))return false;if(kind==='questions'&&(typeof value!=='string'||!(/^[a-z][a-z0-9]{0,15}$/i.test(value))))return false;if(kind==='actions'&&!['carinho','conversa','petisco','brincar'].includes(value))return false;const f=this.friend(k,id),a=kind==='questions'?f.questions:f.actions;if(a.includes(value)||a.length>=(kind==='questions'?63:4))return false;a.push(value);if(save(k))return true;a.pop();return false"
+        ],
+        [
+          "st.found[id]=new Date().toISOString();if(!st.active)st.active=id;GuardianRules.friend(k,id);const persisted=save(k);scene();if(!persisted)body.append(el(doc,'p','','Não foi possível salvar neste navegador.'))",
+          "const beforeActive=st.active,beforeFriend=st.friends[id];st.found[id]=new Date().toISOString();if(!st.active)st.active=id;GuardianRules.friend(k,id);if(!save(k)){delete st.found[id];st.active=beforeActive;if(beforeFriend)st.friends[id]=beforeFriend;else delete st.friends[id];status.textContent='Não foi possível salvar o resgate. Tente novamente.';return}scene()"
+        ],
+        [
+          "A torre separou os quatro amigos. Encontre suas pistas nas regiões ou inicie os resgates por aqui.",
+          "Os quatro amigos foram separados pela ruptura das passagens. Siga as pistas ou reencontre-os aqui. Os resgates são opcionais e não alteram as questões."
+        ],
+        [
+          "Jornada · '+Math.floor(GuardianRules.progress(k))+'%",
+          "Trilha mais avançada · '+Math.floor(GuardianRules.progress(k))+'%"
+        ],
+        [
+          "st.active=st.active===id?null:id;save(k);refresh()",
+          "const previous=st.active;st.active=st.active===id?null:id;if(!save(k)){st.active=previous;select.textContent='Não foi possível salvar · tentar novamente';return}refresh()"
+        ],
+        [
+          "if(d.poses.length>1)detail.append(btn(doc,'Ver outra pose'",
+          "detail.append(btn(doc,'Oferecer petisco',()=>{const added=GuardianRules.credit(k,id,'actions','petisco');updateBond();msg.textContent=added?'Petisco recebido! Vínculo fortalecido.':'Seu companheiro aprecia a visita.';if(st.settings.motion)stage.click()}),btn(doc,'Brincar',()=>{const added=GuardianRules.credit(k,id,'actions','brincar');updateBond();msg.textContent=added?'Um momento de diversão! Vínculo fortalecido.':'A brincadeira continua, sem XP adicional.';if(st.settings.motion)stage.click()}));if(d.poses.length>1)detail.append(btn(doc,'Ver outra pose'"
+        ],
+        [
+          "st.settings[id]=input.checked;save(k);refresh()",
+          "const previous=st.settings[id];st.settings[id]=input.checked;if(!save(k)){st.settings[id]=previous;input.checked=previous;input.setAttribute('aria-invalid','true');return}refresh()"
+        ],
+        [
+          "const k=key(online),d=dogs.find(d=>d.id==='grandao'&&get(k).found[d.id])||dogs.find(d=>get(k).found[d.id]);",
+          "const k=key(online),st=get(k),d=dogs.find(d=>d.id===st.active&&st.found[d.id])||dogs.find(d=>st.found[d.id]);"
+        ],
+        [
+          "n.append(img(doc,d,2),el(doc,'span','','Um amigo do campus comemora sua conquista.'));",
+          "n.append(img(doc,d,2),el(doc,'span','',d.name+' comemora sua conquista.'));if(!st.settings.motion)n.querySelector('img').style.animation='none';"
+        ],
+        [
+          "const st=get(k);st.seenEnding=true;save(k);const group=",
+          "const st=get(k),previous=st.seenEnding;st.seenEnding=true;if(!save(k)){st.seenEnding=previous;const warning=el(doc,'p','','Não foi possível salvar a conclusão. Tente novamente.');warning.setAttribute('role','status');body.append(warning)}const group="
+        ],
+        [
+          "const signature=()=>JSON.stringify([st,GuardianRules.progress(k)]);",
+          "const signature=()=>JSON.stringify([k,st,GuardianRules.progress(k)]);"
+        ],
+        [
+          "function mountMap(map,scene,online){if(!map||mounted.has(map)||!dogs.length)return;const doc=map.ownerDocument,k=key(online);",
+          "function mountMap(map,scene,online){if(!map||!dogs.length)return;const doc=map.ownerDocument,k=key(online),old=mounted.get(map);if(old?.k===k){old.update();return}old?.dispose();"
+        ],
+        [
+          "let encounter=null;const find=btn(doc,'Seguir pegadas',()=>reveal());",
+          "let encounter=null,active=true;const find=btn(doc,'Seguir pegadas',()=>reveal());"
+        ],
+        [
+          "function update(){const d=chosen(k),next=GuardianRules.order.find(id=>!get(k).found[id]);status.textContent=d?'Há uma pista de resgate nesta região.':next?'Próxima pista aos '+GuardiansConfig[next].mark+'% da jornada.':'Os quatro guardiões estão livres.';find.disabled=!d;position()}function reveal(){const d=chosen(k);if(!d||encounter?.open)return;encounter=rescue(doc,k,d.id,()=>{encounter=null;if(map.isConnected)update()})}",
+          "function update(){if(!active||key(online)!==k)return;const d=chosen(k),next=GuardianRules.order.find(id=>!get(k).found[id]);const text=d?'Há uma pista de resgate nesta região.':next?'Próxima pista aos '+GuardiansConfig[next].mark+'% da jornada.':'Os quatro guardiões estão livres.';if(status.textContent!==text)status.textContent=text;if(find.disabled!==!d)find.disabled=!d;position()}function reveal(){if(!active||key(online)!==k)return;const d=chosen(k);if(!d||encounter?.open)return;encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()})}"
+        ],
+        [
+          "function position(){if(!map.isConnected||!chosen(k)||map.dataset.zoomed==='true')",
+          "function position(){if(!active||key(online)!==k||!map.isConnected||!chosen(k)||map.dataset.zoomed==='true')"
+        ],
+        [
+          "const dispose=()=>{resize.disconnect();zoom.disconnect();disconnect.disconnect();doc.defaultView.removeEventListener('pagehide',dispose)};const disconnect=new doc.defaultView.MutationObserver(()=>{if(!map.isConnected){dispose();encounter?.close()}});",
+          "const dispose=()=>{if(!active)return;active=false;resize.disconnect();zoom.disconnect();disconnect.disconnect();doc.defaultView.removeEventListener('pagehide',dispose);if(mounted.get(map)?.dispose===dispose)mounted.delete(map);if(encounter?.open)encounter.close();zone.remove();mark.remove()};const disconnect=new doc.defaultView.MutationObserver(()=>{if(!map.isConnected)dispose()});"
+        ],
+        [
+          "mounted.set(map,{zone,mark});update();",
+          "mounted.set(map,{k,zone,mark,update,dispose});update();"
+        ],
+        [
+          "function rescue(doc,k,id,afterClose){const d=",
+          "function rescue(doc,k,id,afterClose,valid=()=>true){if(!valid())return;const d="
+        ],
+        [
+          "if(st.found[id])return;if(i!==p.answer)",
+          "if(!valid()){if(dlg.open)dlg.close();return}if(st.found[id])return;if(i!==p.answer)"
+        ],
+        [
+          "encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()})",
+          "encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()},()=>active&&map.isConnected&&key(online)===k)"
+        ],
+        [
+          "old?.remove();const sec=el(doc,'section','cd-collection');const refresh=()=>{sec.dataset.signature='';mountCollection(parent,online)};",
+          "old?.__struxDispose?.();old?.remove();const sec=el(doc,'section','cd-collection');let active=true,encounter=null;const current=()=>active&&sec.isConnected&&key(online)===k;const refresh=()=>{if(!current())return;sec.dataset.signature='';mountCollection(parent,online)};const openRescue=id=>{if(!current()||encounter?.open)return;encounter=rescue(doc,k,id,()=>{encounter=null;refresh()},current)};sec.__struxDispose=()=>{active=false;if(encounter?.open)encounter.close()};"
+        ],
+        [
+          "()=>{const previous=st.active;st.active=st.active===id?null:id;",
+          "()=>{if(!current())return;const previous=st.active;st.active=st.active===id?null:id;"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','carinho');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','carinho');"
+        ],
+        [
+          "()=>{GuardianRules.credit(k,id,'actions','conversa');",
+          "()=>{if(!current())return;GuardianRules.credit(k,id,'actions','conversa');"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','petisco');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','petisco');"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','brincar');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','brincar');"
+        ],
+        [
+          "btn(doc,'Rever resgate',()=>rescue(doc,k,id,refresh))",
+          "btn(doc,'Rever resgate',()=>openRescue(id))"
+        ],
+        [
+          "btn(doc,ready?'Investigar pista':'Aguardando progresso',()=>rescue(doc,k,id,refresh))",
+          "btn(doc,ready?'Investigar pista':'Aguardando progresso',()=>openRescue(id))"
+        ],
+        [
+          "input.onchange=()=>{const previous=st.settings[id];",
+          "input.onchange=()=>{if(!current())return;const previous=st.settings[id];"
+        ],
+        [
+          "()=>guardianEnding(doc,k)",
+          "()=>{if(current())guardianEnding(doc,k)}"
+        ],
+        [
+          "const sessions=new Map(), mounted=new WeakMap();",
+          "const sessions=new Map(), mounted=new WeakMap(), readBlocked=new Set();"
+        ],
+        [
+          "try{const x=JSON.parse(localStorage.getItem(k)||'null');if(x?.v===1){",
+          "try{const raw=localStorage.getItem(k),x=raw===null?null:JSON.parse(raw);if(raw!==null&&x?.v!==1)readBlocked.add(k);if(x?.v===1){"
+        ],
+        [
+          "}}catch{}sessions.set(k,data);return data}",
+          "}}catch{readBlocked.add(k)}sessions.set(k,data);return data}"
+        ],
+        [
+          "function save(k){try{localStorage.setItem(k,JSON.stringify(get(k)));return true}catch{return false}}",
+          "function save(k){const data=get(k);if(readBlocked.has(k))return false;try{localStorage.setItem(k,JSON.stringify(data));return true}catch{return false}}"
+        ],
+        [
+          "sec.append(el(doc,'div','cd-kicker','Os Guardiões da Torre'),el(doc,'h2','','Meus companheiros'));",
+          "sec.append(el(doc,'div','cd-kicker','Os Guardiões da Torre'),el(doc,'h2','','Meus companheiros'));if(readBlocked.has(k)){const warning=el(doc,'p','','Não foi possível ler os dados dos guardiões. Nenhuma alteração será salva nesta sessão; recarregue a página após verificar o armazenamento.');warning.setAttribute('role','status');sec.append(warning)}"
+        ]
+      ]
+    }
+  ]
+}
