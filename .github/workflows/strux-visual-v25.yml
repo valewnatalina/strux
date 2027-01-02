@@ -1,0 +1,52 @@
+name: STRUX V25 visual composition
+on:
+  push:
+    branches: [design/ux-foundation-20270101]
+    paths:
+      - 'patches/*composition-v25.patch'
+      - 'tests/test-journey-composition.cjs'
+      - 'scripts/verify-journey-browser.py'
+      - '.github/workflows/strux-visual-v25.yml'
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 575f1a938f6c0473d1148bcf583bb3c2ca83204f
+          path: candidate
+          persist-credentials: false
+      - name: Validate journey renderer and preserve game logic
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp candidate/index.html "$RUNNER_TEMP/strux-v25-base.html"
+          git -C candidate apply --check "$GITHUB_WORKSPACE/patches/journey-composition-v25.patch"
+          git -C candidate apply "$GITHUB_WORKSPACE/patches/journey-composition-v25.patch"
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" STRUX_BASE_HTML="$RUNNER_TEMP/strux-v25-base.html" node --test tests/test-journey-composition.cjs
+          cp "$RUNNER_TEMP/strux-v25-base.html" candidate/index.html
+      - name: Compose on V25 and revalidate previous visual modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C candidate apply --check "$GITHUB_WORKSPACE/patches/visual-composition-v25.patch"
+          git -C candidate apply "$GITHUB_WORKSPACE/patches/visual-composition-v25.patch"
+          git -C candidate apply --check "$GITHUB_WORKSPACE/patches/library-ux-v23.patch"
+          git -C candidate apply "$GITHUB_WORKSPACE/patches/library-ux-v23.patch"
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" STRUX_BASE_HTML="$RUNNER_TEMP/strux-v25-base.html" node --test tests/test-library-ux.cjs
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" node --test tests/test-combat-composition.cjs tests/test-journey-composition.cjs
+          sha256sum candidate/index.html
+      - name: Chromium on composed V25 visual candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(sha256sum candidate/index.html | cut -d ' ' -f 1)"
+          for runner in journey combat library; do
+            python3 "scripts/verify-${runner}-browser.py" --root candidate --expected-sha256 "$sha"
+          done
