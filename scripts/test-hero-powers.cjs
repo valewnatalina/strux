@@ -16,3 +16,21 @@ assert.equal(p.avatar(),'docs/assets/characters/rien.jpg');state.identity.charac
 assert.ok(code.includes('Math.max(HeroPowers22.bonus(state,r,true),')&&code.includes('+HeroPowers22.bonus(state,r,false)')&&code.includes('x.run.heroPower=HeroPowers22.normalizeRun'));
 assert.ok(h.includes('v22-classic-avatar')&&h.includes('strux-v22-hero-powers'));
 console.log('PASS: unlock levels, hero isolation, one activation, limited damage/defense, restricted modes, migration and avatar.');
+
+assert.equal(p.actualAttack(65,20,0,3),3);
+assert.equal(p.actualAttack(22,20,0,3),2);
+assert.equal(p.actualAttack(20,20,0,3),0);
+assert.equal(p.actualAttack(65,20,5,3),0);
+assert.equal(p.actualDefense(100,15,5),5);
+assert.equal(p.actualDefense(12,15,5),2);
+assert.equal(p.actualDefense(8,15,5),0);
+r=run();r.heroPower={id:'pulse',at:0};p.record(r,3);
+assert.equal(p.result(r),'');r.feedback=true;assert.match(p.result(r),/\+3 de dano adicional/);
+assert.equal(p.normalizeRun(r.heroPower,r).applied,3);
+assert.equal(p.normalizeRun({...r.heroPower,applied:4},r).applied,undefined);
+p.record(r,0);assert.match(p.result(r),/Consumido sem benefício/);
+r.i=1;assert.equal(p.result(r),'');p.record(r,3);assert.equal(r.heroPower.applied,0);
+state.identity.character='kiavi';state.identity.heroPowers=[];state.xp=199;assert.match(p.catalog(),/Faltam 1 XP/);assert.match(p.catalog(),/Faltam 201 XP/);
+state.xp=200;assert.match(p.catalog(),/Desbloquear poder/);assert.equal(p.unlock(state,'kick'),true);assert.match(p.catalog(),/1\/2 desbloqueados/);
+assert.ok(code.includes("JourneyFlow.capture();if(!save()){r.heroPower=prior")&&code.includes("HeroPowers22.animateResult()")&&h.includes("strux-v23-hero-progression"));
+console.log('PASS: actual limited benefit, zero benefit, no duplicate receipt, saved receipt and level progress.');
