@@ -202,6 +202,26 @@
         [
           "()=>guardianEnding(doc,k)",
           "()=>{if(current())guardianEnding(doc,k)}"
+        ],
+        [
+          "const sessions=new Map(), mounted=new WeakMap();",
+          "const sessions=new Map(), mounted=new WeakMap(), readBlocked=new Set();"
+        ],
+        [
+          "try{const x=JSON.parse(localStorage.getItem(k)||'null');if(x?.v===1){",
+          "try{const raw=localStorage.getItem(k),x=raw===null?null:JSON.parse(raw);if(raw!==null&&x?.v!==1)readBlocked.add(k);if(x?.v===1){"
+        ],
+        [
+          "}}catch{}sessions.set(k,data);return data}",
+          "}}catch{readBlocked.add(k)}sessions.set(k,data);return data}"
+        ],
+        [
+          "function save(k){try{localStorage.setItem(k,JSON.stringify(get(k)));return true}catch{return false}}",
+          "function save(k){const data=get(k);if(readBlocked.has(k))return false;try{localStorage.setItem(k,JSON.stringify(data));return true}catch{return false}}"
+        ],
+        [
+          "sec.append(el(doc,'div','cd-kicker','Os Guardiões da Torre'),el(doc,'h2','','Meus companheiros'));",
+          "sec.append(el(doc,'div','cd-kicker','Os Guardiões da Torre'),el(doc,'h2','','Meus companheiros'));if(readBlocked.has(k)){const warning=el(doc,'p','','Não foi possível ler os dados dos guardiões. Nenhuma alteração será salva nesta sessão; recarregue a página após verificar o armazenamento.');warning.setAttribute('role','status');sec.append(warning)}"
         ]
       ]
     }
