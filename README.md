@@ -9,7 +9,7 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 ![Arte de capa do STRUX](docs/assets/capa.jpg)
 
 [![Jogar STRUX](https://img.shields.io/badge/Jogar-STRUX-386a3a?style=for-the-badge)](https://valewnatalina.github.io/strux/)
-[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V16%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
+[![Versão documentada](https://img.shields.io/badge/Vers%C3%A3o-V17%20Beta-70558f?style=for-the-badge)](#estado-do-projeto)
 
 **250 questões no catálogo do banco · 90 questões de Flexão no cliente · 4 campanhas · 59 itens catalogados**
 
@@ -22,6 +22,7 @@ Jogo educacional de Resistência dos Materiais I e Cálculo I
 - [Sobre o projeto](#sobre-o-projeto)
 - [Objetivos educacionais](#objetivos-educacionais)
 - [Universo e personagens](#universo-e-personagens)
+- [Perfis de jogador](docs/perfis-jogador.md)
 - [Como jogar](#como-jogar)
 - [Campanhas e conteúdos](#campanhas-e-conteúdos)
 - [Progressão e recompensas](#progressão-e-recompensas)
@@ -64,9 +65,15 @@ A eficácia pedagógica é uma hipótese a ser avaliada nos testes com participa
     <td align="center" width="25%"><img src="docs/assets/lorde-elastico.png" width="170" alt="Lorde Elástico"><br><b>Lorde Elástico</b><br>Carregamento axial</td>
     <td align="center" width="25%"><img src="docs/assets/rei-torq.png" width="170" alt="Rei Torq"><br><b>Rei Torq</b><br>Torção</td>
   </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/assets/characters/kiavi.jpg" width="150" alt="Kiavi"><br><b>Kiavi</b><br>Chute de impacto e teias</td>
+    <td align="center" width="25%"><img src="docs/assets/characters/rien.jpg" width="150" alt="Rien"><br><b>Rien</b><br>Ondas sonoras</td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+  </tr>
 </table>
 
-**Axel** é o protagonista e orientador da aventura. Seus equipamentos representam instrumentos narrativos para enfrentar os desafios dos reinos. **Sisi** conduz a jornada matemática e apresenta estados emocionais relacionados ao progresso em cada conteúdo. **Lorde Elástico** e **Rei Torq** representam os desafios de carregamento axial e torção, respectivamente. **Boj** é o antagonista do capítulo complementar de Flexão: seu arco transforma disparos em cargas concentradas aplicadas às vigas. O arquivo de personagens do capítulo apresenta quatro poses oficiais — neutro, preparação, ataque e provocação — e sua ficha também integra as Crônicas da Torre.
+**Axel** é o protagonista e orientador da aventura. Seus equipamentos representam instrumentos narrativos para enfrentar os desafios dos reinos. **Sisi** conduz a jornada matemática e apresenta estados emocionais relacionados ao progresso em cada conteúdo. **Lorde Elástico** e **Rei Torq** representam os desafios de carregamento axial e torção, respectivamente. **Boj** é o antagonista do capítulo complementar de Flexão: seu arco transforma disparos em cargas concentradas aplicadas às vigas. **Kiavi** e **Rien** são personagens selecionáveis no perfil do jogador: Kiavi combina chute de impacto e teias, com personalidade aventureira e festeira; Rien domina ondas sonoras e tem afinidade com música, mar e artes. A escolha é visual, reversível e não altera as regras acadêmicas, a pontuação ou a dificuldade das campanhas. O arquivo de personagens de Boj apresenta quatro poses oficiais — neutro, preparação, ataque e provocação — e sua ficha também integra as Crônicas da Torre.
 
 As artes acima foram extraídas do próprio jogo. As quatro poses de Boj estão incorporadas ao capítulo de Flexão e são reutilizadas no arquivo de personagens, nas cenas narrativas, nos confrontos e no laboratório. A opção de galeria de mangás foi retirada na versão V15.
 
@@ -76,7 +83,7 @@ As artes acima foram extraídas do próprio jogo. As quatro poses de Boj estão 
 2. Na abertura, escolha entrar na conta ou conhecer o funcionamento do jogo. A entrada apresenta uma animação de corte da logo com efeito sonoro.
 3. Crie uma conta ou faça login. Novos cadastros podem exigir confirmação por código enviado ao e-mail.
 4. No primeiro acesso, leia o aviso de privacidade e, caso concorde, registre o aceite. A participação no piloto é voluntária e destinada a maiores de 18 anos.
-5. Explore os personagens, escolha uma campanha e avance por seus conteúdos, respondendo aos desafios.
+5. No perfil, escolha Kiavi ou Rien para representar você; depois explore os personagens, escolha uma campanha e avance por seus conteúdos, respondendo aos desafios.
 6. Utilize as dicas quando necessário, consulte explicações e registre seu entendimento para planejar revisões.
 7. Acompanhe as conquistas e o progresso. O sistema sincroniza dados com a conta e oferece restauração do estado da interface.
 8. Ao final, utilize **Avaliar o jogo** no menu da capa para enviar sua experiência e sugestões.
@@ -240,17 +247,19 @@ Para provisionar um novo banco, utilize as migrações privadas originais, na se
 
 ## Registro de atualização
 
+- **2027-01-01 — Perfis de jogador:** Kiavi e Rien adicionados como personagens selecionáveis, com retratos oficiais otimizados, poderes e descrições; escolha persistida no perfil local e reversível sem alterar o progresso acadêmico.
 - **2027-01-01 — Integração visual de Boj:** quatro poses oficiais, ficha de personagem e cenas de Flexão; o disparo no laboratório altera a carga concentrada e atualiza a resposta da viga. A animação da flecha e o feedback de impacto foram refinados nesta atualização.
 - **2027-01-01 — Capítulo complementar de Flexão:** documentação de 12 regiões, 90 questões e laboratório didático com modelo de Euler–Bernoulli.
 
 ## Estado do projeto
 
-**Versão documentada: V16 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
+**Versão documentada: V17 (beta).** Esta documentação descreve o código e as migrações disponíveis, não certifica o estado atual do ambiente publicado.
 
 | Área | Situação |
 |---|---|
 | Campanhas, interface e narrativa | Implementadas |
 | Capítulo complementar de Flexão e antagonista Boj | Implementados no cliente; validar animação, laboratório e experiência móvel |
+| Perfis de jogador Kiavi e Rien | Implementados no perfil; escolha persistida localmente e reversível |
 | Cadastro, login e registro de atividade | Implementados; testes iniciais confirmados |
 | Aceite e envio de avaliações | Implementados; registros iniciais confirmados |
 | Progresso em nuvem, XP e conquistas | Implementados; validação integrada em andamento |
