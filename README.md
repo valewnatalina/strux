@@ -75,14 +75,46 @@ A eficácia pedagógica do STRUX ainda deve ser avaliada por meio de estudos e t
 
 O universo do STRUX acompanha Axel em uma jornada por regiões e estruturas que representam desafios de engenharia. Personagens, antagonistas, cenários e elementos de humor fazem parte de uma identidade visual inspirada em mangá e aventura.
 
+### Protagonistas e mentoria
+
 <table>
   <tr>
-    <td align="center" width="25%"><img src="docs/assets/axel.png" width="150" alt="Axel"><br><strong>Axel</strong><br><sub>Protagonista e mestre dos cortes</sub></td>
-    <td align="center" width="25%"><img src="docs/assets/sisi.png" width="150" alt="Sisi"><br><strong>Sisi</strong><br><sub>Mentora da jornada de Cálculo I</sub></td>
-    <td align="center" width="25%"><img src="docs/assets/lorde-elastico.png" width="150" alt="Lorde Elástico"><br><strong>Lorde Elástico</strong><br><sub>Antagonista de Carregamento Axial</sub></td>
-    <td align="center" width="25%"><img src="docs/assets/rei-torq.png" width="150" alt="Rei Torq"><br><strong>Rei Torq</strong><br><sub>Antagonista de Torção</sub></td>
+    <td align="center"><img src="docs/assets/characters/profiles/axel-profile.png" width="140" alt="Axel"><br><strong>Axel</strong><br><sub>Protagonista e mestre dos cortes</sub></td>
+    <td align="center"><img src="docs/assets/characters/profiles/sisi-profile.png" width="140" alt="Sisi"><br><strong>Sisi</strong><br><sub>Mentora de Cálculo I</sub></td>
   </tr>
 </table>
+
+### Antagonistas
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/villains/profiles/lorde-elastico-profile.png" width="140" alt="Lorde Elástico"><br><strong>Lorde Elástico</strong><br><sub>Carregamento axial</sub></td>
+    <td align="center"><img src="docs/assets/villains/profiles/rei-torq-profile.png" width="140" alt="Rei Torq"><br><strong>Rei Torq</strong><br><sub>Torção</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-neutral.webp" width="140" alt="Boj"><br><strong>Boj</strong><br><sub>Flexão · arqueiro das vigas</sub></td>
+  </tr>
+</table>
+
+### Perfis jogáveis em desenvolvimento
+
+| Personagem | Identidade e poderes | Estado |
+| --- | --- | --- |
+| **Kiavi** | Chutes e teias; aventureira, gosta de festejar. | Arte oficial ainda não localizada nesta revisão. |
+| **Rien** | Ondas sonoras; gosta de música, mar e artes. | Arte oficial ainda não localizada nesta revisão. |
+
+### Companheiros · Patas pelo Campus
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/companions/poses/pipoca-pose-01.webp" width="140" alt="Pipoca"><br><strong>Pipoca</strong><br><sub>Sabedoria</sub></td>
+    <td align="center"><img src="docs/assets/companions/poses/sorriso-pose-01.webp" width="140" alt="Sorriso"><br><strong>Sorriso</strong><br><sub>Criatividade</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/companions/poses/junior-pose-01.webp" width="140" alt="Júnior"><br><strong>Júnior</strong><br><sub>Exploração</sub></td>
+    <td align="center"><img src="docs/assets/companions/poses/grandao-pose-01.webp" width="140" alt="Grandão"><br><strong>Grandão</strong><br><sub>Coragem e proteção</sub></td>
+  </tr>
+</table>
+
+> A galeria preserva os quatro retratos PNG existentes e usa prévias WebP extraídas do jogo para Boj e os cães. O padrão final é PNG; conversão e revisão visual dessas prévias ainda estão pendentes. Consulte o [guia de assets](docs/assets-visuais.md) e o [inventário de personagens](docs/assets/characters-manifest.json).
 
 ### Personagens centrais
 
@@ -95,6 +127,15 @@ O universo do STRUX acompanha Axel em uma jornada por regiões e estruturas que 
 ### Boj e o capítulo de Flexão
 
 Boj possui quatro poses oficiais incorporadas ao jogo: **neutro, preparação, ataque e provocação**. Sua ficha de personagem integra o arquivo narrativo do capítulo.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/villains/poses/boj-neutral.webp" width="115" alt="Boj: Neutro"><br><sub>Neutro</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-prepare.webp" width="115" alt="Boj: Preparação"><br><sub>Preparação</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-attack.webp" width="115" alt="Boj: Ataque"><br><sub>Ataque</sub></td>
+    <td align="center"><img src="docs/assets/villains/poses/boj-taunt.webp" width="115" alt="Boj: Provocação"><br><sub>Provocação</sub></td>
+  </tr>
+</table>
 
 No laboratório, cada disparo acrescenta **4 kN** à carga concentrada, até o limite didático de **40 kN**. A alteração atualiza a resposta da viga e suas representações de reações, esforço cortante, momento fletor e deformada.
 
@@ -463,9 +504,16 @@ strux/
 ├── jogo-v6-04.bin             # Parte 4 do pacote do jogo
 ├── .nojekyll                  # Publicação estática no GitHub Pages
 ├── README.md                  # Visão geral e documentação pública
+├── tools/prepare_profiles.py  # Conversão local para PNG
 └── docs/
     ├── modelagem.md           # Referência técnica do modelo de dados
+    ├── assets-visuais.md      # Padrão e processo de revisão de artes
     └── assets/
+        ├── characters-manifest.json
+        ├── characters/profiles/
+        ├── villains/profiles/
+        ├── villains/poses/
+        ├── companions/poses/
         ├── capa.jpg
         ├── axel.png
         ├── sisi.png

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "source_commit": "990d1bb0274335bf1c8a4b332c237cbf951f1495",
+  "policy": {
+    "profile_format": "PNG",
+    "target_size": 512,
+    "master_preferred_size": 1024,
+    "keep_original": true,
+    "never_fake_transparency": true
+  },
+  "profiles": [
+    {
+      "id": "axel",
+      "name": "Axel",
+      "group": "characters",
+      "source": "docs/assets/axel.png",
+      "profile": "docs/assets/characters/profiles/axel-profile.png",
+      "preview": "docs/assets/characters/profiles/axel-profile.png",
+      "status": "png-original-preservado",
+      "poses": []
+    },
+    {
+      "id": "sisi",
+      "name": "Sisi",
+      "group": "characters",
+      "source": "docs/assets/sisi.png",
+      "profile": "docs/assets/characters/profiles/sisi-profile.png",
+      "preview": "docs/assets/characters/profiles/sisi-profile.png",
+      "status": "png-original-preservado",
+      "poses": []
+    },
+    {
+      "id": "lorde-elastico",
+      "name": "Lorde Elástico",
+      "group": "villains",
+      "source": "docs/assets/lorde-elastico.png",
+      "profile": "docs/assets/villains/profiles/lorde-elastico-profile.png",
+      "preview": "docs/assets/villains/profiles/lorde-elastico-profile.png",
+      "status": "png-original-preservado",
+      "poses": []
+    },
+    {
+      "id": "rei-torq",
+      "name": "Rei Torq",
+      "group": "villains",
+      "source": "docs/assets/rei-torq.png",
+      "profile": "docs/assets/villains/profiles/rei-torq-profile.png",
+      "preview": "docs/assets/villains/profiles/rei-torq-profile.png",
+      "status": "png-original-preservado",
+      "poses": []
+    },
+    {
+      "id": "boj",
+      "name": "Boj",
+      "group": "villains",
+      "source": "docs/assets/villains/poses/boj-neutral.webp",
+      "profile": "docs/assets/villains/profiles/boj-profile.png",
+      "preview": "docs/assets/villains/poses/boj-neutral.webp",
+      "status": "webp-original-extraido",
+      "poses": [
+        "docs/assets/villains/poses/boj-neutral.webp",
+        "docs/assets/villains/poses/boj-prepare.webp",
+        "docs/assets/villains/poses/boj-attack.webp",
+        "docs/assets/villains/poses/boj-taunt.webp"
+      ]
+    },
+    {
+      "id": "pipoca",
+      "name": "Pipoca",
+      "group": "companions",
+      "source": "docs/assets/companions/poses/pipoca-pose-01.webp",
+      "profile": "docs/assets/companions/profiles/pipoca-profile.png",
+      "preview": "docs/assets/companions/poses/pipoca-pose-01.webp",
+      "status": "webp-original-extraido",
+      "poses": [
+        "docs/assets/companions/poses/pipoca-pose-01.webp"
+      ]
+    },
+    {
+      "id": "junior",
+      "name": "Júnior",
+      "group": "companions",
+      "source": "docs/assets/companions/poses/junior-pose-01.webp",
+      "profile": "docs/assets/companions/profiles/junior-profile.png",
+      "preview": "docs/assets/companions/poses/junior-pose-01.webp",
+      "status": "webp-original-extraido",
+      "poses": [
+        "docs/assets/companions/poses/junior-pose-01.webp",
+        "docs/assets/companions/poses/junior-pose-02.webp",
+        "docs/assets/companions/poses/junior-pose-03.webp"
+      ]
+    },
+    {
+      "id": "sorriso",
+      "name": "Sorriso",
+      "group": "companions",
+      "source": "docs/assets/companions/poses/sorriso-pose-01.webp",
+      "profile": "docs/assets/companions/profiles/sorriso-profile.png",
+      "preview": "docs/assets/companions/poses/sorriso-pose-01.webp",
+      "status": "webp-original-extraido",
+      "poses": [
+        "docs/assets/companions/poses/sorriso-pose-01.webp",
+        "docs/assets/companions/poses/sorriso-pose-02.webp",
+        "docs/assets/companions/poses/sorriso-pose-03.webp"
+      ]
+    },
+    {
+      "id": "grandao",
+      "name": "Grandão",
+      "group": "companions",
+      "source": "docs/assets/companions/poses/grandao-pose-01.webp",
+      "profile": "docs/assets/companions/profiles/grandao-profile.png",
+      "preview": "docs/assets/companions/poses/grandao-pose-01.webp",
+      "status": "webp-original-extraido",
+      "poses": [
+        "docs/assets/companions/poses/grandao-pose-01.webp",
+        "docs/assets/companions/poses/grandao-pose-02.webp",
+        "docs/assets/companions/poses/grandao-pose-03.webp"
+      ]
+    },
+    {
+      "id": "kiavi",
+      "name": "Kiavi",
+      "group": "characters",
+      "source": null,
+      "profile": "docs/assets/characters/profiles/kiavi-profile.png",
+      "preview": null,
+      "status": "arte-oficial-pendente",
+      "poses": []
+    },
+    {
+      "id": "rien",
+      "name": "Rien",
+      "group": "characters",
+      "source": null,
+      "profile": "docs/assets/characters/profiles/rien-profile.png",
+      "preview": null,
+      "status": "arte-oficial-pendente",
+      "poses": []
+    }
+  ]
+}
