@@ -122,21 +122,23 @@
       "id": "kiavi",
       "name": "Kiavi",
       "group": "characters",
-      "source": null,
+      "source": "docs/assets/characters/kiavi.jpg",
       "profile": "docs/assets/characters/profiles/kiavi-profile.png",
-      "preview": null,
-      "status": "arte-oficial-pendente",
-      "poses": []
+      "preview": "docs/assets/characters/kiavi.jpg",
+      "status": "jpeg-oficial-otimizado",
+      "poses": [],
+      "source_commit": "e9d38f31282679ba53974ce1b1bfbd5b20d38ab0"
     },
     {
       "id": "rien",
       "name": "Rien",
       "group": "characters",
-      "source": null,
+      "source": "docs/assets/characters/rien.jpg",
       "profile": "docs/assets/characters/profiles/rien-profile.png",
-      "preview": null,
-      "status": "arte-oficial-pendente",
-      "poses": []
+      "preview": "docs/assets/characters/rien.jpg",
+      "status": "jpeg-oficial-otimizado",
+      "poses": [],
+      "source_commit": "e9d38f31282679ba53974ce1b1bfbd5b20d38ab0"
     }
   ]
 }

@@ -16,7 +16,7 @@ O [manifesto](assets/characters-manifest.json) registra 11 personagens, caminhos
 
 As quatro poses de Boj e dez poses dos cães foram extraídas do index.html do commit identificado no manifesto, preservando o WebP original. A numeração dos cães segue a ordem do jogo; a primeira pose é usada provisoriamente como perfil. A escolha definitiva requer revisão visual.
 
-Kiavi e Rien são perfis em desenvolvimento: Kiavi tem poderes de chute e teias, gosta de festas e aventuras; Rien trabalha com ondas sonoras, gosta de música, mar e artes. A revisão consultada não identifica seus arquivos oficiais; não foram inventados retratos.
+Kiavi e Rien são perfis implementados na revisão de main e9d38f31: Kiavi tem poderes de chute e teias, gosta de festas e aventuras; Rien trabalha com ondas sonoras, gosta de música, mar e artes. Seus JPEGs oficiais otimizados são preservados como fontes provisórias; a versão PNG ideal deve partir das artes-mestre, não de uma ampliação desses JPEGs. Consulte [perfis do jogador](perfis-jogador.md).
 
 ## Organização
 
@@ -57,4 +57,4 @@ Sem --write, o utilitário verifica as fontes; com --write, gera PNGs derivados 
 
 ## Escopo e limites
 
-Somente documentação, artes já presentes no repositório e ferramenta de preparação local. O index.html, binários e backend não foram alterados. A conversão WebP → PNG ainda não foi executada; as prévias WebP continuam disponíveis.
+Somente documentação, artes já presentes no repositório e ferramenta de preparação local. O index.html, binários e backend não foram alterados. A conversão WebP/JPEG → PNG ainda não foi executada; as prévias originais continuam disponíveis. O código e os testes das alterações paralelas foram preservados na reconciliação com main.

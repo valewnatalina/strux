@@ -52,6 +52,8 @@ O portal atual identifica a versão **V340** no próprio código-fonte. Essa ide
 - **Jogar:** [STRUX Online](https://valewnatalina.github.io/strux/)
 - **Repositório:** [valewnatalina/strux](https://github.com/valewnatalina/strux)
 - **Documentação do banco:** [docs/modelagem.md](docs/modelagem.md)
+- **Perfis de jogador:** [docs/perfis-jogador.md](docs/perfis-jogador.md)
+- **Padrão visual:** [docs/assets-visuais.md](docs/assets-visuais.md)
 
 O jogo é distribuído como aplicação web estática. É necessário utilizar um navegador atualizado e conexão com a internet para autenticação, carregamento dos recursos e comunicação com o Supabase.
 
@@ -94,12 +96,20 @@ O universo do STRUX acompanha Axel em uma jornada por regiões e estruturas que 
   </tr>
 </table>
 
-### Perfis jogáveis em desenvolvimento
+### Perfis jogáveis · Kiavi e Rien
 
-| Personagem | Identidade e poderes | Estado |
-| --- | --- | --- |
-| **Kiavi** | Chutes e teias; aventureira, gosta de festejar. | Arte oficial ainda não localizada nesta revisão. |
-| **Rien** | Ondas sonoras; gosta de música, mar e artes. | Arte oficial ainda não localizada nesta revisão. |
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/characters/kiavi.jpg" width="140" alt="Kiavi"><br><strong>Kiavi</strong><br><sub>Chutes e teias · aventureira e festeira</sub></td>
+    <td align="center"><img src="docs/assets/characters/rien.jpg" width="140" alt="Rien"><br><strong>Rien</strong><br><sub>Ondas sonoras · música, mar e artes</sub></td>
+  </tr>
+</table>
+
+Os dois personagens estão disponíveis no perfil e na jornada complementar, com escolha reversível e persistência local. A identidade pode aparecer no avatar, nas cenas narrativas e em confrontos. O módulo V22 introduz poderes desbloqueáveis: nível 3 (ataque) e nível 5 (defesa), com uma ativação por partida elegível. Ataque: +3 de dano em acerto contra guardião regional vivo; defesa: reduz 5 da perda normal de 15 em erro. Não acumula com bônus de dano ou escudo integral. Não muda XP, notas, questões, gabaritos ou desbloqueios acadêmicos. Flexão e capítulos clássicos não recebem alteração de regras desses poderes.
+
+As versões V18–V22 acrescentam presença narrativa, apresentação inicial, efeitos de acerto e erro, sons sintetizados e ambientação visual. Preferências de som, movimento e qualidade são respeitadas conforme a documentação do módulo. Testes automatizados estão disponíveis no repositório; validação visual e sonora em navegador permanece pendente.
+
+Veja [documentação dos perfis e poderes](docs/perfis-jogador.md). Os JPEGs oficiais otimizados são prévias temporárias enquanto se recuperam as artes-mestre PNG.
 
 ### Companheiros · Patas pelo Campus
 
@@ -114,7 +124,7 @@ O universo do STRUX acompanha Axel em uma jornada por regiões e estruturas que 
   </tr>
 </table>
 
-> A galeria preserva os quatro retratos PNG existentes e usa prévias WebP extraídas do jogo para Boj e os cães. O padrão final é PNG; conversão e revisão visual dessas prévias ainda estão pendentes. Consulte o [guia de assets](docs/assets-visuais.md) e o [inventário de personagens](docs/assets/characters-manifest.json).
+> A galeria preserva os quatro retratos PNG existentes e usa prévias WebP extraídas do jogo para Boj e os cães. A galeria também usa os dois JPEGs oficiais dos perfis jogáveis. O padrão final é PNG; conversão e revisão visual das prévias ainda estão pendentes. Consulte o [guia de assets](docs/assets-visuais.md) e o [inventário de personagens](docs/assets/characters-manifest.json).
 
 ### Personagens centrais
 
@@ -505,8 +515,11 @@ strux/
 ├── .nojekyll                  # Publicação estática no GitHub Pages
 ├── README.md                  # Visão geral e documentação pública
 ├── tools/prepare_profiles.py  # Conversão local para PNG
+├── scripts/                   # Testes de regressão dos perfis
+├── .github/workflows/         # Validação automatizada dos perfis
 └── docs/
     ├── modelagem.md           # Referência técnica do modelo de dados
+    ├── perfis-jogador.md       # Identidade e poderes dos perfis
     ├── assets-visuais.md      # Padrão e processo de revisão de artes
     └── assets/
         ├── characters-manifest.json
@@ -594,6 +607,7 @@ A tabela distingue a presença de implementação no código da necessidade de v
 | Cálculo I com Sisi | Integrado ao pacote do jogo | Testes funcionais e matemáticos |
 | Flexão, 12 regiões e 90 questões | Implementados no cliente | Testar questões, mapas e laboratório |
 | Antagonista Boj | Quatro poses e integração ao laboratório | Conferir animação e atualização da carga |
+| Kiavi e Rien (módulo V22) | Perfis, narrativa, efeitos audiovisuais e poderes desbloqueáveis | Testar interface, áudio, regras e persistência local |
 | Exercícios adicionais e treinamento adaptativo | Implementados no cliente | Validar seleção e estatísticas com históricos reais |
 | Atlas e revisão inteligente | Implementados no cliente | Conferir consistência dos registros e filtros |
 | Biblioteca técnica e MathML | Implementadas no cliente | Testar expressões e dispositivos diferentes |
@@ -607,13 +621,15 @@ A tabela distingue a presença de implementação no código da necessidade de v
 
 ### Divergências e pontos de atenção identificados
 
-1. **Versão:** o README anterior indicava V16 Beta, enquanto o portal atual declara V340. Este README passa a utilizar o marcador presente no código.
+1. **Versão:** o README original indicava V16 Beta, e a atualização paralela dos perfis identifica V22 Beta. O portal atual continua declarando V340; V22 identifica a evolução dos perfis, não substitui o marcador do portal.
 2. **Sincronização:** o portal atual possui rotinas de registro de respostas, restauração e gravação em nuvem. Existe, porém, um comentário antigo no próprio index.html que ainda afirma que essas rotinas não estão habilitadas. O comentário precisa ser reconciliado em uma alteração específica do código.
 3. **Modelagem:** docs/modelagem.md documenta as migrações 001–011, mas não lista a chamada RPC de Eri presente no portal atual. O inventário completo do banco depende da conferência das migrações efetivamente instaladas.
 4. **Dados locais:** moedas, companheiros, missões e outros recursos complementares não são sincronizados como se fossem parte do histórico acadêmico do servidor.
 5. **Validação:** o estado descrito neste README foi confrontado com os arquivos públicos do repositório. Não foi realizada auditoria ao vivo no Supabase nem teste de ponta a ponta na publicação durante esta revisão.
 
 ## Próximas etapas
+
+Prioridade visual: recuperar as artes-mestre de Kiavi e Rien, concluir PNGs e revisar a galeria, além de capturar telas reais de mapas e laboratórios.
 
 1. Reconciliar a documentação de modelagem com todas as funções RPC atualmente utilizadas, especialmente as relacionadas a Eri.
 2. Consolidar uma documentação de continuidade no repositório, com estado atual, preferências aprovadas, decisões técnicas, histórico de alterações e passagem de sessão.
