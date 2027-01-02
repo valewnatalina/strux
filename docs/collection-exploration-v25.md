@@ -21,3 +21,6 @@ Usar o patch composto anterior no lugar dos dois patches individuais de combate 
 
 ## Validação
 O workflow `strux-collection-v25.yml` verifica reversibilidade do novo patch (cmp com o HTML original), executa testes dos quatro módulos e usa fixtures offline em 320, 360, 768 e 1200 px. São previstos 76 critérios novos de navegador, além de 180 dos módulos anteriores. A aprovação depende do resultado da CI. Não há backend real, teste visual das imagens originais ou E2E integral. Sem merge/deploy.
+
+## Resultado confirmado
+[Execução 53293103290](https://github.com/valewnatalina/strux/actions/runs/53293103290) aprovada: 7/7 contratos isolados, 22/22 contratos dos quatro módulos, reversão byte a byte confirmada e 256/256 verificações Chromium (76 acervo/exploração, 72 jornada, 52 combate, 56 biblioteca). SHA-256 composto: `7b1ae4962129e56345b5022cc5a95fea0becb2eb15146dca4b48c18f0c81e31f`. Fixtures isoladas; sem validação E2E autenticada, revisão das imagens reais, merge ou deploy.
