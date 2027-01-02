@@ -1,6 +1,6 @@
 # Perfis de jogador — STRUX
 
-**Versão:** V18 (beta)  
+**Versão:** V19 (beta)  
 **Data:** 2027-01-01  
 **Escopo:** identidade visual selecionável no perfil do jogador.
 
@@ -55,3 +55,7 @@ A identidade selecionada aparece no início da jornada complementar, no lado do 
 ### Regressão automatizada
 
 `node scripts/test-player-narrative.cjs` verifica a sintaxe do script da expansão, seleção dos dois personagens, fallback, falas, integração com Flexão e feedback de acerto, integridade JPEG e ausência de mutação de estado pelos renderizadores. Testes visuais em navegador e sincronização entre dispositivos continuam pendentes.
+
+## V19 — Entrada e arquivo de personagens
+
+Na tela inicial da jornada complementar, sem partida ativa, perfis sem escolha ou dispensa anterior veem cartões de Kiavi e Rien. Não há bloqueio dos capítulos: a pessoa pode escolher depois. O campo booleano `identity.characterIntroSeen` é normalizado com valor falso para perfis antigos sem escolha; uma escolha existente implica verdadeiro. A opção de avatar pessoal também marca a apresentação como vista. O arquivo acessível pelo perfil e pela jornada exibe as artes existentes e biografias, sem introduzir poderes mecânicos. As mudanças de preferência usam uma operação com rollback da identidade em caso de falha de `save()`. Esta melhoria abrange a mesma falha tratada no rascunho PR #12, sem aplicar seu patch histórico. A persistência permanece local. Teste: `node scripts/test-hero-onboarding.cjs`. Validação de interface em navegador permanece pendente.
