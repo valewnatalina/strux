@@ -24,3 +24,7 @@ O integrador insere (ou substitui) somente o bloco de estilo identificado; mant�
 
 ## Situação
 Módulo e integrador preparados; integração no HTML e testes de navegador pendentes. Não é uma certificação de conformidade WCAG.
+
+## Revalidação na evolução V23 — 02/01/2027
+
+A base `045ca8ee1a688cdd1ca921edddb334554e51eb68` foi integrada localmente: o único delta é o bloco de estilo (+3.303 bytes); sua remoção reproduz o HTML original byte a byte. O integrador continua idempotente e agora recusa declarações alternativas/duplicadas e blocos de estilo malformados antes da escrita. Execute `python3 -m unittest discover -s design -p test_integrate_ux.py` (6 grupos aprovados; 3 casos de regressão antes da correção). As quatro suítes de heróis/narrativa passaram localmente e devem ser repetidas após integração definitiva. O patch da PR #15 não se aplica diretamente nesta base; seus 22 testes não são atestados pelo integrador visual. Navegador real ainda pendente. Nenhuma publicação, alteração de dados ou validação WCAG foi realizada.
