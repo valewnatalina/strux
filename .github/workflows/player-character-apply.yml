@@ -1,0 +1,47 @@
+name: STRUX character selection patch
+on:
+  push:
+    branches: [fix/player-character-save-feedback]
+    paths: ['.github/workflows/player-character-apply.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Apply patch and test real handler
+        run: |
+          test "$(git hash-object index.html)" = 49d7ff767c5699d7460e3370dc2d46f1c325afaa
+          git apply --unidiff-zero --check patches/player-character-save-feedback.patch
+          git apply --unidiff-zero patches/player-character-save-feedback.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          node --test tests/player-character-save-contract.cjs
+  apply:
+    needs: validate
+    if: github.ref == 'refs/heads/fix/player-character-save-feedback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: Commit only validated HTML on the isolated branch
+        run: |
+          test "$(git hash-object index.html)" = 49d7ff767c5699d7460e3370dc2d46f1c325afaa
+          git apply --unidiff-zero --check patches/player-character-save-feedback.patch
+          git apply --unidiff-zero patches/player-character-save-feedback.patch
+          git diff --check
+          test "$(git diff --name-only)" = index.html
+          node --test tests/player-character-save-contract.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m 'fix: restore prior character when profile storage fails'
+          git push origin HEAD:refs/heads/fix/player-character-save-feedback
