@@ -1,4 +1,4 @@
-name: STRUX cover navigation apply v2
+name: STRUX cover navigation apply v3
 on:
   push:
     branches: [fix/cover-navigation-layout]
