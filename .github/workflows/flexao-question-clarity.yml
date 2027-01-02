@@ -1,0 +1,32 @@
+name: STRUX Flexao question quality
+on:
+  pull_request:
+    paths:
+      - index.html
+      - tests/flexao-question-clarity.cjs
+      - .github/workflows/flexao-question-clarity.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: STRUX_FIGURE_FIXTURE=/tmp/strux-flex-figures.html node --test tests/flexao-question-clarity.cjs
+      - name: Chromium checks for figure text clipping
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          python3 - <<'PY'
+          from pathlib import Path
+          for w in (360,768,1200):
+              Path(f"/tmp/flex-figure-wrapper-{w}.html").write_text(f'''<!doctype html><iframe id="frame" src="strux-flex-figures.html" width="{w}" height="900" style="border:0"></iframe><pre id="result">PENDING</pre><script>const f=document.getElementById("frame");f.addEventListener("load",()=>{{document.getElementById("result").textContent=f.contentDocument.getElementById("result").textContent}})</script>''')
+          PY
+          for WIDTH in 360 768 1200; do
+            "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --window-size=1400,1050 --force-device-scale-factor=1 --virtual-time-budget=2000 --dump-dom "file:///tmp/flex-figure-wrapper-$WIDTH.html" > "/tmp/flex-figure-$WIDTH.html" 2> "/tmp/flex-figure-$WIDTH.log"
+            python3 -c 'import re,sys,json; m=re.search(r"<pre id=\"result\">(.*?)</pre>",open(sys.argv[1]).read()); print(m.group(1) if m else "Missing result"); assert m and m.group(1).startswith("FIGURES_PASS"); assert json.loads(m.group(1).split(" ",1)[1])["width"]==int(sys.argv[2])' "/tmp/flex-figure-$WIDTH.html" "$WIDTH"
+          done
