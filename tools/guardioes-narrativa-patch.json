@@ -150,6 +150,58 @@
         [
           "mounted.set(map,{zone,mark});update();",
           "mounted.set(map,{k,zone,mark,update,dispose});update();"
+        ],
+        [
+          "function rescue(doc,k,id,afterClose){const d=",
+          "function rescue(doc,k,id,afterClose,valid=()=>true){if(!valid())return;const d="
+        ],
+        [
+          "if(st.found[id])return;if(i!==p.answer)",
+          "if(!valid()){if(dlg.open)dlg.close();return}if(st.found[id])return;if(i!==p.answer)"
+        ],
+        [
+          "encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()})",
+          "encounter=rescue(doc,k,d.id,()=>{encounter=null;if(active&&map.isConnected)update()},()=>active&&map.isConnected&&key(online)===k)"
+        ],
+        [
+          "old?.remove();const sec=el(doc,'section','cd-collection');const refresh=()=>{sec.dataset.signature='';mountCollection(parent,online)};",
+          "old?.__struxDispose?.();old?.remove();const sec=el(doc,'section','cd-collection');let active=true,encounter=null;const current=()=>active&&sec.isConnected&&key(online)===k;const refresh=()=>{if(!current())return;sec.dataset.signature='';mountCollection(parent,online)};const openRescue=id=>{if(!current()||encounter?.open)return;encounter=rescue(doc,k,id,()=>{encounter=null;refresh()},current)};sec.__struxDispose=()=>{active=false;if(encounter?.open)encounter.close()};"
+        ],
+        [
+          "()=>{const previous=st.active;st.active=st.active===id?null:id;",
+          "()=>{if(!current())return;const previous=st.active;st.active=st.active===id?null:id;"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','carinho');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','carinho');"
+        ],
+        [
+          "()=>{GuardianRules.credit(k,id,'actions','conversa');",
+          "()=>{if(!current())return;GuardianRules.credit(k,id,'actions','conversa');"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','petisco');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','petisco');"
+        ],
+        [
+          "()=>{const added=GuardianRules.credit(k,id,'actions','brincar');",
+          "()=>{if(!current())return;const added=GuardianRules.credit(k,id,'actions','brincar');"
+        ],
+        [
+          "btn(doc,'Rever resgate',()=>rescue(doc,k,id,refresh))",
+          "btn(doc,'Rever resgate',()=>openRescue(id))"
+        ],
+        [
+          "btn(doc,ready?'Investigar pista':'Aguardando progresso',()=>rescue(doc,k,id,refresh))",
+          "btn(doc,ready?'Investigar pista':'Aguardando progresso',()=>openRescue(id))"
+        ],
+        [
+          "input.onchange=()=>{const previous=st.settings[id];",
+          "input.onchange=()=>{if(!current())return;const previous=st.settings[id];"
+        ],
+        [
+          "()=>guardianEnding(doc,k)",
+          "()=>{if(current())guardianEnding(doc,k)}"
         ]
       ]
     }
