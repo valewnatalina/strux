@@ -394,6 +394,22 @@
         [
           " .cd-lab-mini{display:grid;",
           " .cd-comic{margin:8px 0 12px;border:1px solid #827592;border-radius:10px;overflow:hidden;background:#282630}.cd-comic-art{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:17/7}.cd-comic-art>svg{display:block;width:100%;height:100%;object-fit:cover}.cd-comic-art>.cd-comic-dog{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);width:48%;height:84%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 3px #101a19aa)}.cd-comic figcaption,.cd-reunion-frame figcaption{padding:8px 10px;line-height:1.4;overflow-wrap:anywhere}.cd-comic figcaption p{margin:4px 0!important}.cd-comic-quote{border-left:2px solid #b9ef73;padding-left:8px}.cd-reunion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.cd-reunion-frame{min-width:0;margin:0;border:1px solid #827592;border-radius:8px;overflow:hidden;background:#282630}.cd-reunion-frame figcaption{font-size:12px}.cd-yard-scene{position:relative;isolation:isolate;overflow:hidden}.cd-yard-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none}.cd-yard-backdrop svg{width:100%;height:100%;display:block;object-fit:cover}.cd-lab-mini{display:grid;"
+        ],
+        [
+          "const draw=()=>{body.replaceChildren();body.append(guardianComicPanel(doc,id,page===m.steps.length?'ending':page===0?'opening':'discovery',st.settings.dialogue));",
+          "const draw=()=>{body.replaceChildren();const comic=guardianComicPanel(doc,id,page===m.steps.length?'ending':page===0?'opening':'discovery',st.settings.dialogue);if(st.settings.motion)comic.classList.add('cd-comic-enter');body.append(comic);"
+        ],
+        [
+          "const status=el(doc,'p','','Escolha uma alternativa. Sem limite de tentativas.');",
+          "const status=el(doc,'p','',GuardianLab.spec(id,page)?'Explore o modelo ou responda por alternativas. Sem limite de tentativas.':'Escolha uma alternativa. Sem limite de tentativas.');"
+        ],
+        [
+          ".cd-comic-quote{border-left:2px solid #b9ef73;padding-left:8px}",
+          " .cd-comic-quote{border-left:2px solid #b9ef73;padding-left:8px}.cd-comic-enter .cd-comic-art>svg{animation:cdComicReveal .35s ease-out both}@keyframes cdComicReveal{from{opacity:.35;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}.cd71-no-motion .cd-comic-enter .cd-comic-art>svg,.sx-move-off .cd-comic-enter .cd-comic-art>svg,.cd-paused .cd-comic-enter .cd-comic-art>svg{animation:none!important}@media(prefers-reduced-motion:reduce){.cd-comic-enter .cd-comic-art>svg{animation:none!important}}"
+        ],
+        [
+          ".cd-yard-backdrop svg{width:100%;height:100%;display:block;object-fit:cover}",
+          " .cd-yard-backdrop svg{width:100%;height:100%;display:block;object-fit:cover}.cd-yard-scene>.cd-yard-dog{position:relative;z-index:1}.cd-yard-scene>.cd-yard-backdrop{z-index:0;opacity:.9}"
         ]
       ]
     }
