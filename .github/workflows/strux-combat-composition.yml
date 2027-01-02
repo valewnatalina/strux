@@ -1,0 +1,39 @@
+name: STRUX combat composition (isolated)
+on:
+  push:
+    branches: [design/ux-foundation-20270101]
+    paths:
+      - 'patches/combat-composition-v24.patch'
+      - 'tests/test-combat-composition.cjs'
+      - 'scripts/verify-combat-browser.py'
+      - '.github/workflows/strux-combat-composition.yml'
+permissions:
+  contents: read
+jobs:
+  combat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8d95c1e3adfdae7873cada8b9fa51223b8c0eb94
+          path: candidate
+          persist-credentials: false
+      - name: Apply isolated combat patch and check preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp candidate/index.html "$RUNNER_TEMP/strux-base.html"
+          git -C candidate apply --check "$GITHUB_WORKSPACE/patches/combat-composition-v24.patch"
+          git -C candidate apply "$GITHUB_WORKSPACE/patches/combat-composition-v24.patch"
+          STRUX_HTML="$GITHUB_WORKSPACE/candidate/index.html" STRUX_BASE_HTML="$RUNNER_TEMP/strux-base.html" node --test tests/test-combat-composition.cjs
+          sha256sum candidate/index.html
+      - name: Chromium offline fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(sha256sum candidate/index.html | cut -d ' ' -f 1)"
+          python3 scripts/verify-combat-browser.py --root candidate --expected-sha256 "$sha"
