@@ -1,8 +1,19 @@
 name: Validate Kiavi and Rien player profiles
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - index.html
+      - docs/assets/characters/**
+      - docs/perfis-jogador.md
   push:
     branches:
-      - feature/kiavi-rien-player-profiles
+      - main
+    paths:
+      - index.html
+      - docs/assets/characters/**
+      - docs/perfis-jogador.md
 permissions:
   contents: read
 jobs:
