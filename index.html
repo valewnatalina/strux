@@ -2099,7 +2099,21 @@ const PlayerNarrative18=(()=>{
  function flex(){const c=get();return c?panel(c,c.role,'Junto de Axel, enfrente os desafios da ponte.'):''}
  function fighter(r){const c=get();return c?portrait(c)+'<b>'+esc(c.name)+'</b><small>'+esc(c.role)+'</small>':ico('skill')+'<b>Axel</b>'}
  function name(){return get()?.name||'Axel'}
- function celebrate(ok){const c=get();return c&&ok===true?'<div class="v18-hero-win" data-hero="'+c.id+'">'+portrait(c)+'<span>'+esc(c.name)+' · '+esc(c.win)+'</span></div>':''}
+ // V20: feedback-only effects, with no skill, score or energy changes.
+ function effect(c,ok){
+  const web='<g class="v20-web"><path d="M60 30 8 5M60 30 60 2M60 30 112 5M60 30 118 30M60 30 112 55M60 30 60 58M60 30 8 55M60 30 2 30"/><path d="M44 22 60 18 76 22 82 30 76 38 60 42 44 38 38 30Z M27 14 60 8 93 14 104 30 93 46 60 52 27 46 16 30Z"/></g>';
+  const kick='<g class="v20-kick"><path d="M18 48Q60 56 103 12M29 52Q72 54 111 21M11 39Q49 49 88 9"/><path d="m91 7 14 3-5 14"/></g>';
+  const wave='<g class="v20-wave"><path d="M4 30Q18 3 32 30T60 30 88 30 116 30"/><path d="M4 18Q18 2 32 18T60 18 88 18 116 18M4 42Q18 58 32 42T60 42 88 42 116 42"/></g>';
+  const shield='<g class="v20-shield"><path d="M60 5 92 16v14c0 12-13 22-32 27-19-5-32-15-32-27V16Z"/><path d="m48 30 8 8 16-17"/></g>';
+  return '<svg class="v20-power-art" viewBox="0 0 120 60" fill="none" aria-hidden="true" focusable="false">'+(c.id==='kiavi'?(ok?web+kick:web+shield):(ok?wave:wave+shield))+'</svg>';
+ }
+ function celebrate(ok){
+  const c=get();if(!c||(ok!==true&&ok!==false))return '';
+  const motion=state.settings?.motion!==false&&state.settings?.quality!=='low';
+  const title=ok?(c.id==='kiavi'?'Impulso de teias':'Pulso sonoro'):(c.id==='kiavi'?'Reorganize a estratégia':'Encontre outro ritmo');
+  const line=ok?c.win:(c.id==='kiavi'?'Uma nova tentativa também faz parte da aventura.':'Revise a resolução e tente novamente, no seu ritmo.');
+  return '<div class="v20-hero-feedback" data-hero="'+c.id+'" data-outcome="'+(ok?'correct':'retry')+'" data-motion="'+String(motion)+'">'+portrait(c)+'<div class="v20-hero-feedback-copy"><small>'+esc(c.name)+' · '+esc(title)+'</small><strong>'+esc(line)+'</strong></div>'+effect(c,ok)+'</div>';
+ }
  return Object.freeze({get,home,reply,flex,fighter,name,celebrate});
 })();
 // END STRUX V18 player presentation
@@ -3093,5 +3107,27 @@ attach(document);
 #sx24 .v19-archive-link{margin:0 0 10px}
 @media(max-width:580px){#sx24 .v19-hero-grid{grid-template-columns:1fr}#sx24 .v19-hero-card{display:grid;grid-template-columns:minmax(80px,115px) minmax(0,1fr);gap:12px;align-items:start;padding:10px}#sx24 .v19-hero-copy{margin:0}#sx24 .v19-hero-copy h3{font-size:20px}}
 @media(max-width:340px){#sx24 .v19-hero-card{display:flex}#sx24 .v19-hero-card>img{width:118px}}
+</style>
+<style id="strux-v20-hero-effects">
+#sx24 .v20-hero-feedback{--power-color:#a7e68d;--power-tint:#3b76572d;position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;overflow:hidden;min-width:0;margin:9px 0;padding:10px 12px;border:1px solid #75887980;border-radius:12px;background:linear-gradient(110deg,var(--power-tint),transparent 86%);color:inherit}
+#sx24 .v20-hero-feedback[data-hero=rien]{--power-color:#80c8ff;--power-tint:#3769aa33}
+#sx24 .v20-hero-feedback[data-outcome=retry]{border-style:dashed}
+#sx24 .v20-hero-feedback .v18-hero-portrait{width:48px;height:48px;z-index:1}
+#sx24 .v20-hero-feedback-copy{position:relative;z-index:1;flex:1;min-width:0}
+#sx24 .v20-hero-feedback-copy small{display:block;font-weight:800;font-size:11px;letter-spacing:.025em;color:inherit}
+#sx24 .v20-hero-feedback-copy strong{display:block;font-weight:650;font-size:13px;line-height:1.4;color:inherit}
+#sx24 .v20-power-art{flex:0 0 80px;max-width:22%;height:48px;stroke:var(--power-color);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8;pointer-events:none;filter:drop-shadow(0 0 3px var(--power-tint))}
+#sx24 .v20-web{transform-origin:60px 30px;stroke-width:1.2}
+#sx24 .v20-wave,#sx24 .v20-kick,#sx24 .v20-shield{transform-origin:60px 30px}
+#sx24 .v20-hero-feedback[data-motion=true] .v20-web{animation:v20-web-expand .58s ease-out both}
+#sx24 .v20-hero-feedback[data-motion=true] .v20-kick{animation:v20-kick-arc .62s ease-out both}
+#sx24 .v20-hero-feedback[data-motion=true] .v20-wave{animation:v20-sound-wave .85s ease-out both}
+#sx24 .v20-hero-feedback[data-motion=true] .v20-shield{animation:v20-shield-rise .55s ease-out both}
+@keyframes v20-web-expand{0%{transform:scale(.35);opacity:.25}100%{transform:scale(1);opacity:1}}
+@keyframes v20-kick-arc{0%{transform:rotate(-20deg) scale(.75);opacity:.25}100%{transform:rotate(0) scale(1);opacity:1}}
+@keyframes v20-sound-wave{0%{transform:scaleX(.4);opacity:.25}100%{transform:scaleX(1);opacity:1}}
+@keyframes v20-shield-rise{0%{transform:translateY(7px);opacity:.35}100%{transform:translateY(0);opacity:1}}
+@media(max-width:390px){#sx24 .v20-hero-feedback{gap:7px;padding:8px}#sx24 .v20-hero-feedback .v18-hero-portrait{width:38px;height:38px}#sx24 .v20-power-art{flex-basis:52px;height:38px}}
+@media(prefers-reduced-motion:reduce){#sx24 .v20-hero-feedback .v20-power-art g{animation:none!important}}
 </style>
 </body></html>
