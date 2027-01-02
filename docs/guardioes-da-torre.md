@@ -53,3 +53,15 @@ O script exige correspondência única de cada trecho e aborta sem escrever se a
 ## Próximas decisões
 
 Fotos, nomes reais e comportamentos observados ainda precisam ser confirmados. A direção de arte, a sonorização individual e as novas missões com cenários próprios ficam para uma revisão após integração do patch. Não criar personagens duplicados nem modificar o conteúdo científico para fins narrativos.
+
+## Revalidação independente — 02/01/2027
+
+Base: `045ca8ee1a688cdd1ca921edddb334554e51eb68` (portal V340, evolução V23). Os 27 pontos originais foram compatíveis em cópia isolada. A suíte encontrou outra falha: a conclusão da coleção marcava `seenEnding` mesmo quando o armazenamento recusava a gravação. O 28º ponto restaura o valor anterior e apresenta um aviso acessível, sem suprimir a cena de conclusão, nem conceder qualquer recompensa.
+
+Teste de contrato executável, com definições reais extraídas do código e armazenamento simulado:
+
+```sh
+node --test tests/guardioes-contract.cjs
+```
+
+5/5 grupos aprovados após a correção: preservação de IDs (incluindo registro inativo), fronteiras de Flexão e deduplicação sem soma entre trilhas, saves legados e quatro interações únicas, rollback de amizade em falha de quota, rollback da conclusão. Sintaxe do script de cães verificada com Node. Esses testes não executam o navegador real; interações, responsividade, som e resgate completo permanecem sujeitos ao aceite em navegador. Nenhum acesso ao banco remoto, merge ou deploy.
